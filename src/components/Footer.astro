@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 const currentYear = new Date().getFullYear();
+const astroVersion = Astro.generator.split(".")[0].replace("v", "");
 ---
 
 <footer>
@@ -9,8 +10,8 @@ const currentYear = new Date().getFullYear();
       Developed in Scotland
       <Icon name="emojione:flag-scotland" size="1.33em" /><br class="dirty-mobile-break">
       with Love
-      <Icon name="mdi:heart" size="1.33em" />
-      and <a href="https://astro.build/">Astro v7</a>
+      <Icon name="mdi:heart" size="1.33em" /> and
+      <a href="https://astro.build/">{astroVersion + " "}</a>
       <Icon name="mdi:rocket-launch" size="1.33em" />
     </p>
     <p>
