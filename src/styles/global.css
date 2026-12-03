@@ -19,6 +19,9 @@
   --accent-light: #a6401f;
   --accent-regular: #cf582f;
   --accent-dark: #e99f89;
+  /* Text-bearing accent surface: solid fills that carry text (CTAs, active nav).
+     Darker than --accent-regular so --accent-text-over passes WCAG AA (≥4.5:1). */
+  --accent-fill: #b34722;
   --accent-overlay: hsla(15, 20%, 50%, 0.33);
   --accent-subtle-overlay: var(--accent-overlay);
   --accent-text-over: var(--gray-999);
@@ -96,6 +99,7 @@
   --accent-light: #5c1e0a;
   --accent-regular: #e54c19;
   --accent-dark: #ea7047;
+  --accent-fill: #c94a16;
   --accent-overlay: hsla(15, 80%, 60%, 0.33);
   --accent-subtle-overlay: hsla(15, 80%, 50%, 0.33);
   --accent-text-over: var(--gray-0);
