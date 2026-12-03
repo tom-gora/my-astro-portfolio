@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# AI agent / Impeccable working files
+.opencode/
+.impeccable/
+PRODUCT.md
