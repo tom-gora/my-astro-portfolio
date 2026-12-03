@@ -4,11 +4,14 @@
 	.pill {
     width: fit-content;
 		display: flex;
+		align-items: center;
 		padding: 0.5rem 1rem;
 		gap: 0.5rem;
-		color: var(--gray-100);
-		border: 1px solid var(--accent-regular);
-		background-color: transparent;
+		/* Frosted wash: text and border measure against the chip's own
+		   surface, not the mid-gray hill behind it. */
+		background-color: hsla(var(--gray-999-basis), 0.65);
+		color: var(--gray-0);
+		border: 1px solid var(--accent-ink);
 		border-radius: 999rem;
 		font-size: var(--text-sm);
 		line-height: 1.35;
