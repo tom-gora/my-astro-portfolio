@@ -5,7 +5,7 @@ interface Props {
 	project: CollectionEntry<'work'>;
 }
 
-const { data, slug } = Astro.props.project;
+const { data, id: slug } = Astro.props.project;
 ---
 
 <a class="card" href={`/work/${slug}`}>
