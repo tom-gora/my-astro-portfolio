@@ -25,12 +25,11 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 
-import { default as moment } from "moment";
 const formatDate = (date) => {
-  const m = moment(date);
-  date = `${m.format("YYYY")} - ${m.format("MM")} - ${m.format("DD")}`;
-  return date;
-}
+  const d = new Date(date);
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()} - ${pad(d.getMonth() + 1)} - ${pad(d.getDate())}`;
+};
 
 ---
 
