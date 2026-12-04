@@ -158,7 +158,7 @@ const projects = (await getCollection("work"))
     background:
       url("/assets/backgrounds/noise.png") top center / 220px repeat,
       var(--hero-bg) center center / var(--bg-gradient-size) no-repeat,
-      var(--gray-999);
+      var(--neutral-12);
     background-blend-mode: overlay, normal, normal, normal;
     mix-blend-mode: var(--bg-blend-mode);
     z-index: -1;
@@ -173,7 +173,7 @@ const projects = (await getCollection("work"))
     text-align: center;
     max-width: 50ch;
     font-size: var(--text-md);
-    color: var(--gray-200);
+    color: var(--neutral-4);
   }
 
   .section-header h2 {
@@ -222,16 +222,16 @@ const projects = (await getCollection("work"))
     justify-content: center;
     align-items: center;
     text-align: center;
-    border: 1px solid var(--gray-800);
-    border-radius: 1.5rem;
-    color: var(--gray-300);
+    border: 1px solid var(--neutral-10);
+    border-radius: 0.75rem;
+    color: var(--ink-muted);
     background: var(--gradient-subtle);
     box-shadow: var(--shadow-sm);
   }
 
   @media (min-width: 50em) {
     .mention-card {
-      border-radius: 1.5rem;
+      border-radius: 0.75rem;
       height: 9.5rem;
     }
   }

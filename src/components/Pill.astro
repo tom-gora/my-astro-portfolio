@@ -1,20 +1,24 @@
 <div class="pill"><slot /></div>
 
 <style>
-	.pill {
-    width: fit-content;
-		display: flex;
-		align-items: center;
-		padding: 0.5rem 1rem;
-		gap: 0.5rem;
-		/* Frosted wash: text and border measure against the chip's own
-		   surface, not the mid-gray hill behind it. */
-		background-color: hsla(var(--gray-999-basis), 0.65);
-		color: var(--gray-0);
-		border: 1px solid var(--accent-ink);
-		border-radius: 999rem;
-		font-size: var(--text-sm);
-		line-height: 1.35;
-		white-space: nowrap;
-	}
+.pill {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  gap: 0.5rem;
+  /* Frosted wash + gradient frame: the border ring is drawn by the
+		   border-box gradient layer, so it keeps the rounded corners. */
+  border: 1px solid transparent;
+  background: linear-gradient(
+    0.2turn,
+    color-mix(in srgb, var(--neutral-10) 80%, transparent),
+    color-mix(in srgb, var(--neutral-10) 20%, transparent)
+  );
+  color: var(--ink);
+  border-radius: 0.5rem;
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  white-space: nowrap;
+}
 </style>

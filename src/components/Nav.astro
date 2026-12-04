@@ -181,7 +181,7 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
 		gap: 0.5rem;
 		align-items: center;
 		line-height: 1.1;
-		color: var(--gray-999);
+		color: var(--ink);
 		text-decoration: none;
 	}
 
@@ -195,8 +195,8 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
     display: grid;
     place-items: center;
 		border-radius: 999rem;
-		background: var(--gray-50);
-    border: 3px solid var(--gray-50);
+		background: var(--neutral-2);
+    border: 3px solid var(--neutral-2);
 	}
 
   .menu-button svg {
@@ -256,18 +256,18 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
 		line-height: 1.2;
 		list-style: none;
 		padding: 2rem;
-    background-color: var(--gray-999);
-    border-radius: 0.75rem 0.75rem 0 0;
+    background-color: var(--canvas);
+    border-radius: 0.5rem 0.5rem 0 0;
 	}
 
 	.link {
 		display: inline-block;
-		color: var(--gray-300);
+		color: var(--ink-muted);
 		text-decoration: none;
 	}
 
 	.link.active {
-		color: var(--gray-0);
+		color: var(--ink);
 	}
 
 	.menu-footer {
@@ -278,15 +278,15 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
 		justify-content: space-between;
 		gap: 0.75rem;
 		padding: 1.5rem 2rem 1.5rem 1.5rem;
-		background-color: var(--gray-999);
+		background-color: var(--canvas);
 	}
 
   .menu-footer::after {
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: 0.75rem 0.75rem 0 0;
-    background-color: var(--gray-0);
+    border-radius: 0.5rem 0.5rem 0 0;
+    background-color: var(--ink);
     opacity: 0.25;
     transform:translateY(-0.5rem);
     z-index: -1;
@@ -294,7 +294,7 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
   }
 
   :global(.theme-dark) .menu-footer::after {
-    background-color: var(--gray-800);
+    background-color: var(--neutral-10);
   }
 
 	.socials {
@@ -308,17 +308,14 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
 		display: flex;
 		padding: var(--icon-padding);
 		text-decoration: none;
-		color: var(--accent-regular);
+		/* Ink, not accent: rose on the slate sky was ~2:1. */
+		color: var(--ink);
 		transition: color var(--theme-transition);
-	}
-
-  :global(.theme-dark) .social {
-		color: var(--accent-regular);
 	}
 
 	.social:hover,
 	.social:focus {
-		color: var(--accent-text-over);
+		color: var(--accent-ink);
 	}
 
 	.theme-toggle {
@@ -357,27 +354,20 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
 			position: relative;
 			flex-direction: row;
 			font-size: var(--text-sm);
-			border-radius: 999rem;
+			border: 1px solid transparent;
+			border-radius: 0.5rem;
 			padding: 0.5rem 0.5625rem;
-			background: radial-gradient(var(--gray-900), var(--gray-800) 150%);
+			background:
+				linear-gradient(
+					hsla(var(--wash-basis), 0.55),
+					hsla(var(--wash-basis), 0.55)
+				) padding-box,
+				var(--pill-border) border-box;
 		}
-
-		.nav-items::before {
-			position: absolute;
-			inset: -1px;
-			content: '';
-			background: var(--gradient-stroke);
-			border-radius: 999rem;
-			z-index: -1;
-		}
-
-    :global(.theme-dark) .social {
-      color: var(--gray-999);
-    }
 
 		.link {
 			padding: 0.5rem 1rem;
-			border-radius: 999rem;
+			border-radius: 0.5rem;
 			transition:
 				color var(--theme-transition),
 				background-color var(--theme-transition);
@@ -385,7 +375,7 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
 
 		.link:hover,
 		.link:focus {
-			color: var(--gray-100);
+			color: var(--neutral-3);
 			background-color: var(--accent-subtle-overlay);
 		}
 

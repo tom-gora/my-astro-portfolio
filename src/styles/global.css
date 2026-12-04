@@ -1,35 +1,50 @@
 /* Global variables */
 :root {
-  /* Colors */
-  --gray-0: #0d0d0d;
-  --gray-50: #1c1c1c;
-  --gray-100: #363636;
-  --gray-200: #505050;
-  --gray-300: #6a6a6a;
-  --gray-400: #838383;
-  --gray-500: #9c9c9c;
-  --gray-600: #b5b5b5;
-  --gray-700: #cfcfcf;
-  --gray-800: #e8e8e8;
-  --gray-900: #f5f5f5;
-  --gray-999-basis: 0, 0%, 92%;
-  --gray-999_60: hsla(var(--gray-999-basis), 0.6);
-  --gray-999: #ebebeb;
+  /* Colors — cool steel ramp (hue ~222), near-neutral saturation.
+     Role ramp: neutral-1 = ink extreme, neutral-12 = canvas extreme; values
+     flip per theme, so semantic aliases below resolve automatically. */
+  --neutral-1: hsla(222, 20%, 10%, 1);
+  --neutral-2: hsla(222, 15%, 13%, 1);
+  --neutral-3: hsla(220, 12%, 19%, 1);
+  --neutral-4: hsla(224, 11%, 26%, 1);
+  --neutral-5: hsla(227, 11%, 35%, 1);
+  --neutral-6: hsla(227, 8%, 52%, 1);
+  --neutral-7: hsla(226, 10%, 60%, 1);
+  --neutral-8: hsla(226, 13%, 68%, 1);
+  --neutral-9: hsla(223, 14%, 75%, 1);
+  --neutral-10: hsla(224, 14%, 79%, 1);
+  --neutral-11: hsla(222, 17%, 85%, 1);
+  --neutral-12: hsla(218, 17%, 91%, 1);
 
-  --accent-light: #382900;
-  --accent-regular: #c18d00;
-  --accent-dark: #fcb800;
+  /* Semantic aliases — components read intent, not step numbers. */
+  --canvas: var(--neutral-12);
+  --ink: var(--neutral-1);
+  --ink-soft: var(--neutral-2);
+  --ink-strong: var(--neutral-4);
+  --ink-muted: var(--neutral-5);
+  --edge: var(--neutral-6);
+  --wash-basis: 218, 17%, 91%;
+  --wash-veil: hsla(var(--wash-basis), 0.6);
+
+  --accent-light: hsla(343, 37%, 35%, 1);
+  --accent-regular: hsla(349, 35%, 53%, 1);
+  --accent-dark: hsla(348, 42%, 70%, 1);
   /* Text-grade accent: readable as TEXT on this theme's canvas. */
-  --accent-ink: #7f6100;
-  /* Text-bearing accent surface (CTAs, active nav). Amber is mid-luminance:
-     text on it is always dark ink (--accent-text-over), never white. */
-  --accent-fill: #fcb800;
-  --accent-overlay: hsla(45, 90%, 55%, 0.33);
+  --accent-ink: hsla(347, 36%, 44%, 1);
+  /* Text-bearing accent surface (CTAs, active nav). */
+  --accent-fill: hsla(350, 34%, 45%, 1);
+  --accent-overlay: hsla(347, 60%, 55%, 0.33);
   --accent-subtle-overlay: var(--accent-overlay);
-  --accent-text-over: #382900;
+  --accent-text-over: var(--canvas);
   --accent-border-thick: 4px var(--accent-regular) solid;
 
   --link-color: var(--accent-ink);
+
+  /* Pill frames: gradient between the cool dark blues of each theme. */
+  --pill-border: linear-gradient(120deg, var(--neutral-4), var(--neutral-6));
+
+  /* Hexagonal portrait offset shadow (hard, no blur). */
+  --portrait-shadow: var(--ink-muted);
 
   /* Gradients */
   --gradient-stop-1: var(--accent-light);
@@ -37,8 +52,8 @@
   --gradient-stop-3: var(--accent-dark);
   --gradient-subtle: linear-gradient(
     150deg,
-    var(--gray-900) 19%,
-    var(--gray-999) 150%
+    var(--neutral-11) 19%,
+    var(--canvas) 150%
   );
   --gradient-accent: linear-gradient(
     150deg,
@@ -51,7 +66,7 @@
     var(--accent-regular),
     var(--accent-dark)
   );
-  --gradient-stroke: linear-gradient(180deg, var(--gray-900), var(--gray-700));
+  --gradient-stroke: linear-gradient(180deg, var(--neutral-11), var(--neutral-9));
 
   /* Shadows */
   --shadow-sm:
@@ -84,45 +99,47 @@
 }
 
 :root.theme-dark {
-  --gray-0: #ffffff;
-  --gray-50: #f5f5f5;
-  --gray-100: #e8e8e8;
-  --gray-200: #cfcfcf;
-  --gray-300: #b5b5b5;
-  --gray-400: #9c9c9c;
-  --gray-500: #838383;
-  --gray-600: #6a6a6a;
-  --gray-700: #505050;
-  --gray-800: #363636;
-  --gray-900: #1c1c1c;
-  --gray-999-basis: 0, 0%, 14%;
-  --gray-999: #1d1d1d;
+  --neutral-1: hsla(228, 45%, 98%, 1);
+  --neutral-2: hsla(223, 24%, 94%, 1);
+  --neutral-3: hsla(222, 19%, 89%, 1);
+  --neutral-4: hsla(222, 14%, 81%, 1);
+  --neutral-5: hsla(221, 11%, 71%, 1);
+  --neutral-6: hsla(229, 10%, 42%, 1);
+  --neutral-7: hsla(229, 12%, 34%, 1);
+  --neutral-8: hsla(227, 13%, 28%, 1);
+  --neutral-9: hsla(227, 15%, 24%, 1);
+  --neutral-10: hsla(227, 14%, 19%, 1);
+  --neutral-11: hsla(224, 14%, 16%, 1);
+  --neutral-12: hsla(224, 15%, 14%, 1);
 
-  --accent-light: #7a5a00;
-  --accent-regular: #fcb800;
-  --accent-dark: #ffd54d;
+  --wash-basis: 224, 15%, 14%;
+
+  --accent-light: hsla(329, 35%, 31%, 1);
+  --accent-regular: hsla(349, 38%, 59%, 1);
+  --accent-dark: hsla(348, 42%, 70%, 1);
   /* Text-grade accent: readable as TEXT on this theme's canvas. */
-  --accent-ink: #fcb800;
-  --accent-fill: #fcb800;
-  --accent-overlay: hsla(45, 90%, 55%, 0.33);
-  --accent-subtle-overlay: hsla(45, 90%, 45%, 0.33);
-  /* Mid-luminance amber fill: text on it is dark ink in both themes. */
-  --accent-text-over: #1d1d1d;
+  --accent-ink: hsla(348, 42%, 70%, 1);
+  --accent-fill: hsla(349, 33%, 49%, 1);
+  --accent-overlay: hsla(347, 70%, 55%, 0.33);
+  --accent-subtle-overlay: hsla(347, 70%, 45%, 0.33);
+  --accent-text-over: var(--ink);
 
   --link-color: var(--accent-ink);
+  --pill-border: linear-gradient(120deg, var(--neutral-9), var(--neutral-7));
+  --portrait-shadow: hsla(227, 30%, 9%, 1);
 
   --gradient-stop-1: var(--accent-light);
   --gradient-subtle: linear-gradient(
     150deg,
-    var(--gray-900) 19%,
-    var(--gray-999) 81%
+    var(--neutral-11) 19%,
+    var(--canvas) 81%
   );
   --gradient-accent-fade: linear-gradient(
     150deg,
     var(--accent-regular),
     var(--accent-light)
   );
-  --gradient-stroke: linear-gradient(180deg, var(--gray-600), var(--gray-800));
+  --gradient-stroke: linear-gradient(180deg, var(--neutral-8), var(--neutral-10));
 
   --shadow-sm:
     0px 6px 3px rgba(255, 255, 255, 0.01),
@@ -141,8 +158,8 @@ body {
 }
 
 body {
-  background-color: var(--gray-999);
-  color: var(--gray-200);
+  background-color: var(--canvas);
+  color: var(--neutral-4);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   line-height: 1.5;
@@ -172,7 +189,7 @@ h5 {
   line-height: 1.1;
   font-family: var(--font-brand);
   font-weight: 600;
-  color: var(--gray-100);
+  color: var(--neutral-3);
 }
 
 h1 {
