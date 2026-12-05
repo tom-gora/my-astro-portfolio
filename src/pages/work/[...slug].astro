@@ -53,7 +53,13 @@ const formatDate = (date) => {
 			</header>
 			<main id="main" class="wrapper">
 				<div class="stack content gap-10">
-					{entry.data.img && <img src={entry.data.img} alt={entry.data.img_alt || ''} />}
+					{entry.data.img && (
+						<img
+							src={entry.data.img}
+							alt={entry.data.img_alt || ''}
+							style={`view-transition-name: card-${entry.id}`}
+						/>
+					)}
 					<div class="content">
 						<Content />
 					</div>
