@@ -311,6 +311,19 @@ h5 {
   @view-transition {
     navigation: auto;
   }
+
+  /* Pacing: the old page exits fast. In cross-document transitions the
+     new page is already live beneath the snapshots, so a slow old fade
+     reads as a full-viewport double exposure (the dizzy feeling).
+     Named morphs run a touch longer than the UA default so movement
+     feels intentional instead of snappy. */
+  ::view-transition-old(root) {
+    animation-duration: 0.15s;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 0.3s;
+  }
 }
 
 /* --- Named groups -------------------------------------------------------
