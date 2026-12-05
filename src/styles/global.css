@@ -323,16 +323,18 @@ h5 {
     animation-duration: 0.6s; /* 2× the previous 0.3s */
   }
 
-  /* Root keeps the fastest exit of the set — it is the full-viewport
-     double exposure; everything else can linger. */
+  /* Root keeps the fastest exit of the set: the outgoing page's text
+     must not linger over the incoming page's text — same rule as
+     titles, applied to the whole page. */
   ::view-transition-old(root) {
-    animation-duration: 0.3s;
+    animation-duration: 0.12s;
   }
 
   /* Titles: a hard swap, no overlap. The group snaps to the incoming
      title's geometry immediately, the old string is gone in a blink,
-     and the new one fades in — in place, unscaled, alone. This is the
-     one place text gets special handling. */
+     and the new one fades in — in place, unscaled, alone. The fade is
+     delayed until the snap has fully finished, so it never drifts and
+     never overlaps the outgoing string, in either direction. */
   ::view-transition-group(hero-title) {
     animation-duration: 0.08s;
   }
@@ -343,6 +345,7 @@ h5 {
 
   ::view-transition-new(hero-title) {
     animation-duration: 0.35s;
+    animation-delay: 0.08s;
   }
 }
 
