@@ -317,11 +317,18 @@ h5 {
      reads as a full-viewport double exposure (the dizzy feeling).
      Named morphs run a touch longer than the UA default so movement
      feels intentional instead of snappy. */
-  ::view-transition-old(root) {
-    animation-duration: 0.15s;
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.5s; /* 2× the UA default 0.25s */
   }
 
   ::view-transition-group(*) {
+    animation-duration: 0.6s; /* 2× the previous 0.3s */
+  }
+
+  /* Root keeps the fastest exit of the set — it is the full-viewport
+     double exposure; everything else can linger. */
+  ::view-transition-old(root) {
     animation-duration: 0.3s;
   }
 }
