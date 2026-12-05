@@ -298,3 +298,17 @@ h5 {
     gap: 12rem;
   }
 }
+
+/* ================================================================
+   View transitions — cross-document, native, zero JavaScript.
+   Opt-in via @view-transition: engines without support (Firefox < 162,
+   Safari < 18.2) ignore this entirely and fall back to regular loads.
+   Reduced-motion users get plain navigation, like every other motion
+   on this site. All VT CSS lives here because the DESTINATION page's
+   stylesheet drives the whole transition in cross-document mode.
+   ================================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
