@@ -14,6 +14,9 @@ const iconPath = iconPaths[icon];
 
 const attrs: HTMLAttributes<'svg'> = {};
 if (size) attrs.style = { '--size': size };
+/* var() is invalid inside fill/stroke presentation attributes, so theme
+   colors ride on style + currentColor; gradients keep their url() refs. */
+if (!gradient) attrs.style = { ...attrs.style, color };
 
 const gradientId = 'icon-gradient-' + Math.round(Math.random() * 10e12).toString(36);
 ---
@@ -24,8 +27,8 @@ const gradientId = 'icon-gradient-' + Math.round(Math.random() * 10e12).toString
 	height="40"
 	viewBox="0 0 256 256"
 	aria-hidden="true"
-	stroke={gradient ? `url(#${gradientId})` : color}
-	fill={gradient ? `url(#${gradientId})` : color}
+	stroke={gradient ? `url(#${gradientId})` : 'currentColor'}
+	fill={gradient ? `url(#${gradientId})` : 'currentColor'}
 	{...attrs}
 >
 	<g set:html={iconPath} />

@@ -197,6 +197,11 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
 		border-radius: 999rem;
 		background: var(--neutral-2);
     border: 3px solid var(--neutral-2);
+    transition: scale var(--theme-transition);
+	}
+
+	.menu-button:active {
+		scale: 0.92;
 	}
 
   .menu-button svg {
@@ -262,7 +267,7 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
 
 	.link {
 		display: inline-block;
-		color: var(--ink-muted);
+		color: var(--ink-soft);
 		text-decoration: none;
 	}
 
@@ -357,12 +362,8 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
 			border: 1px solid transparent;
 			border-radius: 0.5rem;
 			padding: 0.5rem 0.5625rem;
-			background:
-				linear-gradient(
-					hsla(var(--wash-basis), 0.55),
-					hsla(var(--wash-basis), 0.55)
-				) padding-box,
-				var(--pill-border) border-box;
+			/* Same frosted wash as the pills (--surface-1). */
+			background: var(--surface-1);
 		}
 
 		.link {
@@ -375,7 +376,7 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
 
 		.link:hover,
 		.link:focus {
-			color: var(--neutral-3);
+			color: var(--ink);
 			background-color: var(--accent-subtle-overlay);
 		}
 

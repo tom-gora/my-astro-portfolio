@@ -21,6 +21,7 @@ const { title, description } = Astro.props;
 		<MainHead title={title} description={description} />
 	</head>
 	<body>
+		<a class="skip-link" href="#main">Skip to content</a>
 		<div class="stack backgrounds">
 			<BackdropWaves />
 			<Nav />
@@ -35,22 +36,44 @@ const { title, description } = Astro.props;
 
 		<style>
 			:root {
-				--_placeholder-bg: linear-gradient(transparent, transparent);
 				--bg-scale: 1.68;
 				--bg-gradient-size: calc(var(--bg-scale) * 100%);
 				/* Light theme: footer waves darken into the canvas. */
 				--bg-blend-mode: darken;
 			}
-
 			:root.theme-dark {
 				--bg-blend-mode: lighten;
 			}
 
 			.backgrounds {
 				position: relative; /* anchor for the .backdrop waves */
-				min-height: 100%;
+				/* Always cover the viewport so the waves + footer reach the
+				   bottom on short pages (404) without JS height clamps. */
+				min-height: 100vh;
+				min-height: 100dvh;
 				isolation: isolate;
 				background: var(--canvas);
+			}
+
+			.skip-link {
+				position: absolute;
+				top: 0.75rem;
+				left: 50%;
+				transform: translate(-50%, -300%);
+				z-index: 10000;
+				padding: 0.625rem 1.25rem;
+				border-radius: 0.5rem;
+				background: var(--accent-fill);
+				color: var(--accent-text-over);
+				font-family: var(--font-brand);
+				font-weight: 600;
+				text-decoration: none;
+				transition: transform var(--theme-transition);
+			}
+
+			.skip-link:focus-visible {
+				transform: translate(-50%, 0);
+				outline-color: var(--ink);
 			}
 			@media (forced-colors: active) {
 				/* Deactivate custom backgrounds for high contrast users. */

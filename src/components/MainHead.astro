@@ -28,6 +28,9 @@ const {
 <script is:inline>
 	// This code is inlined in the head to make dark mode instant & blocking.
 	const getThemePreference = () => {
+		// Explicit ?theme= override wins — lets captures/QA pin a theme.
+		const forced = new URLSearchParams(location.search).get('theme');
+		if (forced === 'dark' || forced === 'light') return forced;
 		if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
 			return localStorage.getItem('theme');
 		}

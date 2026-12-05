@@ -29,6 +29,17 @@ const { align = 'center', tagline, title, greeting} = Astro.props;
 		margin-inline: auto;
 	}
 
+	/* Left-aligned heroes work at every viewport; centered stays the
+	   deliberate default for pages that ask for it. */
+	.start {
+		text-align: start;
+	}
+
+	.start .title,
+	.start .tagline {
+		margin-inline: unset;
+	}
+
 	.title {
 		font-size: var(--text-3xl);
 		color: var(--ink);
@@ -42,15 +53,6 @@ const { align = 'center', tagline, title, greeting} = Astro.props;
 	@media (min-width: 50em) {
 		.hero {
 			font-size: var(--text-xl);
-		}
-
-		.start {
-			text-align: start;
-		}
-
-		.start .title,
-		.start .tagline {
-			margin-inline: unset;
 		}
 
 		.title {

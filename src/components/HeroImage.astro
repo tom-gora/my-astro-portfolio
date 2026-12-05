@@ -1,4 +1,4 @@
-<div class="hero-img-wrapper" style="position: relative; width: 500px; height: 500px;">
+<div class="hero-img-wrapper">
   <!--
 		Hexagonal portrait: slightly rounded, tilted crop + hard offset shadow
 		(no blur). The shadow reuses the same path, offset down-left, painted
@@ -38,13 +38,28 @@
 </div>
 
 <style>
+/* Mobile: a clean 500-unit stage — the hexagon path, its shadow and the
+   clip all live in that coordinate space, so nothing gets cropped; small
+   viewports zoom the whole stage (layout included) instead of clipping
+   the artwork. */
 .hero-img-wrapper {
   position: relative;
-  height: 400px !important;
-  width: 100vw;
-  transform: translateX(-5%);
+  width: 500px;
+  height: 500px;
+  margin-inline: auto;
   top: -2rem;
-  overflow: hidden;
+}
+
+@media (min-width: 380px) and (max-width: 549px) {
+  .hero-img-wrapper {
+    zoom: 0.78;
+  }
+}
+
+@media (max-width: 379px) {
+  .hero-img-wrapper {
+    zoom: 0.64;
+  }
 }
 
 .pv-shadow {
@@ -69,10 +84,16 @@ img {
     object-fit: cover;
   }
 
+  /* Incumbent desktop presentation, preserved verbatim: a 500×400 stage
+     at the start of its grid track, shifted and clipped as before. */
   .hero-img-wrapper {
+    width: 500px;
+    height: 400px;
+    overflow: hidden;
+    transform: translateX(-5%);
+    margin-inline: 0;
     margin-top: 2rem;
     margin-bottom: auto;
-    height: 20em;
     top: 2rem;
     scale: 1.15;
   }

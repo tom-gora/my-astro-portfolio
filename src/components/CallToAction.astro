@@ -25,6 +25,17 @@ const { href } = Astro.props;
 		overflow: hidden;
 		background: var(--accent-fill);
 		white-space: nowrap;
+		transition: transform var(--theme-transition);
+	}
+
+	/* Pressed feedback + a focus ring that survives the rose fill. */
+	a:active {
+		transform: translateY(1px) scale(0.99);
+	}
+
+	a:focus-visible {
+		outline: 2px solid var(--ink);
+		outline-offset: 2px;
 	}
 
 	@media (min-width: 20em) {

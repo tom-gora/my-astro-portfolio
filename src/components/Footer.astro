@@ -25,19 +25,6 @@ const astroVersion = Astro.generator.split(".")[0].replace("v", "");
     <a href="https://tomgora.online/assets/CV_Tom_Gora.pdf"> Download my CV</a>
   </p>
 </footer>
-<script>
-const docTitle = document.title;
-const footer = document.querySelector("footer");
-const backgrounds = document.querySelector(".backgrounds");
-
-const fixFooter = (footer) => {
-  footer.style.position = "fixed";
-  footer.style.bottom = "0";
-  backgrounds.style.height = "100dvh";
-};
-
-docTitle === "Page Not Found" ? fixFooter(footer) : null;
-</script>
 
 <style>
 footer {

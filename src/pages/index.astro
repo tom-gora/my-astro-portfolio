@@ -39,7 +39,7 @@ const projects = (await getCollection("work"))
           tagline="I am a UK based Web Things Creator, diving deep into tech to deliver great experiences."
           align="start"
         >
-          <h2 style="font-size:var(--text-md); margin-top:2rem;">Some technologies I love:</h2>
+          <h2 class="field-label">Some technologies I love:</h2>
           <div class="tech-stack">
             <Pill><Icon name="mdi:language-html5" size="1.33rem" />HTML</Pill>
             <Pill><Icon name="mdi:language-css3" size="1.33rem" />CSS</Pill>
@@ -57,7 +57,7 @@ const projects = (await getCollection("work"))
             <Pill><Icon name="mdi:linux" size="1.33rem" />Linux</Pill>
             <Pill><Icon name="mdi:terminal-line" size="1.33rem" />Terminally in a terminal!</Pill>
           </div>
-          <h2 style="font-size:var(--text-md);">The tools I work with:</h2>
+          <h2 class="field-label">The tools I work with:</h2>
           <div class="tech-stack">
             <Pill><Icon name="mdi:fedora" size="1.33rem" />Fedora</Pill>
             <Pill><Icon name="simple-icons:neovim" size="1.33rem" />Vim/Neovim</Pill>
@@ -74,8 +74,8 @@ const projects = (await getCollection("work"))
       <Skills />
     </div>
 
-    <main class="wrapper stack gap-20 lg:gap-48">
-      <section class="section with-background with-cta">
+    <main id="main" class="wrapper stack gap-20 lg:gap-48">
+      <section class="section with-cta">
         <header class="section-header stack gap-2 lg:gap-4">
           <h2>Featured Projects</h2>
           <p>Take a look below at some of my featured work:</p>
@@ -104,17 +104,26 @@ const projects = (await getCollection("work"))
   .hero {
     display: flex;
     flex-direction: column-reverse;
-    align-items: center;
+    align-items: stretch;
+  }
+
+  .field-label {
+    margin-top: 2rem;
+    font-family: var(--font-brand);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
   }
 
   .tech-stack {
     margin-top: 0.5rem;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 0.5rem;
-    width: 90vw;
+    width: 100%;
     flex-wrap: wrap;
-    scale: 0.8;
   }
 
   @media (min-width: 50em) {
@@ -124,13 +133,6 @@ const projects = (await getCollection("work"))
       padding-inline: 2.5rem;
       gap: 2rem;
     }
-
-    .tech-stack {
-      justify-content: flex-start;
-      width: auto;
-      flex-wrap: wrap;
-      scale: 1;
-    }
   }
 
   /* ====================================================== */
@@ -138,34 +140,6 @@ const projects = (await getCollection("work"))
   .section {
     display: grid;
     gap: 2rem;
-  }
-
-  .with-background {
-    position: relative;
-  }
-
-  .with-background::before {
-    --hero-bg: var(--bg-image-subtle-2);
-
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    left: 50%;
-    width: 100vw;
-    aspect-ratio: calc(2.25 / var(--bg-scale));
-    top: 0;
-    transform: translateY(-75%) translateX(-50%);
-    background:
-      url("/assets/backgrounds/noise.png") top center / 220px repeat,
-      var(--hero-bg) center center / var(--bg-gradient-size) no-repeat,
-      var(--neutral-12);
-    background-blend-mode: overlay, normal, normal, normal;
-    mix-blend-mode: var(--bg-blend-mode);
-    z-index: -1;
-  }
-
-  .with-background.bg-variant::before {
-    --hero-bg: var(--bg-image-subtle-1);
   }
 
   .section-header {
@@ -215,25 +189,5 @@ const projects = (await getCollection("work"))
   }
 
   /* ====================================================== */
-
-  .mention-card {
-    display: flex;
-    height: 7rem;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    border: 1px solid var(--neutral-10);
-    border-radius: 0.75rem;
-    color: var(--ink-muted);
-    background: var(--gradient-subtle);
-    box-shadow: var(--shadow-sm);
-  }
-
-  @media (min-width: 50em) {
-    .mention-card {
-      border-radius: 0.75rem;
-      height: 9.5rem;
-    }
-  }
   </style>
 </BaseLayout>

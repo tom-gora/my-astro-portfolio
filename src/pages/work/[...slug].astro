@@ -27,8 +27,7 @@ const { Content } = await render(entry);
 
 const formatDate = (date) => {
   const d = new Date(date);
-  const pad = (n) => String(n).padStart(2, "0");
-  return `${d.getFullYear()} - ${pad(d.getMonth() + 1)} - ${pad(d.getDate())}`;
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 };
 
 ---
@@ -52,7 +51,7 @@ const formatDate = (date) => {
 					</Hero>
 				</div>
 			</header>
-			<main class="wrapper">
+			<main id="main" class="wrapper">
 				<div class="stack content gap-10">
 					{entry.data.img && <img src={entry.data.img} alt={entry.data.img_alt || ''} />}
 					<div class="content">
@@ -61,7 +60,9 @@ const formatDate = (date) => {
 				</div>
 			</main>
 		</div>
-		<ContactCTA />
+		<div class="wrapper">
+			<ContactCTA />
+		</div>
 	</div>
 </BaseLayout>
 
@@ -75,7 +76,13 @@ const formatDate = (date) => {
   }
 
 	.back-link {
-    color: var(--neutral-2);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.625rem 0.75rem;
+    margin-left: -0.75rem;
+    border-radius: 0.5rem;
+    color: var(--ink-soft);
     font-weight: 700;
 	}
 
@@ -84,12 +91,11 @@ const formatDate = (date) => {
 		flex-direction: column;
 		padding: 0.5rem;
 		gap: 1.5rem;
-		justify-content: space-between;
+		justify-content: flex-start;
 		align-items: center;
 	}
 
 	.tags {
-    scale: 0.8;
 		display: flex;
     flex-wrap: wrap;
 		gap: 0.5rem;
@@ -102,7 +108,9 @@ const formatDate = (date) => {
 	}
 
 	.content {
-		max-width: 65ch;
+		/* 58ch ≈ 75–80 rendered characters in Public Sans (its "0" is wide),
+		   keeping the actual line measure inside the readable band. */
+		max-width: 58ch;
 		margin-inline: auto;
 	}
 
@@ -117,12 +125,35 @@ const formatDate = (date) => {
 		margin-top: 1rem;
 	}
 
+	/* Reading scale: markdown headings get editorial sizes, not the
+	   display ladder — and more space above than below each one. */
+	.content :global(h1) {
+		font-size: var(--text-3xl);
+	}
+
+	.content :global(h2) {
+		font-size: var(--text-2xl);
+		line-height: 1.25;
+	}
+
+	.content :global(h3) {
+		font-size: var(--text-xl);
+	}
+
+	.content :global(h4) {
+		font-size: var(--text-lg);
+	}
+
+	.content :global(h5) {
+		font-size: var(--text-md);
+	}
+
 	.content :global(h1),
 	.content :global(h2),
 	.content :global(h3),
 	.content :global(h4),
 	.content :global(h5) {
-		margin: 1.5rem 0;
+		margin: 2.5rem 0 0.75rem;
 	}
 
 	.content :global(img) {
@@ -132,11 +163,20 @@ const formatDate = (date) => {
     border: var(--accent-border-thick);
 	}
 
+	/* One editorial frame for moving images too — no bare native players. */
+	.content :global(video) {
+		max-width: 100%;
+		border-radius: 0.75rem;
+		box-shadow: var(--shadow-sm);
+		background: var(--gradient-subtle);
+		border: var(--accent-border-thick);
+	}
+
 	.content :global(blockquote) {
 		font-size: var(--text-lg);
 		font-family: var(--font-brand);
 		font-weight: 600;
-		line-height: 1.1;
+		line-height: 1.35;
 		padding-inline-start: 1.5rem;
 		border-inline-start: 0.25rem solid var(--accent-dark);
 		color: var(--ink);
@@ -169,14 +209,9 @@ const formatDate = (date) => {
 
 	@media (min-width: 50em) {
 		.back-link {
-			display: block;
       font-weight: bold;
 			align-self: flex-start;
 		}
-
-    .tags {
-      scale: 1;
-    }
 
 		.details {
 			flex-direction: row;

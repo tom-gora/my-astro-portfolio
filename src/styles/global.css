@@ -20,11 +20,27 @@
   --canvas: var(--neutral-12);
   --ink: var(--neutral-1);
   --ink-soft: var(--neutral-2);
-  --ink-strong: var(--neutral-4);
+  --ink-body: var(--neutral-4);
   --ink-muted: var(--neutral-5);
-  --edge: var(--neutral-6);
   --wash-basis: 218, 17%, 91%;
-  --wash-veil: hsla(var(--wash-basis), 0.6);
+
+  /* Frosted surface washes — one mechanism, the pill's own recipe: a
+     translucent diagonal wash fills to the element edge (transparent
+     border slot), and the soft glassy edge is simply the wash meeting
+     the backdrop. No discrete ring paint anywhere.
+     1 = chrome wash (pills, nav), 2 = panel wash (cards, CTA),
+     3 = near-opaque nameplate plate over imagery. */
+  --surface-1: linear-gradient(
+    0.2turn,
+    color-mix(in srgb, var(--neutral-10) 80%, transparent),
+    color-mix(in srgb, var(--neutral-10) 20%, transparent)
+  );
+  --surface-2: linear-gradient(
+    0.2turn,
+    color-mix(in srgb, var(--neutral-10) 88%, transparent),
+    color-mix(in srgb, var(--neutral-10) 55%, transparent)
+  );
+  --surface-3: hsla(var(--wash-basis), 0.9);
 
   --accent-light: hsla(343, 37%, 35%, 1);
   --accent-regular: hsla(349, 35%, 53%, 1);
@@ -40,14 +56,14 @@
 
   --link-color: var(--accent-ink);
 
-  /* Pill frames: gradient between the cool dark blues of each theme. */
-  --pill-border: linear-gradient(120deg, var(--neutral-4), var(--neutral-6));
-
   /* Hexagonal portrait offset shadow (hard, no blur). */
   --portrait-shadow: var(--ink-muted);
 
+  /* Badge engraving: a light-steel constant. The hexagon fill is the
+     portrait shadow (dark in both themes), so the icon must not flip. */
+  --badge-ink: hsla(220, 22%, 88%, 1);
+
   /* Gradients */
-  --gradient-stop-1: var(--accent-light);
   --gradient-stop-2: var(--accent-regular);
   --gradient-stop-3: var(--accent-dark);
   --gradient-subtle: linear-gradient(
@@ -55,18 +71,6 @@
     var(--neutral-11) 19%,
     var(--canvas) 150%
   );
-  --gradient-accent: linear-gradient(
-    150deg,
-    var(--gradient-stop-1),
-    var(--gradient-stop-2),
-    var(--gradient-stop-3)
-  );
-  --gradient-accent-fade: linear-gradient(
-    150deg,
-    var(--accent-regular),
-    var(--accent-dark)
-  );
-  --gradient-stroke: linear-gradient(180deg, var(--neutral-11), var(--neutral-9));
 
   /* Shadows */
   --shadow-sm:
@@ -125,21 +129,14 @@
   --accent-text-over: var(--ink);
 
   --link-color: var(--accent-ink);
-  --pill-border: linear-gradient(120deg, var(--neutral-9), var(--neutral-7));
   --portrait-shadow: hsla(227, 30%, 9%, 1);
 
-  --gradient-stop-1: var(--accent-light);
+  --gradient-stop-2: var(--accent-regular);
   --gradient-subtle: linear-gradient(
     150deg,
     var(--neutral-11) 19%,
     var(--canvas) 81%
   );
-  --gradient-accent-fade: linear-gradient(
-    150deg,
-    var(--accent-regular),
-    var(--accent-light)
-  );
-  --gradient-stroke: linear-gradient(180deg, var(--neutral-8), var(--neutral-10));
 
   --shadow-sm:
     0px 6px 3px rgba(255, 255, 255, 0.01),
@@ -159,10 +156,21 @@ body {
 
 body {
   background-color: var(--canvas);
-  color: var(--neutral-4);
+  color: var(--ink-body);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   line-height: 1.5;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+/* Keyboard focus: one designed ring, everywhere the UA default used to show. */
+:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
 }
 
 *,
@@ -190,6 +198,7 @@ h5 {
   font-family: var(--font-brand);
   font-weight: 600;
   color: var(--neutral-3);
+  text-wrap: balance;
 }
 
 h1 {

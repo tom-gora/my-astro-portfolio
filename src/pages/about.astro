@@ -9,7 +9,7 @@ import Hero from '../components/Hero.astro';
 
 <BaseLayout title="About | Tom Gora" description="About Tom Gora Lorem Ipsum">
 	<div class="stack gap-20">
-		<main class="wrapper about">
+		<main id="main" class="wrapper about">
 			<Hero
 				title="About Me"
 tagline="Thanks for stopping by. Read below to learn more about myself and my background, or ..."
@@ -73,7 +73,9 @@ tagline="Thanks for stopping by. Read below to learn more about myself and my ba
 			</section>
 		</main>
 
-		<ContactCTA />
+		<div class="wrapper">
+			<ContactCTA />
+		</div>
 	</div>
 </BaseLayout>
 
@@ -86,15 +88,18 @@ tagline="Thanks for stopping by. Read below to learn more about myself and my ba
 
 	img {
 		margin-top: 1.5rem;
-		border-radius: 0.75rem;
-    filter: grayscale(0.75);
+		border-radius: 0.5rem;
+		box-shadow: var(--shadow-sm);
+		background: var(--gradient-subtle);
+		border: var(--accent-border-thick);
+		filter: grayscale(0.75);
 	}
 
 	section {
 		display: flex;
 		flex-direction: column;
 		gap: 0.5rem;
-		color: var(--neutral-4);
+		color: var(--ink-body);
 	}
 
 	.section-title {
@@ -105,6 +110,7 @@ tagline="Thanks for stopping by. Read below to learn more about myself and my ba
 
 	.content {
 		grid-column: 2 / 4;
+		max-width: 58ch;
 	}
 
   .content :global(p) {
