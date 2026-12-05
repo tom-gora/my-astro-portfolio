@@ -73,8 +73,8 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
         <li>
           <a
             aria-current={
-              (Astro.url.pathname === href ||
-                (href !== "/" && Astro.url.pathname.startsWith(href))) ||
+              Astro.url.pathname === href ||
+              (href !== "/" && Astro.url.pathname.startsWith(href)) ||
               undefined
             }
             class="link"
@@ -104,8 +104,8 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
         <li>
           <a
             aria-current={
-              (Astro.url.pathname === href ||
-                (href !== "/" && Astro.url.pathname.startsWith(href))) ||
+              Astro.url.pathname === href ||
+              (href !== "/" && Astro.url.pathname.startsWith(href)) ||
               undefined
             }
             class="link"
