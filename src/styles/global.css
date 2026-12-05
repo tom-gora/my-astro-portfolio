@@ -312,3 +312,27 @@ h5 {
     navigation: auto;
   }
 }
+
+/* --- Named groups -------------------------------------------------------
+   Small, stable, per-page recurring elements get their own snapshot so
+   they morph (stay anchored) while the rest crossfades. Names must be
+   unique per document — duplicates skip the whole transition. */
+@media (min-width: 50em) {
+  /* Desktop pill bar only: the mobile bottom-sheet reuses .nav-items and
+     fixed elements must never morph between documents. */
+  .nav-items {
+    view-transition-name: site-nav;
+  }
+}
+
+.theme-toggle {
+  view-transition-name: theme-toggle;
+}
+
+.hero .title {
+  view-transition-name: hero-title;
+}
+
+.contact-cta {
+  view-transition-name: contact-cta;
+}
