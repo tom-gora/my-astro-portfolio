@@ -312,31 +312,50 @@ h5 {
     navigation: auto;
   }
 
-  /* Pacing: the old page exits fast. In cross-document transitions the
-     new page is already live beneath the snapshots, so a slow old fade
-     reads as a full-viewport double exposure (the dizzy feeling).
-     Named morphs run a touch longer than the UA default so movement
-     feels intentional instead of snappy. */
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation-duration: 0.5s; /* 2× the UA default 0.25s */
-  }
-
+  /* The Settle: one motion per navigation. The old page leaves almost
+     immediately; the incoming page rises a step and settles as a single
+     unit — no fades on content, nothing overlaps. Named chrome holds
+     position; the card image travels into its hero slot. */
   ::view-transition-group(*) {
-    animation-duration: 0.6s; /* 2× the previous 0.3s */
+    animation-duration: 0.3s;
   }
 
-  /* Root keeps the fastest exit of the set — it is the full-viewport
-     double exposure; everything else can linger. */
+  /* Orphaned names (cards left behind on /work/) exit fast so no ghosts
+     linger over the settle; identical-pixel pairs (card → hero) are
+     unaffected by a fast fade. */
+  ::view-transition-old(*) {
+    animation-duration: 0.15s;
+  }
+
+  ::view-transition-new(*) {
+    animation-duration: 0.25s;
+  }
+
   ::view-transition-old(root) {
-    animation-duration: 0.3s;
+    animation-duration: 0.12s;
+  }
+
+  /* The whole page arrives as one object: it rises and settles. No
+     opacity animation — content never fades, it just moves. */
+  ::view-transition-new(root) {
+    animation-duration: 0.34s;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-name: vt-page-in;
+  }
+
+  @keyframes vt-page-in {
+    from {
+      transform: translateY(16px);
+    }
   }
 }
 
 /* --- Named groups -------------------------------------------------------
    Small, stable, per-page recurring elements get their own snapshot so
-   they morph (stay anchored) while the rest crossfades. Names must be
-   unique per document — duplicates skip the whole transition. */
+   they hold position while the page around them settles. Names must be
+   unique per document — duplicates skip the whole transition. TEXT is
+   deliberately never named: two different strings in one group would
+   crossfade and scale on top of each other. */
 @media (min-width: 50em) {
   /* Desktop pill bar only: the mobile bottom-sheet reuses .nav-items and
      fixed elements must never morph between documents. */
@@ -347,12 +366,4 @@ h5 {
 
 .theme-toggle {
   view-transition-name: theme-toggle;
-}
-
-.hero .title {
-  view-transition-name: hero-title;
-}
-
-.contact-cta {
-  view-transition-name: contact-cta;
 }
