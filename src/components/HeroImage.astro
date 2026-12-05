@@ -69,6 +69,15 @@
   height: 100%;
 }
 
+/* Optical centering: the hexagon path's centroid sits ≈(+24, -8) off
+   its stage's center, so the artwork (shadow + photo, kept in
+   registration) shifts by the inverse — the face centers in the
+   viewport-width stage on mobile/tablet. */
+.pv-shadow,
+.hero-img-wrapper img {
+  translate: -4.8% 1.6%;
+}
+
 img {
   object-fit: cover;
   clip-path: url(#clip-svg);
@@ -82,6 +91,12 @@ img {
     max-width: unset;
     margin-left: 2rem;
     object-fit: cover;
+  }
+
+  /* Desktop placement is hand-tuned; no optical shift there. */
+  .pv-shadow,
+  .hero-img-wrapper img {
+    translate: none;
   }
 
   /* Incumbent desktop presentation, preserved verbatim: a 500×400 stage
