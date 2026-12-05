@@ -40,9 +40,10 @@ const { title, description } = Astro.props;
 				--bg-gradient-size: calc(var(--bg-scale) * 100%);
 				/* Light theme: footer waves darken into the canvas. */
 				--bg-blend-mode: darken;
-			}
-			:root.theme-dark {
-				--bg-blend-mode: lighten;
+
+				&.theme-dark {
+					--bg-blend-mode: lighten;
+				}
 			}
 
 			.backgrounds {
@@ -53,6 +54,12 @@ const { title, description } = Astro.props;
 				min-height: 100dvh;
 				isolation: isolate;
 				background: var(--canvas);
+
+				@media (forced-colors: active) {
+					/* Deactivate custom backgrounds for high contrast users. */
+					background: none;
+					--bg-gradient-size: none;
+				}
 			}
 
 			.skip-link {
@@ -69,23 +76,14 @@ const { title, description } = Astro.props;
 				font-family: var(--font-brand);
 				font-weight: 600;
 				text-decoration: none;
-			}
 
-			@media (prefers-reduced-motion: no-preference) {
-				.skip-link {
+				@media (prefers-reduced-motion: no-preference) {
 					transition: transform var(--theme-transition);
 				}
-			}
 
-			.skip-link:focus-visible {
-				transform: translate(-50%, 0);
-				outline-color: var(--ink);
-			}
-			@media (forced-colors: active) {
-				/* Deactivate custom backgrounds for high contrast users. */
-				.backgrounds {
-					background: none;
-					--bg-gradient-size: none;
+				&:focus-visible {
+					transform: translate(-50%, 0);
+					outline-color: var(--ink);
 				}
 			}
 		</style>
