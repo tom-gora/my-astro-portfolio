@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 
 interface Props {
@@ -25,6 +26,7 @@ const {
 	href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Rubik:wght@500;600&display=swap"
 	rel="stylesheet"
 />
+<ClientRouter />
 <script is:inline>
 	// This code is inlined in the head to make dark mode instant & blocking.
 	const getThemePreference = () => {
@@ -47,4 +49,15 @@ const {
 		});
 		observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 	}
+
+	// The ClientRouter swaps <html> attributes from the incoming document,
+	// which drops theme-dark (the server cannot know the preference).
+	// Setting it on the INCOMING document before the swap means the fresh
+	// <html> carries it immediately — no flash — and custom elements that
+	// read the class on upgrade (theme toggle) initialize correctly.
+	// Inline scripts are kept, not re-run, across swaps: one listener total.
+	document.addEventListener('astro:before-swap', (event) => {
+		const dark = getThemePreference() === 'dark';
+		event.newDocument.documentElement.classList[dark ? 'add' : 'remove']('theme-dark');
+	});
 </script>
