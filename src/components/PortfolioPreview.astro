@@ -34,19 +34,28 @@ const { data, id: slug } = Astro.props.project;
   font-family: var(--font-brand);
   font-size: var(--text-md);
   font-weight: 500;
-  transition:
-    box-shadow var(--theme-transition),
-    transform var(--theme-transition);
+  transition: box-shadow var(--theme-transition);
   margin-bottom: 2rem;
 }
 
 .card:hover {
   box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
 }
 
-.card:active {
-  transform: translateY(0) scale(0.99);
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition:
+      box-shadow var(--theme-transition),
+      transform var(--theme-transition);
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+  }
+
+  .card:active {
+    transform: translateY(0) scale(0.99);
+  }
 }
 
 /* Nameplate title chip: near-opaque wash + blur, so the title keeps its

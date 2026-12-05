@@ -197,11 +197,16 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
 		border-radius: 999rem;
 		background: var(--neutral-2);
     border: 3px solid var(--neutral-2);
-    transition: scale var(--theme-transition);
 	}
 
-	.menu-button:active {
-		scale: 0.92;
+	@media (prefers-reduced-motion: no-preference) {
+		.menu-button {
+			transition: scale var(--theme-transition);
+		}
+
+		.menu-button:active {
+			scale: 0.92;
+		}
 	}
 
   .menu-button svg {
@@ -215,9 +220,10 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
     z-index: 9999;
   }
 
-  #menu-svg-lines>* {
-    transition: all 0.33s ease-in-out;
-  
+  @media (prefers-reduced-motion: no-preference) {
+    #menu-svg-lines > * {
+      transition: all 0.33s ease-in-out;
+    }
   }
 
   .menu-button[aria-expanded='true'] #menu-svg-lines path:first-of-type {

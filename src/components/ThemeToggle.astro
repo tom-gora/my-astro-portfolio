@@ -125,11 +125,16 @@ import Icon from './Icon.astro';
 		padding: 0;
 		background-color: var(--canvas);
 		cursor: pointer;
-		transition: scale var(--theme-transition);
 	}
 
-	button:active {
-		scale: 0.94;
+	@media (prefers-reduced-motion: no-preference) {
+		button {
+			transition: scale var(--theme-transition);
+		}
+
+		button:active {
+			scale: 0.94;
+		}
 	}
 
 	/* Comfortable touch target next to the 48px FAB. */

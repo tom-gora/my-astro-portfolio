@@ -68,7 +68,12 @@ const { title, description } = Astro.props;
 				font-family: var(--font-brand);
 				font-weight: 600;
 				text-decoration: none;
-				transition: transform var(--theme-transition);
+			}
+
+			@media (prefers-reduced-motion: no-preference) {
+				.skip-link {
+					transition: transform var(--theme-transition);
+				}
 			}
 
 			.skip-link:focus-visible {
