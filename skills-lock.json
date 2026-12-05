@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "modern-css": {
+      "commit": "c9c5cd27ee96ee3c506b9a3862c6a019ae5d24f1",
+      "computedHash": "2e48d6ae2275dcf08725eaae1b756ab669722b78131497d88561592332f30934",
+      "skillPath": "skills/modern-css/SKILL.md",
+      "source": "moderncss/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

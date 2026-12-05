@@ -289,6 +289,17 @@ nav {
   display: inline-block;
   color: var(--ink-soft);
   text-decoration: none;
+  /* Engine-independent vertical centering: trim the line box to the
+     cap-height/baseline extent so glyph position no longer depends on
+     each engine's ascent/descent interpretation of Rubik. */
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+
+  /* Trim removes the font's half-leading: restore the sheet row height
+     (only where trimming is supported). */
+  @supports (text-box-trim: trim-both) {
+    padding-block: 0.21rem;
+  }
 }
 
 .link.active {
@@ -393,6 +404,11 @@ nav {
     transition:
       color var(--theme-transition),
       background-color var(--theme-transition);
+
+    /* Restore the desktop chip height the trim removed. */
+    @supports (text-box-trim: trim-both) {
+      padding-block: 0.7rem;
+    }
   }
 
   .link:hover,
