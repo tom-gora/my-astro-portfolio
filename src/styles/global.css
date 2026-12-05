@@ -312,41 +312,37 @@ h5 {
     navigation: auto;
   }
 
-  /* The Settle: one motion per navigation. The old page leaves almost
-     immediately; the incoming page rises a step and settles as a single
-     unit — no fades on content, nothing overlaps. Named chrome holds
-     position; the card image travels into its hero slot. */
+  /* Pacing: 2× the UA defaults. The backdrop NEVER moves — the waves are
+     the page's identity, so no root-level transform animations, ever. */
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.5s; /* 2× the UA default 0.25s */
+  }
+
   ::view-transition-group(*) {
+    animation-duration: 0.6s; /* 2× the previous 0.3s */
+  }
+
+  /* Root keeps the fastest exit of the set — it is the full-viewport
+     double exposure; everything else can linger. */
+  ::view-transition-old(root) {
     animation-duration: 0.3s;
   }
 
-  /* Orphaned names (cards left behind on /work/) exit fast so no ghosts
-     linger over the settle; identical-pixel pairs (card → hero) are
-     unaffected by a fast fade. */
-  ::view-transition-old(*) {
-    animation-duration: 0.15s;
+  /* Titles: a hard swap, no overlap. The group snaps to the incoming
+     title's geometry immediately, the old string is gone in a blink,
+     and the new one fades in — in place, unscaled, alone. This is the
+     one place text gets special handling. */
+  ::view-transition-group(hero-title) {
+    animation-duration: 0.08s;
   }
 
-  ::view-transition-new(*) {
-    animation-duration: 0.25s;
+  ::view-transition-old(hero-title) {
+    animation-duration: 0.08s;
   }
 
-  ::view-transition-old(root) {
-    animation-duration: 0.12s;
-  }
-
-  /* The whole page arrives as one object: it rises and settles. No
-     opacity animation — content never fades, it just moves. */
-  ::view-transition-new(root) {
-    animation-duration: 0.34s;
-    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-    animation-name: vt-page-in;
-  }
-
-  @keyframes vt-page-in {
-    from {
-      transform: translateY(16px);
-    }
+  ::view-transition-new(hero-title) {
+    animation-duration: 0.35s;
   }
 }
 
@@ -366,4 +362,10 @@ h5 {
 
 .theme-toggle {
   view-transition-name: theme-toggle;
+}
+
+/* The one text element with a dedicated treatment: a hard swap into a
+   fade-in (see the title rules in the transition block above). */
+.hero .title {
+  view-transition-name: hero-title;
 }
