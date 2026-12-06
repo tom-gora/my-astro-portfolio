@@ -277,6 +277,13 @@
       animation-duration: 0.6s; /* 2× the previous 0.3s */
     }
 
+    /* Arriving cards appear WITH the hard-cut page — no late fade after
+       the cut (PhoneZone-type entries). Paired cards still travel via
+       their group morph, showing final content throughout. */
+    ::view-transition-new(.project-card) {
+      animation: none;
+    }
+
     /* Titles: the outgoing string is CUT, not faded — gone within the
        first frame, so the incoming fade can never overlap it. The group
        still snaps to the incoming title's geometry in that same instant;
