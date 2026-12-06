@@ -54,11 +54,9 @@ const formatDate = (date) => {
 			<main id="main" class="wrapper">
 				<div class="stack content gap-10">
 					{entry.data.img && (
-						<img
-							src={entry.data.img}
-							alt={entry.data.img_alt || ''}
-							style={`view-transition-name: card-${entry.id}`}
-						/>
+						<figure style={`view-transition-name: card-${entry.id}`}>
+							<img src={entry.data.img} alt={entry.data.img_alt || ''} />
+						</figure>
 					)}
 					<div class="content">
 						<Content />
@@ -176,6 +174,11 @@ const formatDate = (date) => {
 		box-shadow: var(--shadow-sm);
 		background: var(--gradient-subtle);
 		border: var(--accent-border-thick);
+	}
+
+	/* View-transition group wrapper for the hero image. */
+	.content :global(figure) {
+		margin: 0;
 	}
 
 	.content :global(blockquote) {
