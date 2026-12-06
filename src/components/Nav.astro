@@ -77,7 +77,6 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
               (href !== "/" && Astro.url.pathname.startsWith(href)) ||
               undefined
             }
-            class="link"
             href={href}
           >
             {label}
@@ -90,7 +89,7 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
     <div class="menu-footer">
       <div class="socials">
         {iconLinks.map(({ href, icon, label }) => (
-          <a href={href} class="social">
+          <a href={href}>
             <span class="sr-only">{label}</span>
             <Icon icon={icon} />
           </a>
@@ -108,7 +107,6 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
               (href !== "/" && Astro.url.pathname.startsWith(href)) ||
               undefined
             }
-            class="link"
             href={href}
           >
             {label}
@@ -119,7 +117,7 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
     <div class="menu-footer">
       <div class="socials">
         {iconLinks.map(({ href, icon, label }) => (
-          <a href={href} class="social">
+          <a href={href}>
             <span class="sr-only">{label}</span>
             <Icon icon={icon} />
           </a>
@@ -296,64 +294,71 @@ nav {
   font-size: var(--text-md);
   line-height: 1.2;
   list-style: none;
-  padding: 2rem;
+  padding: 1.25rem 2rem;
   background-color: var(--canvas);
-  border-radius: 0.5rem 0.5rem 0 0;
+  border-radius: 0.5rem;
 
   @media (width >= 50em) {
     position: relative;
     flex-direction: row;
     font-size: var(--text-sm);
     border: 1px solid transparent;
-    border-radius: 0.75rem;
-    corner-shape: squircle;
-    padding: 1rem 0.75rem;
     /* Same frosted wash as the pills (--surface-1). */
     background: var(--surface-1);
   }
-}
 
-.link {
-  display: inline block;
-  color: var(--ink-soft);
-  text-decoration: none;
-  /* Engine-independent vertical centering: trim the line box to the
-     cap-height/baseline extent so glyph position no longer depends on
-     each engine's ascent/descent interpretation of Rubik. */
-  text-box-trim: trim-both;
-  text-box-edge: cap alphabetic;
-
-  /* Trim removes the font's half-leading: restore the sheet row height
-     (only where trimming is supported). */
-  @supports (text-box-trim: trim-both) {
-    padding-block: 0.21rem;
+  li:has(a[aria-current]) {
+    anchor-name: --current-anchor;
+  }
+  &::after {
+    position-anchor: --current-anchor;
+    z-index: -1;
+    content: "";
+    position: absolute;
+    height: 0.5rem;
+    bottom: calc(anchor(bottom) - 0.75rem);
+    border-radius: 5rem;
+    left: anchor(left);
+    right: anchor(right);
+    background: var(--accent-fill);
+    transition: left 250ms right 250ms;
+    /* Its own view-transition group: between pages the browser
+       interpolates this box from the old anchor position to the new
+       one — the slide, natively. Engines without pseudo-element
+       naming ignore this and fall back to the group fade. */
+    view-transition-name: nav-indicator;
   }
 
-  &[aria-current] {
-    color: var(--ink);
-  }
+  a {
+    display: inline block;
+    color: var(--ink-soft);
+    text-decoration: none;
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
 
-  @media (width >= 50em) {
-    padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
-    transition:
-      color var(--theme-transition),
-      background-color var(--theme-transition);
-
-    /* Restore the desktop chip height the trim removed. */
     @supports (text-box-trim: trim-both) {
-      padding-block: 0.7rem;
+      padding-block: 0.21rem;
     }
-
-    &:hover,
-    &:focus {
-      color: var(--ink);
-      background-color: var(--accent-subtle-overlay);
+    &:hover {
+      color: var(--link-color);
+      transition: color 250ms;
     }
 
     &[aria-current] {
-      color: var(--accent-text-over);
-      background-color: var(--accent-fill);
+      color: var(--ink);
+    }
+
+    @media (width >= 50em) {
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      @supports (text-box-trim: trim-both) {
+        padding-block: 0.7rem;
+      }
+
+      &[aria-current] {
+        /* color: var(--accent-text-over); */
+        /* background-color: var(--accent-fill); */
+      }
     }
   }
 }
@@ -409,19 +414,19 @@ nav {
     justify-content: flex-end;
     gap: 0;
   }
-}
 
-.social {
-  display: block flex;
-  padding: var(--icon-padding);
-  text-decoration: none;
-  /* Ink, not accent: rose on the slate sky was ~2:1. */
-  color: var(--ink);
-  transition: color var(--theme-transition);
+  a {
+    display: block flex;
+    padding: var(--icon-padding);
+    text-decoration: none;
+    /* Ink, not accent: rose on the slate sky was ~2:1. */
+    color: var(--ink);
+    transition: color var(--theme-transition);
 
-  &:hover,
-  &:focus {
-    color: var(--accent-ink);
+    &:hover,
+    &:focus {
+      color: var(--accent-ink);
+    }
   }
 }
 
