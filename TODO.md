@@ -1,4 +1,17 @@
-- [ ] Modernize the css
+- [ ] Propose somehow more exciting typography
 
-- [ ] keep css but make breakpoints stolen from tailwind
+- [ ] Rethink what to do about a wall of moving-target spammy pills.
+  (Initially I am thinking pills but fewer with high level skills rather than specific technologies and on click/or hover they display a popup with a short description explaining how I connect to this skill. Like i.e. small-scale deployment is a high level skill and I can describe like for many years I maintain my own VPS machine, with my own pages, services and workflows. Linux is a skill, I can explain like for 6 years I've operated on a linux machine. Nont necessarily an admin of cloud but an admin of own system, running Fedora and Arch systems etc blah blah -> keep this concept in ming as so far this seems to be most viable one)
+
+- [ ] Review and tidy up
+
+- [ ] Watch for mess, comments
+
+- [ ] Use Atro idiomatic stuff like \<Image> and \<Picture>
+
+- [ ] Mobile nav is so UNEXCITING
+
+- [ ] Menu do not travel so either make it travel OR provide go to the top fixed button
+
+- [ ] Hint chips, tooltips for "socials"
 
