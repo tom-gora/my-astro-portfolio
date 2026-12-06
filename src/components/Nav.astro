@@ -71,16 +71,12 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
     <ul class="nav-items">
       {textLinks.map(({ label, href }) => (
         <li>
-          <a
-            aria-current={
-              Astro.url.pathname === href ||
-              (href !== "/" && Astro.url.pathname.startsWith(href)) ||
-              undefined
-            }
-            href={href}
-          >
-            {label}
-          </a>
+          {Astro.url.pathname === href ||
+          (href !== "/" && Astro.url.pathname.startsWith(href)) ? (
+            <span aria-current="page">{label}</span>
+          ) : (
+            <a href={href}>{label}</a>
+          )}
         </li>
       ))}
     </ul>
@@ -101,16 +97,12 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
     <ul class="nav-items">
       {textLinks.map(({ label, href }) => (
         <li>
-          <a
-            aria-current={
-              Astro.url.pathname === href ||
-              (href !== "/" && Astro.url.pathname.startsWith(href)) ||
-              undefined
-            }
-            href={href}
-          >
-            {label}
-          </a>
+          {Astro.url.pathname === href ||
+          (href !== "/" && Astro.url.pathname.startsWith(href)) ? (
+            <span aria-current="page">{label}</span>
+          ) : (
+            <a href={href}>{label}</a>
+          )}
         </li>
       ))}
     </ul>
@@ -307,7 +299,7 @@ nav {
     background: var(--surface-1);
   }
 
-  li:has(a[aria-current]) {
+  li:has([aria-current]) {
     anchor-name: --current-anchor;
   }
   &::after {
@@ -329,7 +321,9 @@ nav {
     view-transition-name: nav-indicator;
   }
 
-  a {
+  /* Shared box: both the links and the "you are here" text get the
+     same geometry, so the indicator anchors to identical shapes. */
+  :is(a, [aria-current]) {
     display: inline block;
     color: var(--ink-soft);
     text-decoration: none;
@@ -339,14 +333,6 @@ nav {
     @supports (text-box-trim: trim-both) {
       padding-block: 0.21rem;
     }
-    &:hover {
-      color: var(--link-color);
-      transition: color 250ms;
-    }
-
-    &[aria-current] {
-      color: var(--ink);
-    }
 
     @media (width >= 50em) {
       padding: 0.5rem 1rem;
@@ -354,12 +340,20 @@ nav {
       @supports (text-box-trim: trim-both) {
         padding-block: 0.7rem;
       }
-
-      &[aria-current] {
-        /* color: var(--accent-text-over); */
-        /* background-color: var(--accent-fill); */
-      }
     }
+  }
+
+  /* Interactive-only: the "you are here" text is not a link, so it
+     never gets hover color, pointer cursor, or a dead focus stop. */
+  a {
+    &:hover {
+      color: var(--link-color);
+      transition: color 250ms;
+    }
+  }
+
+  [aria-current] {
+    color: var(--ink);
   }
 }
 
