@@ -60,5 +60,30 @@ const {
 	document.addEventListener('astro:before-swap', (event) => {
 		const dark = getThemePreference() === 'dark';
 		event.newDocument.documentElement.classList[dark ? 'add' : 'remove']('theme-dark');
+
+		// Card entrance choreography: cards whose view-transition name has
+		// no counterpart on the outgoing page (no pair to morph) are
+		// un-named — so no group, no default fade — flagged with a class
+		// whose slide-in plays right after the transition overlay lifts.
+		// The old page's names are read here, while its DOM is still live.
+		// The [style*=] selector is deliberate: ghosts, cards and figures
+		// all carry inline names, and future origin points should count
+		// without touching this script.
+		const outgoingNames = new Set(
+			[...document.querySelectorAll("[style*='view-transition-name']")].map(
+				(el) => el.style.viewTransitionName,
+			),
+		);
+		for (const el of event.newDocument.querySelectorAll(
+			"[style*='view-transition-name']",
+		)) {
+			if (
+				el.style.viewTransitionName &&
+				!outgoingNames.has(el.style.viewTransitionName)
+			) {
+				el.style.viewTransitionName = 'none';
+				el.classList.add('card-enter');
+			}
+		}
 	});
 </script>

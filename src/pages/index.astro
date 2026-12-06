@@ -205,12 +205,22 @@ const ghosts = (await getCollection("work"))
   }
 
   /* View-transition origin ghosts: rendered so the browser pairs them
-     with the /work/ cards, but zero-height and invisible at rest. On
-     navigation the pair morph animates height and opacity into the
-     full card state. */
+     with the /work/ cards, but invisible at rest. The border-box is
+     card-sized (via padding — pure vertical morph, no height-growth
+     shear) while the li clips it to a zero layout footprint. */
   .card-ghost {
-    height: 0;
     opacity: 0;
+    height: 0;
+    padding-block: 5.5rem;
+
+    @media (width >= 50em) {
+      padding-block: 11rem;
+    }
+  }
+
+  li:has(.card-ghost) {
+    height: 0;
+    overflow: clip;
   }
 
   /* ====================================================== */

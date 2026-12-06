@@ -76,11 +76,7 @@
     /* Gradients */
     --gradient-stop-2: var(--accent-regular);
     --gradient-stop-3: var(--accent-dark);
-    --gradient-subtle: linear-gradient(
-      150deg,
-      var(--neutral-11) 19%,
-      var(--canvas) 150%
-    );
+    --gradient-subtle: linear-gradient(150deg, var(--neutral-11) 19%, var(--canvas) 150%);
 
     /* Shadows */
     --shadow-sm:
@@ -103,13 +99,17 @@
 
     /* Fonts */
     --font-system:
-      system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-      Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+      system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell,
+      "Open Sans", "Helvetica Neue", sans-serif;
     --font-body: "Public Sans", var(--font-system);
     --font-brand: Rubik, var(--font-system);
 
     /* Transitions */
     --theme-transition: 0.2s ease-in-out;
+
+    /* View-transition choreography length: the named groups' morphs and
+       the post-transition entrance animations share one clock. */
+    --vt-duration: 0.6s;
   }
 
   :root.theme-dark {
@@ -144,19 +144,13 @@
     --portrait-shadow: hsla(227, 30%, 9%, 1);
 
     --gradient-stop-2: var(--accent-regular);
-    --gradient-subtle: linear-gradient(
-      150deg,
-      var(--neutral-11) 19%,
-      var(--canvas) 81%
-    );
+    --gradient-subtle: linear-gradient(150deg, var(--neutral-11) 19%, var(--canvas) 81%);
 
     --shadow-sm:
-      0px 6px 3px rgba(255, 255, 255, 0.01),
-      0px 4px 2px rgba(255, 255, 255, 0.01),
+      0px 6px 3px rgba(255, 255, 255, 0.01), 0px 4px 2px rgba(255, 255, 255, 0.01),
       0px 2px 2px rgba(255, 255, 255, 0.02), 0px 0px 1px rgba(255, 255, 255, 0.03);
     --shadow-md:
-      0px 28px 11px rgba(255, 255, 255, 0.01),
-      0px 16px 10px rgba(255, 255, 255, 0.03),
+      0px 28px 11px rgba(255, 255, 255, 0.01), 0px 16px 10px rgba(255, 255, 255, 0.03),
       0px 7px 7px rgba(255, 255, 255, 0.05), 0px 2px 4px rgba(255, 255, 255, 0.06);
   }
 }
@@ -274,14 +268,7 @@
     }
 
     ::view-transition-group(*) {
-      animation-duration: 0.6s; /* 2× the previous 0.3s */
-    }
-
-    /* Arriving cards appear WITH the hard-cut page — no late fade after
-       the cut (PhoneZone-type entries). Paired cards still travel via
-       their group morph, showing final content throughout. */
-    ::view-transition-new(.project-card) {
-      animation: none;
+      animation-duration: var(--vt-duration);
     }
 
     /* Titles: the outgoing string is CUT, not faded — gone within the
@@ -330,6 +317,23 @@
      fade-in (see the title rules in the transition block above). */
   .hero .title {
     view-transition-name: hero-title;
+  }
+
+  /* Cards without a counterpart on the outgoing page are un-named at
+     swap time (see the before-swap choreography in MainHead) and enter
+     with a simple slide the moment the overlay lifts. The delay shares
+     the transition's clock so the slide starts as the overlay lifts. */
+  @media (width >= 50em) and (prefers-reduced-motion: no-preference) {
+    .card-enter {
+      animation: card-enter 500ms ease-out var(--vt-duration) both;
+    }
+  }
+
+  @keyframes card-enter {
+    from {
+      opacity: 0;
+      transform: translateY(100rem);
+    }
   }
 }
 
