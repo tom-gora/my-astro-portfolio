@@ -25,6 +25,17 @@ const projects = (await getCollection("work"))
   .sort((a, b) => a.data.index - b.data.index)
   .slice(0, 3);
 
+// View-transition origin ghosts: zero-height, invisible stand-ins for
+// every card NOT rendered on this page (including featured entries
+// sliced off), so navigating home -> /work/ pairs every card and the
+// browser animates height + opacity into the full card state.
+const renderedIds = new Set(projects.map((project) => project.id));
+const ghosts = (await getCollection("work"))
+  .filter((piece) => {
+    return !renderedIds.has(piece.id);
+  })
+  .sort((a, b) => a.data.index - b.data.index);
+
 // Full Astro Component Syntax:
 // https://docs.astro.build/basics/astro-components/
 ---
@@ -86,6 +97,11 @@ const projects = (await getCollection("work"))
             {projects.map((project) => (
               <li>
                 <PortfolioPreview project={project} />
+              </li>
+            ))}
+            {ghosts.map((project) => (
+              <li>
+                <div class="card-ghost" style={`view-transition-name: card-${project.id}`} />
               </li>
             ))}
           </Grid>
@@ -186,6 +202,15 @@ const projects = (await getCollection("work"))
     .cta {
       grid-area: cta;
     }
+  }
+
+  /* View-transition origin ghosts: rendered so the browser pairs them
+     with the /work/ cards, but zero-height and invisible at rest. On
+     navigation the pair morph animates height and opacity into the
+     full card state. */
+  .card-ghost {
+    height: 0;
+    opacity: 0;
   }
 
   /* ====================================================== */
