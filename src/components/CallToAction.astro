@@ -1,6 +1,6 @@
 ---
 interface Props {
-	href: string;
+  href: string;
 }
 
 const { href } = Astro.props;
@@ -9,67 +9,66 @@ const { href } = Astro.props;
 <a href={href}><slot /></a>
 
 <style>
-	a {
-		position: relative;
-    width: fit-content;
-    margin-inline: auto;
-		display: flex;
-		place-content: center;
-		text-align: center;
-		padding: 0.56em 2em;
-		gap: 0.8em;
-		color: var(--accent-text-over);
-		text-decoration: none;
-		line-height: 1.1;
-		border-radius: 0.75rem;
-		corner-shape: squircle;
-		overflow: hidden;
-		background: var(--accent-fill);
-		white-space: nowrap;
-	}
+a {
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+  display: flex;
+  place-content: center;
+  text-align: center;
+  padding: 0.5rem 2rem;
+  gap: 0.8em;
+  color: var(--accent-text-over);
+  text-decoration: none;
+  line-height: 1.1;
+  border-radius: 0.75rem;
+  corner-shape: squircle;
+  overflow: hidden;
+  background: var(--accent-fill);
+  white-space: nowrap;
+}
 
-	@media (prefers-reduced-motion: no-preference) {
-		a {
-			transition: transform var(--theme-transition);
-		}
+@media (prefers-reduced-motion: no-preference) {
+  a {
+    transition: transform var(--theme-transition);
+  }
 
-		/* Pressed feedback. */
-		a:active {
-			transform: translateY(1px) scale(0.99);
-		}
-	}
+  /* Pressed  */
+  a:active {
+    transform: translateY(1px) scale(0.99);
+  }
+}
 
-	/* A focus ring that survives the rose fill. */
-	a:focus-visible {
-		outline: 2px solid var(--ink);
-		outline-offset: 2px;
-	}
+a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
 
-	@media (min-width: 20em) {
-		a {
-			font-size: var(--text-lg);
-		}
-	}
+@media (width > 30rem) {
+  a {
+    font-size: var(--text-lg);
+  }
+}
 
-	/* Overlay for hover effects. */
-	a::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		pointer-events: none;
-		transition: background-color var(--theme-transition);
-		mix-blend-mode: overlay;
-	}
+/* Overlay for hover effects. */
+a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: background-color var(--theme-transition);
+  mix-blend-mode: overlay;
+}
 
-	a:focus::after,
-	a:hover::after {
-		background-color: hsla(var(--wash-basis), 0.3);
-	}
+a:focus::after,
+a:hover::after {
+  background-color: hsla(var(--wash-basis), 0.3);
+}
 
-	@media (min-width: 50em) {
-		a {
-			padding: 1.125rem 2.5rem;
-			font-size: var(--text-xl);
-		}
-	}
+@media (width > 48rem) {
+  a {
+    padding: 1.125rem 2.5rem;
+    font-size: var(--text-xl);
+  }
+}
 </style>

@@ -1,89 +1,80 @@
 ---
-import { ClientRouter } from 'astro:transitions';
-import '../styles/global.css';
+import { ClientRouter } from "astro:transitions";
+import "../styles/global.css";
 
 interface Props {
-	title?: string | undefined;
-	description?: string | undefined;
+  title?: string | undefined;
+  description?: string | undefined;
 }
 
-const {
-	title = 'Tom Gora: Personal Site',
-	description = 'The personal site of Tom Gora',
-} = Astro.props;
+const { title = "Tom Gora: Personal Site", description = "The personal site of Tom Gora" } =
+  Astro.props;
 ---
 
-<meta charset="UTF-8" />
-<meta name="color-scheme" content="light dark" />
-<meta name="description" property="og:description" content={description} />
-<meta name="viewport" content="width=device-width" />
-<meta name="generator" content={Astro.generator} />
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light dark">
+<meta name="description" property="og:description" content={description}>
+<meta name="viewport" content="width=device-width">
+<meta name="generator" content={Astro.generator}>
 <title>{title}</title>
 
-<link rel="icon" type="image/png" href="/favicon-32x32.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="icon" type="image/png" href="/favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link
-	href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Rubik:wght@500;600&display=swap"
-	rel="stylesheet"
-/>
+  href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Rubik:wght@500;600&display=swap"
+  rel="stylesheet"
+>
 <ClientRouter />
 <script is:inline>
-	// This code is inlined in the head to make dark mode instant & blocking.
-	const getThemePreference = () => {
-		// Explicit ?theme= override wins — lets captures/QA pin a theme.
-		const forced = new URLSearchParams(location.search).get('theme');
-		if (forced === 'dark' || forced === 'light') return forced;
-		if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-			return localStorage.getItem('theme');
-		}
-		return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-	};
-	const isDark = getThemePreference() === 'dark';
-	document.documentElement.classList[isDark ? 'add' : 'remove']('theme-dark');
+// This code is inlined in the head to make dark mode instant & blocking.
+const getThemePreference = () => {
+  // Explicit ?theme= override wins — lets captures/QA pin a theme.
+  const forced = new URLSearchParams(location.search).get("theme");
+  if (forced === "dark" || forced === "light") return forced;
+  if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
+    return localStorage.getItem("theme");
+  }
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+};
+const isDark = getThemePreference() === "dark";
+document.documentElement.classList[isDark ? "add" : "remove"]("theme-dark");
 
-	if (typeof localStorage !== 'undefined') {
-		// Watch the document element and persist user preference when it changes.
-		const observer = new MutationObserver(() => {
-			const isDark = document.documentElement.classList.contains('theme-dark');
-			localStorage.setItem('theme', isDark ? 'dark' : 'light');
-		});
-		observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-	}
+if (typeof localStorage !== "undefined") {
+  // Watch the document element and persist user preference when it changes.
+  const observer = new MutationObserver(() => {
+    const isDark = document.documentElement.classList.contains("theme-dark");
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+  });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+}
 
-	// The ClientRouter swaps <html> attributes from the incoming document,
-	// which drops theme-dark (the server cannot know the preference).
-	// Setting it on the INCOMING document before the swap means the fresh
-	// <html> carries it immediately — no flash — and custom elements that
-	// read the class on upgrade (theme toggle) initialize correctly.
-	// Inline scripts are kept, not re-run, across swaps: one listener total.
-	document.addEventListener('astro:before-swap', (event) => {
-		const dark = getThemePreference() === 'dark';
-		event.newDocument.documentElement.classList[dark ? 'add' : 'remove']('theme-dark');
+document.addEventListener("astro:before-swap", (event) => {
+  const dark = getThemePreference() === "dark";
+  event.newDocument.documentElement.classList[dark ? "add" : "remove"]("theme-dark");
 
-		// Card entrance choreography: cards whose view-transition name has
-		// no counterpart on the outgoing page (no pair to morph) are
-		// un-named — so no group, no default fade — flagged with a class
-		// whose slide-in plays right after the transition overlay lifts.
-		// The old page's names are read here, while its DOM is still live.
-		// The [style*=] selector is deliberate: ghosts, cards and figures
-		// all carry inline names, and future origin points should count
-		// without touching this script.
-		const outgoingNames = new Set(
-			[...document.querySelectorAll("[style*='view-transition-name']")].map(
-				(el) => el.style.viewTransitionName,
-			),
-		);
-		for (const el of event.newDocument.querySelectorAll(
-			"[style*='view-transition-name']",
-		)) {
-			if (
-				el.style.viewTransitionName &&
-				!outgoingNames.has(el.style.viewTransitionName)
-			) {
-				el.style.viewTransitionName = 'none';
-				el.classList.add('card-enter');
-			}
-		}
-	});
+  const outgoingNames = new Set(
+    [...document.querySelectorAll("[style*='view-transition-name']")].map(
+      (el) => el.style.viewTransitionName,
+    ),
+  );
+  for (const el of event.newDocument.querySelectorAll("[style*='view-transition-name']")) {
+    if (el.style.viewTransitionName && !outgoingNames.has(el.style.viewTransitionName)) {
+      el.style.viewTransitionName = "none";
+      el.classList.add("card-enter");
+    }
+  }
+});
+
+// fallback to force animation of bulb as firefox does not play it inconsistent with chrome that does
+document.addEventListener("astro:page-load", (event) => {
+  const dark = getThemePreference() === "dark";
+  const bulb = document.getElementById("bulb");
+  if (bulb && dark) {
+    bulb.getAnimations().forEach((anim) => {
+      anim.cancel();
+      anim.play();
+    });
+  }
+});
 </script>

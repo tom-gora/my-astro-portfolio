@@ -205,7 +205,7 @@ const formatDate = (date) => {
 	.back-link,
 	.content :global(a) {
 		text-decoration: 1px solid underline transparent;
-		text-underline-offset: 0.25em;
+		text-underline-offset: 0.25rem;
 		transition: text-decoration-color var(--theme-transition);
 	}
 
@@ -216,7 +216,7 @@ const formatDate = (date) => {
 		text-decoration-color: currentColor;
 	}
 
-	@media (min-width: 50em) {
+	@media (width > 48rem) {
 		.back-link {
       font-weight: bold;
 			align-self: flex-start;

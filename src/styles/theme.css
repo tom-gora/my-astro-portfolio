@@ -1,0 +1,133 @@
+@layer theme {
+  :root {
+    color-scheme: light;
+
+    --neutral-1: hsla(222, 20%, 10%, 1); /* #14171F */
+    --neutral-2: hsla(222, 15%, 13%, 1); /* #1C1F26 */
+    --neutral-3: hsla(220, 12%, 19%, 1); /* #2B2F36 */
+    --neutral-4: hsla(224, 11%, 26%, 1); /* #3B3F4A */
+    --neutral-5: hsla(227, 11%, 35%, 1); /* #4F5463 */
+    --neutral-6: hsla(227, 8%, 52%, 1); /* #7B7F8E */
+    --neutral-7: hsla(226, 10%, 60%, 1); /* #8F94A3 */
+    --neutral-8: hsla(226, 13%, 68%, 1); /* #A3A8B8 */
+    --neutral-9: hsla(223, 14%, 75%, 1); /* #B6BBC8 */
+    --neutral-10: hsla(224, 14%, 79%, 1); /* #C2C6D1 */
+    --neutral-11: hsla(222, 17%, 85%, 1); /* #D2D6DF */
+    --neutral-12: hsla(218, 17%, 91%, 1); /* #E4E7EC */
+
+    /* Semantic aliases */
+    --canvas: var(--neutral-12);
+    --ink: var(--neutral-1);
+    --ink-soft: var(--neutral-2);
+    --ink-body: var(--neutral-4);
+    --ink-muted: var(--neutral-5);
+    --wash-basis: 218, 17%, 91%;
+
+    --surface-1: linear-gradient(
+      0.2turn,
+      color-mix(in srgb, var(--neutral-10) 80%, transparent),
+      color-mix(in srgb, var(--neutral-10) 20%, transparent)
+    );
+    --surface-2: linear-gradient(
+      0.2turn,
+      color-mix(in srgb, var(--neutral-10) 88%, transparent),
+      color-mix(in srgb, var(--neutral-10) 55%, transparent)
+    );
+    --surface-3: hsla(var(--wash-basis), 0.9);
+    --accent-light: hsla(343, 37%, 35%, 1); /* #7A384B */
+    --accent-regular: hsla(349, 35%, 53%, 1); /* #B15D6D */
+    --accent-dark: hsla(348, 42%, 70%, 1); /* #D3929F */
+    --accent-ink: hsla(347, 36%, 44%, 1); /* #994859 */
+    --accent-fill: hsla(350, 34%, 45%, 1); /* #9A4C59 */
+    --accent-overlay: hsla(347, 60%, 55%, 0.33); /* #D1476554 */
+    --accent-subtle-overlay: var(--accent-overlay);
+    --accent-text-over: var(--canvas);
+    --accent-border-thick: 4px var(--accent-regular) solid;
+
+    --link-color: var(--accent-ink);
+
+    /* Hexagonal portrait offset shadow (hard, no blur). */
+    --portrait-shadow: var(--ink-muted);
+
+    --badge-ink: hsla(220, 22%, 88%, 1); /* #DADEE7 */
+
+    /* Gradients */
+    --gradient-stop-2: var(--accent-regular);
+    --gradient-stop-3: var(--accent-dark);
+    --gradient-subtle: linear-gradient(150deg, var(--neutral-11) 19%, var(--canvas) 150%);
+
+    /* Shadows */
+    --shadow-sm:
+      0px 6px 3px rgba(9, 11, 17, 0.01), 0px 4px 2px rgba(9, 11, 17, 0.01),
+      0px 2px 2px rgba(9, 11, 17, 0.02), 0px 0px 1px rgba(9, 11, 17, 0.03);
+    --shadow-md:
+      0px 28px 11px rgba(9, 11, 17, 0.01), 0px 16px 10px rgba(9, 11, 17, 0.03),
+      0px 7px 7px rgba(9, 11, 17, 0.05), 0px 2px 4px rgba(9, 11, 17, 0.06);
+
+    /* Text Sizes */
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-md: 1.125rem;
+    --text-lg: 1.25rem;
+    --text-xl: 1.625rem;
+    --text-2xl: 2.125rem;
+    --text-3xl: 2.625rem;
+    --text-4xl: 3.5rem;
+    --text-5xl: 4.5rem;
+
+    /* TODO: convert to Astro's <Font> */
+    /* Fonts */
+    --font-system:
+      system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell,
+      "Open Sans", "Helvetica Neue", sans-serif;
+    --font-body: "Public Sans", var(--font-system);
+    --font-brand: Rubik, var(--font-system);
+
+    /* Transitions */
+    --theme-transition: 0.2s ease-in-out;
+
+    /* View-transition */
+    --vt-duration: 0.6s;
+  }
+
+  :root.theme-dark {
+    color-scheme: dark;
+
+    --neutral-1: hsla(228, 45%, 98%, 1); /* #F8F9FC */
+    --neutral-2: hsla(223, 24%, 94%, 1); /* #ECEEF3 */
+    --neutral-3: hsla(222, 19%, 89%, 1); /* #DEE1E8 */
+    --neutral-4: hsla(222, 14%, 81%, 1); /* #C8CCD5 */
+    --neutral-5: hsla(221, 11%, 71%, 1); /* #ADB2BD */
+    --neutral-6: hsla(229, 10%, 42%, 1); /* #606476 */
+    --neutral-7: hsla(229, 12%, 34%, 1); /* #4C5061 */
+    --neutral-8: hsla(227, 13%, 28%, 1); /* #3E4251 */
+    --neutral-9: hsla(227, 15%, 24%, 1); /* #343846 */
+    --neutral-10: hsla(227, 14%, 19%, 1); /* #2A2D37 */
+    --neutral-11: hsla(224, 14%, 16%, 1); /* #23262F */
+    --neutral-12: hsla(224, 15%, 14%, 1); /* #1E2129 */
+
+    --wash-basis: 224, 15%, 14%;
+
+    --accent-light: hsla(329, 35%, 31%, 1); /* #6B3350 */
+    --accent-regular: hsla(349, 38%, 59%, 1); /* #BE6F7D */
+    --accent-dark: hsla(348, 42%, 70%, 1); /* #D3929F */
+    --accent-ink: hsla(348, 42%, 70%, 1); /* #D3929F */
+    --accent-fill: hsla(349, 33%, 49%, 1); /* #A65463 */
+    --accent-overlay: hsla(347, 70%, 55%, 0.33); /* #DD3C5F54 */
+    --accent-subtle-overlay: hsla(347, 70%, 45%, 0.33); /* #C3224554 */
+    --accent-text-over: var(--ink);
+
+    --link-color: var(--accent-ink);
+    --portrait-shadow: hsla(227, 30%, 9%, 1); /* #10131E */
+
+    --gradient-stop-2: var(--accent-regular);
+    --gradient-subtle: linear-gradient(150deg, var(--neutral-11) 19%, var(--canvas) 81%);
+
+    --shadow-sm:
+      0px 6px 3px rgba(255, 255, 255, 0.01), 0px 4px 2px rgba(255, 255, 255, 0.01),
+      0px 2px 2px rgba(255, 255, 255, 0.02), 0px 0px 1px rgba(255, 255, 255, 0.03);
+    --shadow-md:
+      0px 28px 11px rgba(255, 255, 255, 0.01), 0px 16px 10px rgba(255, 255, 255, 0.03),
+      0px 7px 7px rgba(255, 255, 255, 0.05), 0px 2px 4px rgba(255, 255, 255, 0.06);
+  }
+}

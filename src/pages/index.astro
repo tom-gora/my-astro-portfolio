@@ -128,7 +128,7 @@ const ghosts = (await getCollection("work"))
     font-family: var(--font-brand);
     font-weight: 600;
     font-size: var(--text-sm);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.08rem;
     text-transform: uppercase;
     color: var(--ink-soft);
   }
@@ -142,7 +142,7 @@ const ghosts = (await getCollection("work"))
     flex-wrap: wrap;
   }
 
-  @media (min-width: 50em) {
+  @media (width > 48rem) {
     .hero {
       display: grid;
       grid-template-columns: 6fr 4fr;
@@ -170,7 +170,7 @@ const ghosts = (await getCollection("work"))
     font-size: var(--text-2xl);
   }
 
-  @media (min-width: 50em) {
+  @media (width > 48rem) {
     .section {
       grid-template-columns: repeat(4, 1fr);
       grid-template-areas: "header header header header" "gallery gallery gallery gallery";
@@ -204,16 +204,12 @@ const ghosts = (await getCollection("work"))
     }
   }
 
-  /* View-transition origin ghosts: rendered so the browser pairs them
-     with the /work/ cards, but invisible at rest. The border-box is
-     card-sized (via padding — pure vertical morph, no height-growth
-     shear) while the li clips it to a zero layout footprint. */
   .card-ghost {
     opacity: 0;
     height: 0;
     padding-block: 5.5rem;
 
-    @media (width >= 50em) {
+    @media (width >= 48rem) {
       padding-block: 11rem;
     }
   }

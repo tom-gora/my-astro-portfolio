@@ -1,0 +1,99 @@
+@layer motion {
+  /* ================================================================
+     View transitions — cross-document, native, zero JavaScript.
+     Opt-in via @view-transition: engines without support (Firefox < 162,
+     Safari < 18.2) ignore this entirely and fall back to regular loads.
+     Reduced-motion users get plain navigation, like every other motion
+     on this site. All VT CSS lives here because the DESTINATION page's
+     stylesheet drives the whole transition in cross-document mode.
+     ================================================================ */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+
+    /* Pacing: 2× the UA defaults. The backdrop NEVER moves — the waves are
+       the page's identity, so no root-level transform animations, ever. */
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation-duration: 0.5s; /* 2× the UA default 0.25s */
+    }
+
+    /* The page itself NEVER fades. The waves, noise and canvas are
+       pixel-identical across pages, so a whole-page dissolve reads as a
+       flash of dark/light fading into itself. Root = hard cut; the only
+       visible motion is the named groups: chrome holds, the card
+       travels, the title swaps. */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+    }
+
+    ::view-transition-group(*) {
+      animation-duration: var(--vt-duration);
+    }
+
+    /* Titles: the outgoing string is CUT, not faded — gone within the
+       first frame, so the incoming fade can never overlap it. The group
+       still snaps to the incoming title's geometry in that same instant;
+       the new string then fades in alone, in place, unscaled. */
+    ::view-transition-group(hero-title) {
+      animation-duration: 0.01s;
+    }
+
+    ::view-transition-old(hero-title) {
+      animation-duration: 0.01s;
+    }
+
+    ::view-transition-new(hero-title) {
+      animation-duration: 0.35s;
+    }
+
+    /* The anchor indicator travels between its positions: snappy slide,
+       shorter than the page morphs. */
+    ::view-transition-group(nav-indicator) {
+      animation-duration: 0.25s;
+      animation-timing-function: ease-out;
+    }
+  }
+
+  /* --- Named groups -----------------------------------------------------
+     Small, stable, per-page recurring elements get their own snapshot so
+     they hold position while the page around them settles. Names must be
+     unique per document — duplicates skip the whole transition. TEXT is
+     deliberately never named: two different strings in one group would
+     crossfade and scale on top of each other. */
+  @media (width >= 48rem) {
+    /* Desktop pill bar only: the mobile bottom-sheet reuses .nav-items and
+       fixed elements must never morph between documents. */
+    .nav-items {
+      view-transition-name: site-nav;
+    }
+  }
+
+  .theme-toggle {
+    view-transition-name: theme-toggle;
+  }
+
+  /* The one text element with a dedicated treatment: a hard swap into a
+     fade-in (see the title rules in the transition block above). */
+  .hero .title {
+    view-transition-name: hero-title;
+  }
+
+  /* Cards without a counterpart on the outgoing page are un-named at
+     swap time (see the before-swap choreography in MainHead) and enter
+     with a simple slide the moment the overlay lifts. The delay shares
+     the transition's clock so the slide starts as the overlay lifts. */
+  @media (width >= 48rem) and (prefers-reduced-motion: no-preference) {
+    .card-enter {
+      animation: card-enter 500ms ease-out both;
+    }
+  }
+
+  @keyframes card-enter {
+    from {
+      transform: translateY(100rem);
+    }
+  }
+}

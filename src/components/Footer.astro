@@ -7,16 +7,17 @@ const astroVersion = Astro.generator.split(".")[0].replace("v", "");
 <footer>
   <div class="group">
     <p>
-      Developed in Scotland
-      <Icon name="emojione:flag-scotland" size="1.33em" /><br class="dirty-mobile-break">
-      with Love
-      <Icon name="mdi:heart" size="1.33em" /> and powered by
+      Made with Love
+      <Icon name="mdi:heart" is:inline="true" size="1.25rem" /> and Scottish weather.<br
+        class="dirty-mobile-break"
+      >
+      Powered by
       <a href="https://astro.build/">{astroVersion + " "}</a>
-      <Icon name="mdi:rocket-launch" size="1.33em" />
+      <Icon name="energy-icons:rocket-20" size="1.33rem" />
     </p>
     <p>
       &copy; {currentYear} Tom Gora
-      <Icon name="iconoir:developer" size="1.33em" />
+      <Icon name="emojione:flag-scotland" is:inline="true" size="1.25rem" />
     </p>
   </div>
   <p class="socials">
@@ -46,13 +47,26 @@ footer {
 footer a {
   color: var(--ink);
   text-decoration: 1px solid underline transparent;
-  text-underline-offset: 0.25em;
+  text-underline-offset: 0.25rem;
   transition: text-decoration-color var(--theme-transition);
 }
 
 footer a:hover,
 footer a:focus {
   text-decoration-color: currentColor;
+}
+
+[data-icon="mdi:heart"] {
+  color: var(--accent-regular);
+}
+
+[data-icon="emojione:flag-scotland"] {
+  filter: hue-rotate(40deg) saturate(0.5);
+}
+
+[data-icon="energy-icons:rocket-20"],
+[data-icon="streamline-pixel:beauty-beard-style"] {
+  color: var(--ink);
 }
 
 .group {
@@ -64,11 +78,11 @@ footer a:focus {
 .socials {
   display: flex;
   justify-content: center;
-  gap: 1rem;
-  flex-wrap: wrap;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
 }
 
-@media (min-width: 50em) {
+@media (width > 48rem) {
   footer {
     flex-direction: row;
     justify-content: space-between;
@@ -82,6 +96,7 @@ footer a:focus {
   }
 
   .socials {
+    gap: 1rem;
     justify-content: flex-end;
   }
   .dirty-mobile-break {

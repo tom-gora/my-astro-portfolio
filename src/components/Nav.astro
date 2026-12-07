@@ -71,8 +71,7 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
     <ul class="nav-items">
       {textLinks.map(({ label, href }) => (
         <li>
-          {Astro.url.pathname === href ||
-          (href !== "/" && Astro.url.pathname.startsWith(href)) ? (
+          {Astro.url.pathname === href || (href !== "/" && Astro.url.pathname.startsWith(href)) ? (
             <span aria-current="page">{label}</span>
           ) : (
             <a href={href}>{label}</a>
@@ -97,8 +96,7 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
     <ul class="nav-items">
       {textLinks.map(({ label, href }) => (
         <li>
-          {Astro.url.pathname === href ||
-          (href !== "/" && Astro.url.pathname.startsWith(href)) ? (
+          {Astro.url.pathname === href || (href !== "/" && Astro.url.pathname.startsWith(href)) ? (
             <span aria-current="page">{label}</span>
           ) : (
             <a href={href}>{label}</a>
@@ -151,7 +149,7 @@ class MenuButton extends HTMLElement {
       setExpanded(e.matches);
       btn.hidden = e.matches;
     };
-    const mediaQueries = window.matchMedia("(min-width: 50em)");
+    const mediaQueries = window.matchMedia("(width > 48rem)");
     handleViewports(mediaQueries);
     mediaQueries.addEventListener("change", handleViewports);
   }
@@ -167,11 +165,11 @@ nav {
   font-weight: 500;
   margin-block-end: 3.5rem;
 
-  @media (width >= 50em) {
+  @media (width >= 48rem) {
     display: block grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    padding: 2.5rem 5rem;
+    padding: 2.5rem 3rem;
     gap: 1rem;
   }
 }
@@ -182,7 +180,7 @@ nav {
   gap: 0.5rem;
   padding: 1.5rem;
 
-  @media (width >= 50em) {
+  @media (width >= 48rem) {
     padding: 0;
     justify-content: flex-start;
     gap: 2rem;
@@ -198,7 +196,7 @@ nav {
   color: var(--ink);
   text-decoration: none;
 
-  @media (width >= 50em) {
+  @media (width >= 48rem) {
     font-size: var(--text-lg);
   }
 }
@@ -273,7 +271,7 @@ nav {
   inset-block-end: 0;
   inset-inline-end: 0;
 
-  @media (width >= 50em) {
+  @media (width >= 48rem) {
     display: contents;
   }
 }
@@ -290,11 +288,12 @@ nav {
   background-color: var(--canvas);
   border-radius: 0.5rem;
 
-  @media (width >= 50em) {
+  @media (width >= 48rem) {
     position: relative;
     flex-direction: row;
     font-size: var(--text-sm);
     border: 1px solid transparent;
+    padding: 1rem 1.5rem 1.25rem 1.5rem;
     /* Same frosted wash as the pills (--surface-1). */
     background: var(--surface-1);
   }
@@ -310,8 +309,8 @@ nav {
     height: 0.5rem;
     bottom: calc(anchor(bottom) - 0.75rem);
     border-radius: 5rem;
-    left: anchor(left);
-    right: anchor(right);
+    left: calc(anchor(left) + 0.5rem);
+    right: calc(anchor(right) + 0.5rem);
     background: var(--accent-fill);
     transition: left 250ms right 250ms;
     /* Its own view-transition group: between pages the browser
@@ -334,7 +333,7 @@ nav {
       padding-block: 0.21rem;
     }
 
-    @media (width >= 50em) {
+    @media (width >= 48rem) {
       padding: 0.5rem 1rem;
       border-radius: 0.5rem;
       @supports (text-box-trim: trim-both) {
@@ -350,6 +349,9 @@ nav {
       color: var(--link-color);
       transition: color 250ms;
     }
+  }
+  span[aria-current="page"] {
+    pointer-events: none;
   }
 
   [aria-current] {
@@ -378,12 +380,12 @@ nav {
     z-index: -1;
     filter: blur(0.5rem);
 
-    @media (width >= 50em) {
+    @media (width >= 48rem) {
       display: none;
     }
   }
 
-  @media (width >= 50em) {
+  @media (width >= 48rem) {
     --icon-padding: 0.375rem;
 
     justify-self: flex-end;
@@ -404,7 +406,7 @@ nav {
   gap: 0.625rem;
   font-size: var(--icon-size);
 
-  @media (width >= 60em) {
+  @media (width >= 60rem) {
     justify-content: flex-end;
     gap: 0;
   }

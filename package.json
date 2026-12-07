@@ -17,11 +17,13 @@
     "@iconify-json/devicon": "^1.2.87",
     "@iconify-json/devicon-plain": "^1.2.78",
     "@iconify-json/emojione": "^1.2.3",
+    "@iconify-json/energy-icons": "^1.2.4",
     "@iconify-json/file-icons": "^1.2.2",
     "@iconify-json/grommet-icons": "^1.2.4",
     "@iconify-json/iconoir": "^1.2.12",
     "@iconify-json/mdi": "^1.2.3",
     "@iconify-json/simple-icons": "^1.2.105",
+    "@iconify-json/streamline-pixel": "^1.2.0",
     "esbuild": "^0.28.2"
   }
 }
