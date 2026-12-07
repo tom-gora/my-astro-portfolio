@@ -84,16 +84,13 @@ theme-toggle {
   left: calc(anchor(right) - 16rem);
   top: calc(anchor(top) - 2rem);
   view-transition-name: bulb;
-}
 
-@media (width > 48rem) {
-  #bulb {
+  @media (width > 48rem) {
     left: calc(anchor(right) - 11rem);
     top: calc(anchor(top) - 4rem);
   }
-}
-@media (width > 55rem) {
-  #bulb {
+
+  @media (width > 55rem) {
     left: calc(anchor(right) - 7.5rem);
     top: calc(anchor(top) - 4rem);
   }
@@ -104,23 +101,26 @@ theme-toggle {
     transform: rotate(0deg);
   }
   to {
-    transform: rotate(-3deg); /* matches the start of bulb-settle */
+    transform: rotate(-5deg); /* matches the start of bulb-settle */
   }
 }
 
 @keyframes bulb-settle {
   from {
-    transform: rotate(-3deg);
+    transform: rotate(-5deg);
   }
   to {
     transform: rotate(0deg);
   }
 }
 
-/* The swing is motion; the glow itself is a state and stays. */
+/* The swing is motion, triggered by events (first load in dark, toggle
+   to dark) via the .swing-now class — never bound to the persistent
+   theme state, so navigations can never re-fire it. The glow itself is
+   a state and stays. */
 @media (prefers-reduced-motion: no-preference) {
-  :global(.theme-dark) #bulb {
-    transform-origin: top center; /* adjust to the cord's anchor point */
+  :global(.theme-dark #bulb.swing-now) {
+    transform-origin: top center; /* the cord's anchor point */
     animation:
       bulb-pull 150ms ease-out both,
       bulb-settle 1850ms
@@ -247,6 +247,7 @@ class ThemeToggle extends HTMLElement {
     super();
 
     const button = this.querySelector("button")!;
+    const bulb = this.querySelector("#bulb")!;
 
     /** Set the theme to dark/light mode. */
     const setTheme = (dark: boolean) => {
@@ -254,11 +255,25 @@ class ThemeToggle extends HTMLElement {
       button.setAttribute("aria-pressed", String(dark));
     };
 
+    /** The swing is event-driven: first load in dark, toggle to dark.
+        Never fired by navigation — the class is self-cleaning, so the
+        persisted element carries no animation between pages. */
+    const swing = () => bulb.classList.add("swing-now");
+    bulb.addEventListener("animationend", (e) => {
+      if (e.animationName === "bulb-settle") bulb.classList.remove("swing-now");
+    });
+
     // Toggle the theme when a user clicks the button.
-    button.addEventListener("click", () => setTheme(!this.isDark()));
+    button.addEventListener("click", () => {
+      const dark = !this.isDark();
+      setTheme(dark);
+      if (dark) swing();
+    });
 
     // Initialize button state to reflect current theme.
     setTheme(this.isDark());
+    // First load in dark: one swing.
+    if (this.isDark()) swing();
   }
 
   isDark() {

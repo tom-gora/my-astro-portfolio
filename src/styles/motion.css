@@ -61,13 +61,13 @@
        only these groups carry — the ghost-slide pairs keep the longer
        shared clock untouched. */
     ::view-transition-group(.slug-hero) {
-      animation-duration: 0.25s;
+      animation-duration: 0.15s;
       animation-timing-function: ease-out;
     }
 
     ::view-transition-old(.slug-hero),
     ::view-transition-new(.slug-hero) {
-      animation-duration: 0.25s;
+      animation-duration: 0.15s;
     }
   }
 
