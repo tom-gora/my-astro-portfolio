@@ -55,6 +55,20 @@
       animation-duration: 0.25s;
       animation-timing-function: ease-out;
     }
+
+    /* Work <-> slug swaps: the shared feature element travels snappy.
+       The pair is tagged via the figure's view-transition-class, which
+       only these groups carry — the ghost-slide pairs keep the longer
+       shared clock untouched. */
+    ::view-transition-group(.slug-hero) {
+      animation-duration: 0.25s;
+      animation-timing-function: ease-out;
+    }
+
+    ::view-transition-old(.slug-hero),
+    ::view-transition-new(.slug-hero) {
+      animation-duration: 0.25s;
+    }
   }
 
   /* --- Named groups -----------------------------------------------------

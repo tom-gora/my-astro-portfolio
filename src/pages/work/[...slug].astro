@@ -178,9 +178,12 @@ const formatDate = (date) => {
 		border: var(--accent-border-thick);
 	}
 
-	/* View-transition group wrapper for the hero image. */
+	/* View-transition group wrapper for the hero image. Its class tags
+	   the work<->slug pair so it can run a snappier clock than the
+	   ghost-slide pairs. */
 	.content :global(figure) {
 		margin: 0;
+		view-transition-class: slug-hero;
 	}
 
 	.content :global(blockquote) {
