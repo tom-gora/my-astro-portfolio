@@ -6,6 +6,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 // Component Imports
 import CallToAction from "../components/CallToAction.astro";
+import CardGhosts from "../components/CardGhosts.astro";
 import Grid from "../components/Grid.astro";
 import Hero from "../components/Hero.astro";
 import { Icon } from "astro-icon/components";
@@ -24,17 +25,6 @@ const projects = (await getCollection("work"))
   })
   .sort((a, b) => a.data.index - b.data.index)
   .slice(0, 3);
-
-// View-transition origin ghosts: zero-height, invisible stand-ins for
-// every card NOT rendered on this page (including featured entries
-// sliced off), so navigating home -> /work/ pairs every card and the
-// browser animates height + opacity into the full card state.
-const renderedIds = new Set(projects.map((project) => project.id));
-const ghosts = (await getCollection("work"))
-  .filter((piece) => {
-    return !renderedIds.has(piece.id);
-  })
-  .sort((a, b) => a.data.index - b.data.index);
 
 // Full Astro Component Syntax:
 // https://docs.astro.build/basics/astro-components/
@@ -99,12 +89,8 @@ const ghosts = (await getCollection("work"))
                 <PortfolioPreview project={project} />
               </li>
             ))}
-            {ghosts.map((project) => (
-              <li>
-                <div class="card-ghost" style={`view-transition-name: card-${project.id}`} />
-              </li>
-            ))}
           </Grid>
+          <CardGhosts exclude={projects.map((project) => project.id)} />
         </div>
 
         <div class="cta">
@@ -202,21 +188,6 @@ const ghosts = (await getCollection("work"))
     .cta {
       grid-area: cta;
     }
-  }
-
-  .card-ghost {
-    opacity: 0;
-    height: 0;
-    padding-block: 5.5rem;
-
-    @media (width >= 48rem) {
-      padding-block: 11rem;
-    }
-  }
-
-  li:has(.card-ghost) {
-    height: 0;
-    overflow: clip;
   }
 
   /* ====================================================== */

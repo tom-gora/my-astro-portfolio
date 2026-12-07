@@ -89,3 +89,29 @@
     }
   }
 }
+
+/* View-transition origin ghosts: invisible stand-ins for every work
+   card a page does NOT render, so any navigation pairs every card —
+   no entry-only fades, no second-stage entrance. The strip is a
+   zero-height clipped grid matching the card columns, so origins sit
+   under the destination columns and every travel stays vertical. */
+.ghost-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  height: 0;
+  overflow: clip;
+
+  @media (width >= 50em) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.card-ghost {
+  opacity: 0;
+  height: 0;
+  padding-block: 5.5rem;
+
+  @media (width >= 50em) {
+    padding-block: 11rem;
+  }
+}

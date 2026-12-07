@@ -1,0 +1,21 @@
+---
+import { getCollection } from "astro:content";
+
+interface Props {
+	/** Slugs already rendered as real cards on this page — they get no ghost. */
+	exclude?: string[];
+}
+
+const { exclude = [] } = Astro.props;
+const skip = new Set(exclude);
+
+const ghosts = (await getCollection("work"))
+	.filter((piece) => !skip.has(piece.id))
+	.sort((a, b) => a.data.index - b.data.index);
+---
+
+<div class="ghost-strip" aria-hidden="true">
+	{ghosts.map((project) => (
+		<div class="card-ghost" style={`view-transition-name: card-${project.id}`} />
+	))}
+</div>

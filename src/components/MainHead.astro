@@ -52,18 +52,6 @@ if (typeof localStorage !== "undefined") {
 document.addEventListener("astro:before-swap", (event) => {
   const dark = getThemePreference() === "dark";
   event.newDocument.documentElement.classList[dark ? "add" : "remove"]("theme-dark");
-
-  const outgoingNames = new Set(
-    [...document.querySelectorAll("[style*='view-transition-name']")].map(
-      (el) => el.style.viewTransitionName,
-    ),
-  );
-  for (const el of event.newDocument.querySelectorAll("[style*='view-transition-name']")) {
-    if (el.style.viewTransitionName && !outgoingNames.has(el.style.viewTransitionName)) {
-      el.style.viewTransitionName = "none";
-      el.classList.add("card-enter");
-    }
-  }
 });
 
 // fallback to force animation of bulb as firefox does not play it inconsistent with chrome that does
