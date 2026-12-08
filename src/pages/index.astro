@@ -1,10 +1,9 @@
 ---
 import { getCollection } from "astro:content";
 
-// Layout import — provides basic page elements: <head>, <nav>, <footer> etc.
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-// Component Imports
+// Components
 import CallToAction from "../components/CallToAction.astro";
 import CardGhosts from "../components/CardGhosts.astro";
 import Grid from "../components/Grid.astro";
@@ -13,12 +12,10 @@ import { Icon } from "astro-icon/components";
 import Pill from "../components/Pill.astro";
 import PortfolioPreview from "../components/PortfolioPreview.astro";
 import HeroImage from "../components/HeroImage.astro";
-
-// Page section components
 import ContactCTA from "../components/ContactCTA.astro";
 import Skills from "../components/Skills.astro";
 
-// Content Fetching: List four most recent work projects
+// Fetch projects server side
 const projects = (await getCollection("work"))
   .filter((piece) => {
     return piece.data.featured == true;

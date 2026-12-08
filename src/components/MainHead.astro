@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from "astro:transitions";
+import { Font } from "astro:assets";
 import "../styles/global.css";
 
 interface Props {
@@ -19,12 +20,8 @@ const { title = "Tom Gora: Personal Site", description = "The personal site of T
 <title>{title}</title>
 
 <link rel="icon" type="image/png" href="/favicon-32x32.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link
-  href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Rubik:wght@500;600&display=swap"
-  rel="stylesheet"
->
+<Font cssVariable="--font-brand" preload />
+<Font cssVariable="--font-body" preload />
 <ClientRouter />
 <script is:inline>
 // This code is inlined in the head to make dark mode instant & blocking.
