@@ -1,4 +1,4 @@
-- [ ] New clean 2 values breakpoint system (IN PROGRESS) test
+- [ ] New clean 2 values breakpoint system (IN PROGRESS)
 
 - [ ] Review and tidy up
 
