@@ -1,4 +1,5 @@
 @layer base {
+  /* standard reset */
   *,
   *::after,
   *::before {

@@ -1,8 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-import ContactCTA from "../components/ContactCTA.astro";
-import CallToAction from "../components/CallToAction.astro";
+import Contact from "../components/Contact.astro";
+import CtaLink from "../components/CtaLink.astro";
 import Icon from "../components/Icon.astro";
 import Hero from "../components/Hero.astro";
 ---
@@ -14,9 +14,9 @@ import Hero from "../components/Hero.astro";
         title="About Me"
         tagline="Thanks for stopping by. Read below to learn more about myself and my background, or ..."
       >
-        <CallToAction href="https://tomgora.online/assets/CV_Tom_Gora.pdf">
+        <CtaLink href="https://tomgora.online/assets/CV_Tom_Gora.pdf">
           <span style="font-size: var(--text-md);"> Simply Download My CV</span>
-        </CallToAction>
+        </CtaLink>
         <img
           width="1553"
           height="873"
@@ -77,7 +77,7 @@ import Hero from "../components/Hero.astro";
     </main>
 
     <div class="wrapper">
-      <ContactCTA />
+      <Contact />
     </div>
   </div>
 </BaseLayout>

@@ -4,7 +4,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 // Components
-import CallToAction from "../components/CallToAction.astro";
+import CtaLink from "../components/CtaLink.astro";
 import CardGhosts from "../components/CardGhosts.astro";
 import Grid from "../components/Grid.astro";
 import Hero from "../components/Hero.astro";
@@ -12,7 +12,7 @@ import { Icon } from "astro-icon/components";
 import Pill from "../components/Pill.astro";
 import PortfolioPreview from "../components/PortfolioPreview.astro";
 import HeroImage from "../components/HeroImage.astro";
-import ContactCTA from "../components/ContactCTA.astro";
+import Contact from "../components/Contact.astro";
 import Skills from "../components/Skills.astro";
 
 // Fetch projects server side
@@ -73,8 +73,8 @@ const projects = (await getCollection("work"))
     </div>
 
     <main id="main" class="wrapper stack gap-20 lg:gap-48">
-      <section class="section with-cta">
-        <header class="section-header stack gap-2 lg:gap-4">
+      <section class="with-cta">
+        <header class="stack gap-2 lg:gap-4">
           <h2>Featured Projects</h2>
           <p>Take a look below at some of my featured work:</p>
         </header>
@@ -87,15 +87,17 @@ const projects = (await getCollection("work"))
               </li>
             ))}
           </Grid>
+          <!-- invisible ghost 0 opacity, 0 height elements for the give view transition a point 
+          to play from when sliding in elements from below going to work/ route-->
           <CardGhosts exclude={projects.map((project) => project.id)} />
         </div>
 
-        <div class="cta">
-          <CallToAction href="/work/"> View All </CallToAction>
+        <div class="contact">
+          <CtaLink href="/work/"> View All </CtaLink>
         </div>
       </section>
 
-      <ContactCTA />
+      <Contact />
     </main>
   </div>
 
@@ -104,6 +106,13 @@ const projects = (await getCollection("work"))
     display: flex;
     flex-direction: column-reverse;
     align-items: stretch;
+
+    @media (width > 48rem) {
+      display: grid;
+      grid-template-columns: 6fr 4fr;
+      padding-inline: 2.5rem;
+      gap: 2rem;
+    }
   }
 
   .field-label {
@@ -125,68 +134,51 @@ const projects = (await getCollection("work"))
     flex-wrap: wrap;
   }
 
-  @media (width > 48rem) {
-    .hero {
-      display: grid;
-      grid-template-columns: 6fr 4fr;
-      padding-inline: 2.5rem;
-      gap: 2rem;
-    }
-  }
 
-  /* ====================================================== */
-
-  .section {
+  section {
     display: grid;
     gap: 2rem;
-  }
 
-  .section-header {
-    justify-self: center;
-    text-align: center;
-    max-width: 50ch;
-    font-size: var(--text-md);
-    color: var(--neutral-4);
-  }
-
-  .section-header h2 {
-    font-size: var(--text-2xl);
-  }
-
-  @media (width > 48rem) {
-    .section {
+    @media (width > 48rem) {
       grid-template-columns: repeat(4, 1fr);
       grid-template-areas: "header header header header" "gallery gallery gallery gallery";
       gap: 5rem;
+
+      &.with-cta {
+        grid-template-areas: "header header header cta" "gallery gallery gallery gallery";
+      }
     }
 
-    .section.with-cta {
-      grid-template-areas: "header header header cta" "gallery gallery gallery gallery";
-    }
+    header {
+      justify-self: center;
+      text-align: center;
+      max-width: 50ch;
+      font-size: var(--text-md);
+      color: var(--neutral-4);
+      font-size: var(--text-2xl);
 
-    .section-header {
-      grid-area: header;
-      font-size: var(--text-lg);
-    }
+      @media (width > 48rem) {
+        grid-area: header;
+        font-size: var(--text-lg);
+        justify-self: flex-start;
+        text-align: left;
 
-    .section-header h2 {
-      font-size: var(--text-4xl);
+        h2 {
+          font-size: var(--text-4xl);
+        }
+      }
     }
+  }
 
-    .with-cta .section-header {
-      justify-self: flex-start;
-      text-align: left;
-    }
-
+  @media (width > 48rem) {
     .gallery {
       grid-area: gallery;
     }
 
-    .cta {
+    .contact
       grid-area: cta;
     }
   }
 
-  /* ====================================================== */
   </style>
 </BaseLayout>

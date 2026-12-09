@@ -149,7 +149,7 @@ class MenuButton extends HTMLElement {
       setExpanded(e.matches);
       btn.hidden = e.matches;
     };
-    const mediaQueries = window.matchMedia("(width > 48rem)");
+    const mediaQueries = window.matchMedia("(width > 48rem");
     handleViewports(mediaQueries);
     mediaQueries.addEventListener("change", handleViewports);
   }

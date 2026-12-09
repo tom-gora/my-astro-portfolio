@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-import ContactCTA from "../components/ContactCTA.astro";
+import Contact from "../components/Contact.astro";
 import PortfolioPreview from "../components/PortfolioPreview.astro";
 import Hero from "../components/Hero.astro";
 import Grid from "../components/Grid.astro";
@@ -27,8 +27,7 @@ const projects = (await getCollection("work")).sort((a, b) => a.data.index - b.d
       </Grid>
     </main>
     <div class="wrapper">
-      <ContactCTA />
+      <Contact />
     </div>
   </div>
 </BaseLayout>
-
