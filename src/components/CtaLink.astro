@@ -26,6 +26,34 @@ a {
   overflow: hidden;
   background: var(--accent-fill);
   white-space: nowrap;
+
+  &:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: background-color var(--theme-transition);
+    mix-blend-mode: overlay;
+  }
+
+  &:focus::after,
+  &:hover::after {
+    background-color: hsla(var(--wash-basis), 0.3);
+  }
+
+  @media (width > 30rem) {
+    font-size: var(--text-lg);
+  }
+
+  @media (width > 48rem) {
+    padding: 1.125rem 2.5rem;
+    font-size: var(--text-xl);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -33,42 +61,8 @@ a {
     transition: transform var(--theme-transition);
   }
 
-  /* Pressed  */
   a:active {
     transform: translateY(1px) scale(0.99);
-  }
-}
-
-a:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-
-@media (width > 30rem) {
-  a {
-    font-size: var(--text-lg);
-  }
-}
-
-/* Overlay for hover effects. */
-a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  transition: background-color var(--theme-transition);
-  mix-blend-mode: overlay;
-}
-
-a:focus::after,
-a:hover::after {
-  background-color: hsla(var(--wash-basis), 0.3);
-}
-
-@media (width > 48rem) {
-  a {
-    padding: 1.125rem 2.5rem;
-    font-size: var(--text-xl);
   }
 }
 </style>

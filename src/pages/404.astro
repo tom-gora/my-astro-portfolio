@@ -7,7 +7,7 @@ import PopBox from "../components/PopBox.astro";
 
 <BaseLayout title="Page Not Found" description="404 Error — this page was not found">
   <main id="main">
-    <Hero title="There is nothing in here :(" />
+    <Hero title="404" tagline="There is nothing in here :(" />
     <div class="lost-layout">
       <PopBox />
       <div class="lost-actions">
@@ -20,17 +20,10 @@ import PopBox from "../components/PopBox.astro";
 
 <style>
 main {
-  /* The landmark replaces the layout's old flex parent — keep the
-     centered column flow it had. */
   display: flex;
   flex-direction: column;
   align-items: center;
 }
-
-/* Below the md breakpoint: illustration, then Back, then Home. From md up:
-   illustration left, actions right — the mock wants Home on top, so the
-   column runs in reverse while the DOM keeps Back first for the mobile
-   stack and the tab order. */
 .lost-layout {
   display: flex;
   flex-direction: column;
@@ -41,7 +34,6 @@ main {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  /* One shared box: both actions stretch to the same width. */
   inline-size: 15rem;
   max-inline-size: 100%;
 }
@@ -56,16 +48,15 @@ main {
   .lost-layout {
     flex-direction: row;
     justify-content: center;
-    gap: 4rem;
+    gap: 8rem;
   }
 
   .lost-actions {
     flex-direction: column-reverse;
+    gap: 4rem;
   }
 }
 
-/* Back mirrors CtaLink's look with the same tokens — the page's scoped
-   styles can't reach into the component's root, so the twin lives here. */
 .lost-back {
   position: relative;
   display: flex;
@@ -83,6 +74,32 @@ main {
   font-family: var(--font-body);
   font-size: var(--text-base);
   white-space: nowrap;
+  &:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: background-color var(--theme-transition);
+    mix-blend-mode: overlay;
+  }
+
+  &:hover::after,
+  &:focus::after {
+    background-color: hsla(var(--wash-basis), 0.3);
+  }
+  @media (width > 30rem) {
+    font-size: var(--text-lg);
+  }
+
+  @media (width > 48rem) {
+    padding: 1.125rem 2.5rem;
+    font-size: var(--text-xl);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -92,39 +109,6 @@ main {
 
   .lost-back:active {
     transform: translateY(1px) scale(0.99);
-  }
-}
-
-.lost-back:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-
-/* Overlay for hover effects, as on CtaLink. */
-.lost-back::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  transition: background-color var(--theme-transition);
-  mix-blend-mode: overlay;
-}
-
-.lost-back:hover::after,
-.lost-back:focus::after {
-  background-color: hsla(var(--wash-basis), 0.3);
-}
-
-@media (width > 30rem) {
-  .lost-back {
-    font-size: var(--text-lg);
-  }
-}
-
-@media (width > 48rem) {
-  .lost-back {
-    padding: 1.125rem 2.5rem;
-    font-size: var(--text-xl);
   }
 }
 </style>

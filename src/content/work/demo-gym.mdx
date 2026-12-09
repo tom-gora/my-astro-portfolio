@@ -1,0 +1,57 @@
+---
+title: Java Gym App
+publishDate: 2023-05-14
+img: ../../assets/work/demo-gym/demo-gym-main.png
+img_alt: Screenshot of the main page for the app
+description: Custom made by me during my final year at the Edinburgh College. Featuring Java and Spring Boot.
+tags:
+  - Java
+  - Spring Boot
+  - Thymeleaf
+  - CRUD
+  - MySQL
+  - Admin Page
+  - Docker
+featured: false
+index: 6
+---
+
+import DemoVideo from "../../components/mdx/DemoVideo.astro"
+import ProjectLinks from "../../components/mdx/ProjectLinks.astro"
+
+import demoVideo01 from "../../assets/work/demo-gym/demo-gym-1.mp4";
+import demoVideo02 from "../../assets/work/demo-gym/demo-gym-2.mp4";
+
+## Java Gym App
+
+> A college project where I built a simple CRUD interface using Java to render a simple in-browser experience.
+
+<ProjectLinks liveUrl="https://javagym.tomgora.online" repoUrl="https://github.com/tom-gora/spring-boot-gym-app-college"/>
+
+#### Background
+
+The project was a personal idea and somehow challenge driven. The received task was extremely simple (in my personal view, given nearly 2 years of college have passed by then) and involved writing a simple terminal application.\
+The requirements? Read and write data from a .txt file, allow adding club members and displaying a mock "monthly receipt". And it has to be Java. I approached this differently, given that at that point I already knew I git extremely passionate about Web and had zero interest in writing yet another collection of\
+`System.out.println();` calls. And so I read the docs to learn Spring, MVC model, templating system and working with an ORM to create a basic app that is made in Java and stores data remotely, yet meets the requirements.
+
+#### What goals?
+
+- Expanding Java knowlegde beyong printing lines to CLI.
+- Using a framework to do some MVC, as at that point we mainly used PHP echo statements and jQuery.
+- Challenging myself to go an extra mile.
+
+#### Features
+
+- Simple webpage UI to deliver features that were required.
+- Basic responsiveness.
+- CRUD operations. Well, maybe CRD only. Edition was not implemented as the requirements did not ask for it.
+
+UPDATE: \*
+
+- For new server setup deployed neatly and nicely in a containerized form from openjdk alpine image and mariadb:latest
+
+
+<DemoVideo src={demoVideo01} poster="../../assets/work/demo-gym/demo-gym-main.png"/>  
+
+<DemoVideo src={demoVideo02} poster="../../assets/work/demo-gym/demo-gym-2-preview.png"/>  
+

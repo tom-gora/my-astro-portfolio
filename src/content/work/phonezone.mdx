@@ -1,0 +1,80 @@
+---
+title: PhoneZone
+publishDate: 2024-02-02
+img: ../../assets/work/phonezone/phonezone-main.png
+img_alt: Screenshot of PhoneZone landing page
+description: Custom made by me during my bachelor's year at the University of West of Scotland. Featuring TailwindCSS and PHP.
+tags:
+  - Design
+  - Front End
+  - Back End
+  - PHP
+  - MySQL
+  - Tailwind CSS
+featured: true
+index: 4
+---
+
+import DemoVideo from "../../components/mdx/DemoVideo.astro"
+import ProjectLinks from "../../components/mdx/ProjectLinks.astro"
+
+import demoVideo01 from "../../assets/work/phonezone/phonezone-2.mp4"
+import demoVideo02 from "../../assets/work/phonezone/phonezone-3.mp4"
+import demoVideo03 from "../../assets/work/phonezone/phonezone-4.mp4"
+import demoVideo04 from "../../assets/work/phonezone/phonezone-5.mp4"
+import demoVideo05 from "../../assets/work/phonezone/phonezone-6.mp4"
+
+
+## PhoneZone - Online Smartphone Butique
+
+> Project that evolved from a simple PHP class assignment into something much bigger.
+
+<ProjectLinks liveUrl="https://phonezone.tomgora.online" repoUrl="https://github.com/tom-gora/phonezone"/>
+
+#### Why?
+
+Since I was bound by the class requirements to use plain old PHP in this project I decided to improve upon provided base and add some modern spin to it, while learning a lot about integrating approaches and working with data across various technologies. The core marriage of old and new is plain PHP working in tandem with Tailwind CSS to create modern custom look to a plain old static site.
+
+#### What principles?
+
+- Redesigned database structure that is simple but neat and normalized.
+- Rather than hardcoding things in markup, I store components as HTML files fetch them, modifying them dynamically with data either on the server, or on the client with fetched data.
+- Neater project structure follows the above. Markup, js, php scripts and php pages that effectively serve as view components are separated.
+- Apart from a minimal composer package preparing api urls for oAuth, no frameworks, components or libraries were used. All dynamic elements, styles, server functions and validations are written by me without third party code. Yes, this was mundane, but was intentional and served as a great learning experience on working with both PHP and JavaScript.
+
+#### Features
+
+- Custom svg logos and graphics made in Inkscape.
+
+![Store logo designs in dark and light variants](../../assets/work/phonezone/phonezone-1.png)
+
+- Fully responsive design.
+
+- Dark mode, with persistent state.
+
+- Custom style with clear accent colors palette, inspired by neubrutalist "blockiness" but with classier, toned down colors.
+
+
+<DemoVideo src={demoVideo01} poster="../../assets/work/phonezone/phonezone-2-preview.png"/>  
+
+- Custom animations, with reduced-motion included.
+- Custom Admin Panel with Admin and Owner roles scoped and validated both on server and client.
+
+<DemoVideo src={demoVideo02} poster="../../assets/work/phonezone/phonezone-3-preview.png"/>  
+
+- Error and messages handling with feedback for the user.
+
+<DemoVideo src={demoVideo03} poster="../../assets/work/phonezone/phonezone-4-preview.png"/>  
+
+<DemoVideo src={demoVideo04} poster="../../assets/work/phonezone/phonezone-5-preview.png"/>  
+
+- Two options for third-party authorisation: Google and Github.
+
+<DemoVideo src={demoVideo05} poster="../../assets/work/phonezone/phonezone-6-preview.png"/>  
+
+- Custom components: Navigation as top-bar or sidebar on mobile, Home page Hero Section, Pagination, Breadcrumbs Navigation, Working cart with persistent per-user state stored in the database, an array of dialogs for edits confirmation etc. and more...
+
+UPDATE: \*
+
+- For new server setup deployed neatly with docker containers pulled from php-fpm and mariadb.
+

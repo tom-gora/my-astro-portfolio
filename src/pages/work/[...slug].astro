@@ -1,5 +1,6 @@
 ---
 import { type CollectionEntry, getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
@@ -15,6 +16,7 @@ interface Props {
 // This is a dynamic route that generates a page for every Markdown file in src/content/
 // Read more about dynamic routes and this `getStaticPaths` function in the Astro docs:
 // https://docs.astro.build/en/core-concepts/routing/#dynamic-routes
+const { entry } = Astro.props;
 export async function getStaticPaths() {
   const work = await getCollection("work");
   return work.map((entry) => ({
@@ -23,12 +25,14 @@ export async function getStaticPaths() {
   }));
 }
 
-const { entry } = Astro.props;
 const { Content } = await render(entry);
 
-const formatDate = (date) => {
-  const d = new Date(date);
-  return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const formatDate = (date: Date) => {
+  return new Date(date).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 };
 ---
 
@@ -55,7 +59,7 @@ const formatDate = (date) => {
         <div class="stack content gap-10">
           {entry.data.img && (
             <figure style={`view-transition-name: card-${entry.id}`}>
-              <img src={entry.data.img} alt={entry.data.img_alt || ""} />
+              <Image src={entry.data.img} alt={entry.data.img_alt || ""} />
             </figure>
           )}
           <div class="content">

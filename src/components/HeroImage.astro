@@ -1,3 +1,8 @@
+---
+import { Image } from "astro:assets";
+import portrait from "../assets/img/portrait.png";
+---
+
 <div class="hero-img-wrapper">
   <!--
 		Hexagonal portrait: slightly rounded, tilted crop + hard offset shadow
@@ -18,13 +23,12 @@
       />
     </g>
   </svg>
-  <img
+  <Image
     alt="Tom Gora smiling in a dark tshirt while holding a smartphone in both hands and looking into a camera."
-    width="300"
-    height="300"
-    src="/assets/portrait2.png"
+    src={portrait}
+    width={640}
     style="clip-path: url(#clip-svg); position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-  >
+  />
 
   <svg width="0" height="0">
     <defs>

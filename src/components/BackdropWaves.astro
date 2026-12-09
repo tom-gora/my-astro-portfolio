@@ -241,7 +241,7 @@
     </g>
   </svg>
 
-  <div class="bg-noise"></div>
+  <div id="noise"></div>
 </div>
 
 <style>
@@ -252,34 +252,38 @@
   pointer-events: none;
   overflow: hidden;
   overflow: clip;
-}
 
-.backdrop :global(svg) {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: var(--bg-gradient-size);
-  height: auto;
-  display: block;
-}
+  /* for high contrast pref */
+  @media (forced-colors: active) {
+    display: none;
+  }
 
-.backdrop :global(.bg-header) {
-  top: 0;
-  aspect-ratio: 2880 / 1480;
-  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
-}
+  & :global(svg) {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: var(--bg-gradient-size);
+    height: auto;
+    display: block;
+  }
+  & :global(.bg-header) {
+    top: 0;
+    aspect-ratio: 2880 / 1480;
+    -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  }
 
-.backdrop :global(.bg-footer) {
-  bottom: 0;
-  aspect-ratio: 2880 / 1280;
-  mix-blend-mode: var(--bg-blend-mode);
-  -webkit-mask-image: linear-gradient(to top, #000 82%, transparent 100%);
-  mask-image: linear-gradient(to top, #000 82%, transparent 100%);
-}
+  & :global(.bg-footer) {
+    bottom: 0;
+    aspect-ratio: 2880 / 1280;
+    mix-blend-mode: var(--bg-blend-mode);
+    -webkit-mask-image: linear-gradient(to top, #000 82%, transparent 100%);
+    mask-image: linear-gradient(to top, #000 82%, transparent 100%);
+  }
 
-.backdrop :global(.bg-dark) {
-  display: none;
+  & :global(.bg-dark) {
+    display: none;
+  }
 }
 
 :global(.theme-dark) .backdrop :global(.bg-dark) {
@@ -290,16 +294,10 @@
   display: none;
 }
 
-.bg-noise {
+#noise {
   position: absolute;
   inset: 0;
   background: url("/assets/backgrounds/noise.png") top center / 220px repeat;
   mix-blend-mode: overlay;
-}
-
-@media (forced-colors: active) {
-  .backdrop {
-    display: none;
-  }
 }
 </style>

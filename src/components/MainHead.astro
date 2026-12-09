@@ -24,9 +24,7 @@ const { title = "Tom Gora: Personal Site", description = "The personal site of T
 <Font cssVariable="--font-body" preload />
 <ClientRouter />
 <script is:inline>
-// This code is inlined in the head to make dark mode instant & blocking.
 const getThemePreference = () => {
-  // Explicit ?theme= override wins — lets captures/QA pin a theme.
   const forced = new URLSearchParams(location.search).get("theme");
   if (forced === "dark" || forced === "light") return forced;
   if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
@@ -38,7 +36,6 @@ const isDark = getThemePreference() === "dark";
 document.documentElement.classList[isDark ? "add" : "remove"]("theme-dark");
 
 if (typeof localStorage !== "undefined") {
-  // Watch the document element and persist user preference when it changes.
   const observer = new MutationObserver(() => {
     const isDark = document.documentElement.classList.contains("theme-dark");
     localStorage.setItem("theme", isDark ? "dark" : "light");

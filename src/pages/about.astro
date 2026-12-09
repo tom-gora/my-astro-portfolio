@@ -1,10 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-
 import Contact from "../components/Contact.astro";
 import CtaLink from "../components/CtaLink.astro";
 import Icon from "../components/Icon.astro";
 import Hero from "../components/Hero.astro";
+import Image from "astro/components/Image.astro";
+
+import { Image } from "astro:assets";
+import codeAndCoffee from "../assets/img/code_and_coffee.jpg";
 ---
 
 <BaseLayout title="About | Tom Gora" description="About Tom Gora Lorem Ipsum">
@@ -14,15 +17,15 @@ import Hero from "../components/Hero.astro";
         title="About Me"
         tagline="Thanks for stopping by. Read below to learn more about myself and my background, or ..."
       >
-        <CtaLink href="https://tomgora.online/assets/CV_Tom_Gora.pdf">
+        <CtaLink href="/CV/CV_Tom_Gora.pdf">
           <span style="font-size: var(--text-md);"> Simply Download My CV</span>
         </CtaLink>
-        <img
+        <Image
           width="1553"
           height="873"
-          src="https://images.unsplash.com/photo-1566837945700-30057527ade0?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt="A coffee mug with a tagline 'Life begins at the end of your comfort zone' in front of a programmer's workstation with screen in a background'"
-        >
+          src={codeAndCoffee}
+          alt="An open laptop displaying code next to a steaming cup of coffee on a sunny desk."
+        />
       </Hero>
 
       <section>

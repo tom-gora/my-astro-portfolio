@@ -1,0 +1,62 @@
+---
+
+title: Notable
+publishDate: 2025-02-12
+img: ../../assets/work/notable/notable-main.png
+img_alt: Screenshot of Notable application landing page
+description: A project made with Laravel and Livewire that allows you to upload scans of handwritten notes that get converted to markdown and formatted to display nicely. Uses Google Generative AI API to produce semantically correct output. Dockerized deployment.
+tags:
+    - API
+    - Application
+    - Gemini AI
+    - PHP
+    - Laravel
+    - Tailwind CSS
+    - Postgres
+    - Docker Compose
+featured: true
+index: 3
+---
+
+import ProjectLinks from "../../components/mdx/ProjectLinks.astro"
+
+## Notable - Smartly converts scanned handwritten notes to markdown
+
+> This project is an excercise in making static site feel like SPA application. Built with Laravel + Livewire leveraging modern approach to Ajax.
+
+<ProjectLinks liveUrl="https://notable.tomgora.online" repoUrl="https://github.com/tom-gora/notable"/>
+
+#### Why?
+
+The base rerquirements was a Laravel-based CRUD website. This expanded into this slightly more ambitious project.
+
+#### What principles?
+
+- Exploring a modern Ajax based technology (Livewire) to enhance basic requirements for a PHP CRUD app.
+- Implementing an interesting use case for AI generative technology that isn't yet another chatbot.
+- Learning to deploy a dockerized application (PHP dependency hell made me do it ;)
+- Leverage modern PHP to create an actual MVP of an application rather than static site from 20 years ago.
+- Learn to deploy inside of a dockerized setup, with controlled dependencies.
+
+#### Features
+
+- Markdown displays automatically formatted
+
+![Example processed note](../../assets/work/notable/notable-01.png)
+
+- Basic responsive design, light and dark mode etc.
+
+![Light theme](../../assets/work/notable/notable-03.png)
+
+- Dynamic, searchable ui
+
+![Searchable items list as accoridion with live search](../../assets/work/notable/notable-02.png)
+
+- Markdown editor
+
+![Markdown editor](../../assets/work/notable/notable-04.png)
+
+- Dockerized deployment instance with PHP-FPM and POSTGRES images.
+
+![Running in docker](../../assets/work/notable/notable-05.png)
+

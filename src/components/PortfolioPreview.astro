@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
 
 interface Props {
   project: CollectionEntry<"work">;
@@ -8,17 +9,16 @@ interface Props {
 const { data, id: slug } = Astro.props.project;
 ---
 
-<a
-  class="card"
-  href={`/work/${slug}`}
-  style={`view-transition-name: card-${slug}`}
->  <span class="title">{data.title}</span>
-  <img
+<a class="card" href={`/work/${slug}`} style={`view-transition-name: card-${slug}`}>
+  <span class="title">{data.title}</span>
+  <Image
     src={data.img}
     alt={data.img_alt || ""}
+    width={606}
+    height={350}
     loading="lazy"
     decoding="async"
-  >
+  />
 </a>
 
 <style>

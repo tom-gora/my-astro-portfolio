@@ -1,0 +1,25 @@
+---
+import { ImageMetadata } from "astro/dist";
+
+interface Props {
+  src: string;
+  poster?: ImageMetadata | string;
+}
+
+const { src, poster } = Astro.props;
+
+const posterUrl = typeof poster === "object" && poster !== null ? poster.src : poster;
+---
+
+<video
+  class="animated-demo"
+  src={src}
+  poster={posterUrl}
+  width="100%"
+  autoplay
+  loop
+  muted
+  playsinline
+>
+  Your browser does not support the video tag.
+</video>

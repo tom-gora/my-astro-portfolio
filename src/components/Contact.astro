@@ -18,18 +18,16 @@ aside {
   align-items: center;
   gap: 3rem;
   padding: 5rem 1.5rem;
-  /* Real frosted glass over the footer waves — the panel wash
-		   (--surface-2), same recipe family as the pills. */
   border: 1px solid transparent;
   background: var(--surface-2);
   backdrop-filter: blur(12px);
   border-radius: 0.75rem;
-}
 
-h2 {
-  font-size: var(--text-xl);
-  text-align: center;
-  max-width: 20ch;
+  h2 {
+    font-size: var(--text-xl);
+    text-align: center;
+    max-width: 20ch;
+  }
 }
 
 @media (width > 48rem) {
@@ -40,21 +38,19 @@ h2 {
     justify-content: space-between;
     align-items: center;
     gap: 3rem;
-  }
 
-  /* Heading takes the free width; the CTA anchors the panel's end. */
-  aside :global(h2) {
-    flex: 1 1 auto;
-  }
+    & :global(a) {
+      margin-inline: 0;
+      flex: none;
+    }
+    & :global(h2) {
+      flex: 1 1 auto;
+    }
 
-  aside :global(a) {
-    margin-inline: 0;
-    flex: none;
-  }
-
-  h2 {
-    font-size: var(--text-3xl);
-    text-align: left;
+    h2 {
+      font-size: var(--text-3xl);
+      text-align: left;
+    }
   }
 }
 </style>

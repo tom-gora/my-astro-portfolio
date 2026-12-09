@@ -2,6 +2,8 @@ import { defineConfig, fontProviders } from "astro/config";
 
 import icon from "astro-icon";
 
+import mdx from "@astrojs/mdx";
+
 // https://astro.build/config
 export default defineConfig({
   compressHTML: true,
@@ -27,14 +29,12 @@ export default defineConfig({
   vite: {
     build: { cssMinify: "esbuild" },
   },
-  integrations: [
-    icon({
-      include: {
-        mdi: ["*"],
-        devicon: ["*"],
-        "streamline-pixel": ["beauty-beard-style"],
-        "energy-icons": ["rocket-20"],
-      },
-    }),
-  ],
+  integrations: [icon({
+    include: {
+      mdi: ["*"],
+      devicon: ["*"],
+      "streamline-pixel": ["beauty-beard-style"],
+      "energy-icons": ["rocket-20"],
+    },
+  }), mdx()],
 });

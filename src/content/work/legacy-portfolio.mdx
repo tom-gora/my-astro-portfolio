@@ -1,0 +1,56 @@
+---
+
+title: My Legacy Portfolio Site
+publishDate: 2023-08-03
+img: ../../assets/work/legacy-portfolio/legacy-portfolio-main.png
+img_alt: Screenshot of the legacy portfolio site.
+description: Custom made by me in between college and university.
+tags:
+    - Vanilla JS
+    - Static
+    - Showcase
+    - Portfolio
+featured: false
+index: 7
+
+---
+
+import DemoVideo from "../../components/mdx/DemoVideo.astro"
+import ProjectLinks from "../../components/mdx/ProjectLinks.astro"
+
+import demoVideo01 from "../../assets/work/legacy-portfolio/legacy-portfolio-1.mp4"
+import demoVideo02 from "../../assets/work/legacy-portfolio/legacy-portfolio-2.mp4"
+
+## The old look of this site
+
+> The first portfolio site. Primitive, but mine!
+
+<ProjectLinks liveUrl="https://legacy.tomgora.online" repoUrl="https://github.com/tom-gora/project_list_showcase"/>
+
+#### Background
+
+How I imagined showing off with plain HTML, CSS and JS having barely completed college and just starting the web dev experience.
+
+#### What goals?
+
+- Writing the entire thing with core web technologies only, to avoid jumpig into frameworks with missing fundamentals.
+- Displaying the little things built as I learn and explore.
+- Making a better job with UI, as my college projects were not very good, missing responsiveness and aesthetics.
+- Achieve the concept of presentation I came up with inspired by a video about custom accordion components.
+
+#### Features
+
+- Simple color scheme with a dark mode.
+
+
+<DemoVideo src={demoVideo01} poster="../../assets/work/legacy-portfolio/legacy-portfolio-1-preview.png"/>  
+
+- Apart from hardcoded full "website" projects at the top, little "widget" toy projects pull metadata in JSON format as well as raw markup code from `https://raw.githubusercontent.com`. Then app is displayed within an iframe to provide live demo.
+- Introduction to async data fetching.
+- Client side filtering of displayed content by "tags".
+- Entries displayed as custom vertical accordion component.
+- Lots and lots of nostalgia.
+
+
+<DemoVideo src={demoVideo02} poster="../../assets/work/legacy-portfolio/legacy-portfolio-2-preview.png"/>  
+
