@@ -1,15 +1,17 @@
 ---
-import Hero from "../components/Hero.astro";
-import BaseLayout from "../layouts/BaseLayout.astro";
-import CtaLink from "../components/CtaLink.astro";
-import PopBox from "../components/PopBox.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+// components
+import Hero from "@C/Hero.astro";
+import CtaLink from "@C/CtaLink.astro";
+import Box from "@C/Box404.astro";
 ---
 
 <BaseLayout title="Page Not Found" description="404 Error — this page was not found">
   <main id="main">
     <Hero title="404" tagline="There is nothing in here :(" />
     <div class="lost-layout">
-      <PopBox />
+      <Box />
       <div class="lost-actions">
         <button class="lost-back" type="button" onclick="history.back()">Go Back</button>
         <CtaLink href="/">Go Home</CtaLink>

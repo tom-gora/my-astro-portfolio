@@ -1,12 +1,12 @@
 ---
-import Icon from "@C/Icon.astro";
+import { Icon } from "astro-icon/components";
 ---
 
 <theme-toggle transition:persist>
   <button>
     <span class="sr-only">Dark theme</span>
-    <span class="icon light"><Icon icon="power-off" /></span>
-    <span class="icon dark"><Icon icon="power-on" /></span>
+    <span class="icon light"><Icon name="mdi:flash" size="1.25rem" /></span>
+    <span class="icon dark"><Icon name="mdi:flash-off" size="1.25rem" /></span>
   </button>
 
   <svg
@@ -179,12 +179,26 @@ theme-toggle {
 }
 
 button {
-  display: flex;
+  display: grid;
+  align-items: center;
   border: 0;
   border-radius: 999rem;
-  padding: 0;
   background-color: var(--canvas);
+  padding: 0;
   cursor: pointer;
+
+  span {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    display: grid;
+    align-items: center;
+    & > * {
+      /* tweak icon position to visually center better than grid does by default */
+      translate: 1px 2px;
+      scale: 1.5;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

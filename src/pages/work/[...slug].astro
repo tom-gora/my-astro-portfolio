@@ -7,7 +7,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Contact from "../../components/Contact.astro";
 import CardGhosts from "../../components/CardGhosts.astro";
 import Hero from "../../components/Hero.astro";
-import Icon from "../../components/Icon.astro";
+import { Icon } from "astro-icon/components";
 import Pill from "../../components/Pill.astro";
 interface Props {
   entry: CollectionEntry<"work">;
@@ -41,7 +41,9 @@ const formatDate = (date: Date) => {
     <div class="stack gap-15">
       <header>
         <div class="wrapper stack gap-2">
-          <a class="back-link" href="/work/"><Icon icon="arrow-left" /> Go Back</a>
+          <a class="back-link" href="/work/"
+            ><Icon name="mdi:arrow-left-circle" size="1.25rem" /> Go Back</a
+          >
           <Hero title={entry.data.title} align="start">
             <div class="details">
               <div class="tags">
@@ -88,7 +90,6 @@ header {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  padding: 0.625rem 0.75rem;
   margin-left: -0.75rem;
   border-radius: 0.5rem;
   color: var(--ink-soft);

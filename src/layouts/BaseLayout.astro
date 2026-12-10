@@ -3,89 +3,88 @@
 // https://docs.astro.build/en/core-concepts/layouts/
 
 // Component Imports
-import MainHead from '../components/MainHead.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
-import BackdropWaves from '../components/BackdropWaves.astro';
-
+import Head from "@C/Head.astro";
+import Nav from "@C/Nav.astro";
+import Footer from "@C/Footer.astro";
+import BackdropWaves from "@C/BackdropWaves.astro";
 interface Props {
-	title?: string | undefined;
-	description?: string | undefined;
+  title?: string | undefined;
+  description?: string | undefined;
 }
 
 const { title, description } = Astro.props;
 ---
 
 <html lang="en">
-	<head>
-		<MainHead title={title} description={description} />
-	</head>
-	<body>
-		<a class="skip-link" href="#main">Skip to content</a>
-		<div class="stack backgrounds">
-			<BackdropWaves />
-			<Nav />
-			<slot />
-			<Footer />
-		</div>
+  <head>
+    <Head title={title} description={description} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="stack backgrounds">
+      <BackdropWaves />
+      <Nav />
+      <slot />
+      <Footer />
+    </div>
 
-		<script>
-			// Add “loaded” class once the document has completely loaded.
-			addEventListener('load', () => document.documentElement.classList.add('loaded'));
-		</script>
+    <script>
+    // Add “loaded” class once the document has completely loaded.
+    addEventListener("load", () => document.documentElement.classList.add("loaded"));
+    </script>
 
-		<style>
-			:root {
-				--bg-scale: 1.68;
-				--bg-gradient-size: calc(var(--bg-scale) * 100%);
-				/* Light theme: footer waves darken into the canvas. */
-				--bg-blend-mode: darken;
+    <style>
+    :root {
+      --bg-scale: 1.68;
+      --bg-gradient-size: calc(var(--bg-scale) * 100%);
+      /* Light theme: footer waves darken into the canvas. */
+      --bg-blend-mode: darken;
 
-				&.theme-dark {
-					--bg-blend-mode: lighten;
-				}
-			}
+      &.theme-dark {
+        --bg-blend-mode: lighten;
+      }
+    }
 
-			.backgrounds {
-				position: relative; /* anchor for the .backdrop waves */
-				/* Always cover the viewport so the waves + footer reach the
+    .backgrounds {
+      position: relative; /* anchor for the .backdrop waves */
+      /* Always cover the viewport so the waves + footer reach the
 				   bottom on short pages (404) without JS height clamps. */
-				min-height: 100vh;
-				min-height: 100dvh;
-				isolation: isolate;
-				background: var(--canvas);
+      min-height: 100vh;
+      min-height: 100dvh;
+      isolation: isolate;
+      background: var(--canvas);
 
-				@media (forced-colors: active) {
-					/* Deactivate custom backgrounds for high contrast users. */
-					background: none;
-					--bg-gradient-size: none;
-				}
-			}
+      @media (forced-colors: active) {
+        /* Deactivate custom backgrounds for high contrast users. */
+        background: none;
+        --bg-gradient-size: none;
+      }
+    }
 
-			.skip-link {
-				position: absolute;
-				top: 0.75rem;
-				left: 50%;
-				transform: translate(-50%, -300%);
-				z-index: 10000;
-				padding: 0.625rem 1.25rem;
-				border-radius: 0.75rem;
-				corner-shape: squircle;
-				background: var(--accent-fill);
-				color: var(--accent-text-over);
-				font-family: var(--font-brand);
-				font-weight: 600;
-				text-decoration: none;
+    .skip-link {
+      position: absolute;
+      top: 0.75rem;
+      left: 50%;
+      transform: translate(-50%, -300%);
+      z-index: 10000;
+      padding: 0.625rem 1.25rem;
+      border-radius: 0.75rem;
+      corner-shape: squircle;
+      background: var(--accent-fill);
+      color: var(--accent-text-over);
+      font-family: var(--font-brand);
+      font-weight: 600;
+      text-decoration: none;
 
-				@media (prefers-reduced-motion: no-preference) {
-					transition: transform var(--theme-transition);
-				}
+      @media (prefers-reduced-motion: no-preference) {
+        transition: transform var(--theme-transition);
+      }
 
-				&:focus-visible {
-					transform: translate(-50%, 0);
-					outline-color: var(--ink);
-				}
-			}
-		</style>
-</body>
+      &:focus-visible {
+        transform: translate(-50%, 0);
+        outline-color: var(--ink);
+      }
+    }
+    </style>
+  </body>
 </html>

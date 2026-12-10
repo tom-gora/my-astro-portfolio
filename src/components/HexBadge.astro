@@ -1,12 +1,11 @@
 ---
-import Icon from "@C/Icon.astro";
-import type { iconPaths } from "@C/IconPaths";
+import { Icon } from "astro-icon/components";
 
 interface Props {
-  icon: keyof typeof iconPaths;
+  icon: keyof string;
 }
 
-const { icon } = Astro.props;
+const { icon: iconName } = Astro.props;
 
 // The signature hexagon path, shared with HeroImage's portrait crop —
 // the badges extend the hero's geometry instead of adding another box.
@@ -23,7 +22,7 @@ const HEX_PATH =
   <!-- Positioned above the frame layer: the frame svg is absolute, so an
 	     in-flow icon would paint underneath its filled shadow path. -->
   <span class="hex-icon">
-    <Icon icon={icon} color="var(--badge-ink)" size="calc(var(--hex-size) * 0.38)" />
+    <Icon name={iconName} color="var(--badge-ink)" size="calc(var(--hex-size) * 0.38)" />
   </span>
 </div>
 

@@ -1,7 +1,6 @@
 ---
-import Icon from "@C/Icon.astro";
+import { Icon } from "astro-icon/components";
 import ThemeToggle from "@C/ThemeToggle.astro";
-import type { iconPaths } from "@C/IconPaths";
 
 /** Main menu items */
 const textLinks: { label: string; href: string }[] = [
@@ -11,14 +10,14 @@ const textLinks: { label: string; href: string }[] = [
 ];
 
 /** Icon links to social media — edit these with links to your profiles! */
-const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[] = [
-  { label: "GitHub", href: "https://github.com/tom-gora/", icon: "github-logo" },
+const iconLinks: { label: string; href: string; icon: string }[] = [
+  { label: "GitHub", href: "https://github.com/tom-gora/", icon: "mdi:git" },
   {
     label: "linkedin",
     href: "https://linkedin.com/in/tomasz-gora-6075b71ba",
-    icon: "linkedin-logo",
+    icon: "mdi:linkedin",
   },
-  { label: "CV", href: "/CV/CV_Tom_Gora.pdf", icon: "document-file" },
+  { label: "CV", href: "/CV/CV_Tom_Gora.pdf", icon: "mdi:file-account" },
 ];
 ---
 
@@ -83,10 +82,10 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
   <noscript>
     <div class="menu-footer">
       <div class="socials">
-        {iconLinks.map(({ href, icon, label }) => (
+        {iconLinks.map(({ label, href, icon }) => (
           <a href={href}>
             <span class="sr-only">{label}</span>
-            <Icon icon={icon} />
+            <Icon is:inline name={icon} size="2rem" />
           </a>
         ))}
       </div>
@@ -109,7 +108,7 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
         {iconLinks.map(({ href, icon, label }) => (
           <a href={href}>
             <span class="sr-only">{label}</span>
-            <Icon icon={icon} />
+            <Icon is:inline name={icon} size="2rem" />
           </a>
         ))}
       </div>
@@ -404,12 +403,12 @@ nav {
 .socials {
   display: block flex;
   flex-wrap: wrap;
-  gap: 0.625rem;
+  gap: 1.25 rem;
   font-size: var(--icon-size);
 
   @media (width >= 60rem) {
     justify-content: flex-end;
-    gap: 0;
+    gap: 1rem;
   }
 
   a {

@@ -1,7 +1,5 @@
 - [ ] Organize components a bit
 
-- [ ] Replace IconPaths bullshit with standardized icon with Astro Icons
-
 - [ ] Review and tidy up
 
 - [ ] Watch for mess, comments
@@ -18,6 +16,8 @@
 - [ ] Hint chips, tooltips for "socials"
 
 ---
+
+- [x] Replace IconPaths bullshit with standardized icon with Astro Icons
 
 - [x] New clean 2 values breakpoint system (IN PROGRESS)
 
