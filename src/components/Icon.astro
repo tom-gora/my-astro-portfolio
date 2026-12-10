@@ -1,39 +1,38 @@
 ---
-import type { HTMLAttributes } from 'astro/types';
-import { iconPaths } from './IconPaths';
+import type { HTMLAttributes } from "astro/types";
+import { iconPaths } from "@C/IconPaths";
 
 interface Props {
-	icon: keyof typeof iconPaths;
-	color?: string;
-	gradient?: boolean;
-	size?: string;
+  icon: keyof typeof iconPaths;
+  color?: string;
+  gradient?: boolean;
+  size?: string;
 }
 
-const { color = 'currentcolor', gradient, icon, size } = Astro.props;
+const { color = "currentcolor", gradient, icon, size } = Astro.props;
 const iconPath = iconPaths[icon];
 
-const attrs: HTMLAttributes<'svg'> = {};
-if (size) attrs.style = { '--size': size };
+const attrs: HTMLAttributes<"svg"> = {};
+if (size) attrs.style = { "--size": size };
 /* var() is invalid inside fill/stroke presentation attributes, so theme
    colors ride on style + currentColor; gradients keep their url() refs. */
 if (!gradient) attrs.style = { ...attrs.style, color };
 
-const gradientId = 'icon-gradient-' + Math.round(Math.random() * 10e12).toString(36);
+const gradientId = "icon-gradient-" + Math.round(Math.random() * 10e12).toString(36);
 ---
 
 <svg
-	xmlns="http://www.w3.org/2000/svg"
-	width="40"
-	height="40"
-	viewBox="0 0 256 256"
-	aria-hidden="true"
-	stroke={gradient ? `url(#${gradientId})` : 'currentColor'}
-	fill={gradient ? `url(#${gradientId})` : 'currentColor'}
-	{...attrs}
+  xmlns="http://www.w3.org/2000/svg"
+  width="40"
+  height="40"
+  viewBox="0 0 256 256"
+  aria-hidden="true"
+  stroke={gradient ? `url(#${gradientId})` : "currentColor"}
+  fill={gradient ? `url(#${gradientId})` : "currentColor"}
+  {...attrs}
 >
-	<g set:html={iconPath} />
-	{
-		gradient && (
+  <g set:html={iconPath} />
+  {gradient && (
 			<linearGradient
 				id={gradientId}
 				x1="23"
@@ -46,14 +45,13 @@ const gradientId = 'icon-gradient-' + Math.round(Math.random() * 10e12).toString
 				<stop offset=".5" stop-color="var(--gradient-stop-2)" />
 				<stop offset="1" stop-color="var(--gradient-stop-3)" />
 			</linearGradient>
-		)
-	}
+		)}
 </svg>
 
 <style>
-	svg {
-		vertical-align: middle;
-		width: var(--size, 1em);
-		height: var(--size, 1em);
-	}
+svg {
+  vertical-align: middle;
+  width: var(--size, 1em);
+  height: var(--size, 1em);
+}
 </style>

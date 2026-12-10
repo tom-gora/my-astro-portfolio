@@ -1,19 +1,19 @@
 ---
 import { getCollection } from "astro:content";
+import { Icon } from "astro-icon/components";
 
-import BaseLayout from "../layouts/BaseLayout.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 
 // Components
-import CtaLink from "../components/CtaLink.astro";
-import CardGhosts from "../components/CardGhosts.astro";
-import Grid from "../components/Grid.astro";
-import Hero from "../components/Hero.astro";
-import { Icon } from "astro-icon/components";
-import Pill from "../components/Pill.astro";
-import PortfolioPreview from "../components/PortfolioPreview.astro";
-import HeroImage from "../components/HeroImage.astro";
-import Contact from "../components/Contact.astro";
-import Skills from "../components/Skills.astro";
+import CtaLink from "@C/CtaLink.astro";
+import CardGhosts from "@C/CardGhosts.astro";
+import Grid from "@C/Grid.astro";
+import Hero from "@C/Hero.astro";
+import Pill from "@C/Pill.astro";
+import PortfolioPreview from "@C/PortfolioPreview.astro";
+import HeroImage from "@C/HeroImage.astro";
+import Contact from "@C/Contact.astro";
+import Skills from "@C/Skills.astro";
 
 // Fetch projects server side
 const projects = (await getCollection("work"))
