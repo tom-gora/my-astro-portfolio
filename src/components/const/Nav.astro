@@ -1,15 +1,13 @@
 ---
 import { Icon } from "astro-icon/components";
-import ThemeToggle from "@C/ThemeToggle.astro";
+import ThemeToggle from "@C/const/ThemeToggle.astro";
 
-/** Main menu items */
 const textLinks: { label: string; href: string }[] = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/work/" },
   { label: "About", href: "/about/" },
 ];
 
-/** Icon links to social media — edit these with links to your profiles! */
 const iconLinks: { label: string; href: string; icon: string }[] = [
   { label: "GitHub", href: "https://github.com/tom-gora/", icon: "mdi:git" },
   {
@@ -121,29 +119,19 @@ class MenuButton extends HTMLElement {
   constructor() {
     super();
 
-    // Inject menu toggle button when JS runs.
     this.appendChild(this.querySelector("template")!.content.cloneNode(true));
     const btn = this.querySelector("button")!;
-    // const socials = document.querySelectorAll(".menu-footer a.social");
-    // const isDark = document.documentElement.classList.contains('theme-dark');
-
-    // Hide menu (shown by default to support no-JS browsers).
     const menu = document.getElementById("menu-content")!;
     menu.hidden = true;
-    // Add "menu-content" class in JS to avoid covering content in non-JS browsers.
     menu.classList.add("menu-content");
 
-    /** Set whether the menu is currently expanded or collapsed. */
     const setExpanded = (expand: boolean) => {
       btn.setAttribute("aria-expanded", expand ? "true" : "false");
-      // isDark && !expand ? socials.forEach(el => el.style.color = "var(--accent-regular)") : null;
       menu.hidden = !expand;
     };
 
-    // Toggle menu visibility when the menu button is clicked.
     btn.addEventListener("click", () => setExpanded(menu.hidden));
 
-    // Hide menu button for large screens.
     const handleViewports = (e: MediaQueryList | MediaQueryListEvent) => {
       setExpanded(e.matches);
       btn.hidden = e.matches;
@@ -165,11 +153,10 @@ nav {
   margin-block-end: 3.5rem;
 
   @media (width >= 48rem) {
-    display: block grid;
-    grid-template-columns: 1fr auto 1fr;
+    display: block flex;
+    justify-content: space-between;
     align-items: center;
     padding: 2.5rem 3rem;
-    gap: 1rem;
   }
 }
 
@@ -187,6 +174,8 @@ nav {
 }
 
 .site-title {
+  border-radius: 100vw;
+  corner-shape: squircle;
   font-size: var(--text-xl) !important;
   display: block flex;
   gap: 0.5rem;
@@ -210,7 +199,7 @@ nav {
   inline-size: 3rem;
   display: block grid;
   place-items: center;
-  border-radius: 999rem;
+  border-radius: 100vw;
   background: var(--neutral-2);
   border: 3px solid var(--neutral-2);
 
@@ -259,6 +248,15 @@ nav {
   }
 }
 
+@keyframes expand {
+  100% {
+    width: 100%;
+    top: 0;
+    border-radius: 0;
+    background-color: var(--surface-3);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   #menu-svg-lines > * {
     transition: all 0.33s ease-in-out;
@@ -289,13 +287,26 @@ nav {
   border-radius: 0.5rem;
 
   @media (width >= 48rem) {
-    position: relative;
+    position: fixed;
+    top: 2.25rem;
+    margin-inline: auto;
+    inset-inline: 0;
+    width: 40ch;
     flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
     font-size: var(--text-sm);
     border: 1px solid transparent;
     padding: 1rem 1.5rem 1.25rem 1.5rem;
-    /* Same frosted wash as the pills (--surface-1). */
     background: var(--surface-1);
+    animation: expand linear forwards;
+    animation-timeline: scroll(root);
+    animation-range: 0px 200px;
+  }
+
+  li a {
+    border-radius: 100vw;
+    corner-shape: squircle;
   }
 
   li:has([aria-current]) {
@@ -313,15 +324,9 @@ nav {
     right: calc(anchor(right) + 0.5rem);
     background: var(--accent-fill);
     transition: left 250ms right 250ms;
-    /* Its own view-transition group: between pages the browser
-       interpolates this box from the old anchor position to the new
-       one — the slide, natively. Engines without pseudo-element
-       naming ignore this and fall back to the group fade. */
     view-transition-name: nav-indicator;
   }
 
-  /* Shared box: both the links and the "you are here" text get the
-     same geometry, so the indicator anchors to identical shapes. */
   :is(a, [aria-current]) {
     display: inline block;
     color: var(--ink-soft);
@@ -342,8 +347,6 @@ nav {
     }
   }
 
-  /* Interactive-only: the "you are here" text is not a link, so it
-     never gets hover color, pointer cursor, or a dead focus stop. */
   a {
     &:hover {
       color: var(--link-color);
@@ -392,7 +395,6 @@ nav {
     align-items: center;
     padding: 0;
     background-color: transparent;
-    box-shadow: none;
   }
 }
 
@@ -415,7 +417,8 @@ nav {
     display: block flex;
     padding: var(--icon-padding);
     text-decoration: none;
-    /* Ink, not accent: rose on the slate sky was ~2:1. */
+    border-radius: 100vw;
+    corner-shape: squircle;
     color: var(--ink);
     transition: color var(--theme-transition);
 
@@ -433,7 +436,7 @@ nav {
 }
 
 @media (forced-colors: active) {
-  .link[aria-current] {
+  .nav-items a[aria-current] {
     color: SelectedItem;
   }
 }

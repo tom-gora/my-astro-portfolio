@@ -1,14 +1,14 @@
 ---
-import CtaLink from "@C/CtaLink.astro";
+import Button from "@C/Button.astro";
 import { Icon } from "astro-icon/components";
 ---
 
 <aside>
   <h2>Interested in working together?</h2>
-  <CtaLink href="mailto:goratomasz@outlook.com">
+  <Button type="link" href="mailto:goratomasz@outlook.com">
     Send Me a Message
     <Icon name="mdi:email-fast" size="1.2em" />
-  </CtaLink>
+  </Button>
 </aside>
 
 <style>
@@ -19,7 +19,7 @@ aside {
   gap: 3rem;
   padding: 5rem 1.5rem;
   border: 1px solid transparent;
-  background: var(--surface-2);
+  background: var(--surface-1);
   backdrop-filter: blur(12px);
   border-radius: 0.75rem;
 

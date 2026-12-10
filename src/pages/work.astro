@@ -5,9 +5,9 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 
 // components
 import Contact from "@C/Contact.astro";
-import PortfolioPreview from "@C/PortfolioPreview.astro";
+import PreviewCard from "@C/PreviewCard.astro";
 import Hero from "@C/Hero.astro";
-import Grid from "@C/Grid.astro";
+import Grid from "@C/util/Grid.astro";
 
 const projects = (await getCollection("work")).sort((a, b) => a.data.index - b.data.index);
 ---
@@ -23,7 +23,7 @@ const projects = (await getCollection("work")).sort((a, b) => a.data.index - b.d
       <Grid variant="offset">
         {projects.map((project) => (
           <li>
-            <PortfolioPreview project={project} />
+            <PreviewCard project={project} />
           </li>
         ))}
       </Grid>

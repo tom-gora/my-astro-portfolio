@@ -1,15 +1,25 @@
 ---
 interface Props {
-  href: string;
+  type: "button" | "link";
+  href?: string;
 }
 
-const { href } = Astro.props;
+const { href, type } = Astro.props;
 ---
 
-<a href={href}><slot /></a>
+{type === "link" ? (
+  <a href={href}>
+    <slot />
+  </a>
+) : (
+  <button onclick={`window.location.href='${href}'`}>
+    <slot />
+  </button>
+)}
 
 <style>
-a {
+a,
+button {
   position: relative;
   width: fit-content;
   margin-inline: auto;
@@ -25,7 +35,7 @@ a {
   corner-shape: squircle;
   overflow: hidden;
   background: var(--accent-fill);
-  white-space: nowrap;
+  border: none;
 
   &:focus-visible {
     outline: 2px solid var(--ink);
@@ -57,11 +67,13 @@ a {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  a {
+  a,
+  button {
     transition: transform var(--theme-transition);
   }
 
-  a:active {
+  a:active,
+  button:active {
     transform: translateY(1px) scale(0.99);
   }
 }

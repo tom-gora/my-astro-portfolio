@@ -3,18 +3,18 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 
 // components
 import Hero from "@C/Hero.astro";
-import CtaLink from "@C/CtaLink.astro";
+import Button from "@C/Button.astro";
 import Box from "@C/Box404.astro";
 ---
 
 <BaseLayout title="Page Not Found" description="404 Error — this page was not found">
   <main id="main">
-    <Hero title="404" tagline="There is nothing in here :(" />
+    <Hero title="404" tagline="There is nothing in here :(" data="true" />
     <div class="lost-layout">
       <Box />
       <div class="lost-actions">
         <button class="lost-back" type="button" onclick="history.back()">Go Back</button>
-        <CtaLink href="/">Go Home</CtaLink>
+        <Button type="link" href="/">Go Home</Button>
       </div>
     </div>
   </main>
@@ -48,12 +48,14 @@ main {
 
 @media (width >= 48rem) {
   .lost-layout {
+    padding-block: 2rem;
     flex-direction: row;
     justify-content: center;
     gap: 8rem;
   }
 
   .lost-actions {
+    padding-top: 2rem;
     flex-direction: column-reverse;
     gap: 4rem;
   }

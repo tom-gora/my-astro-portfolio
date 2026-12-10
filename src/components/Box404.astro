@@ -1,3 +1,8 @@
+<!-- PAID SRC: https://icons8.com/illustrations/illustration/little-a-fly-flying-out-of-an-empty-box -->
+
+<!-- FULL SVG SRC: https://ywc.thehindu.com/events -->
+<!-- found via Google Images. Because at the Hindu we do not care 
+about freely publishing purchased assets ;) -->
 <svg
   class="pop-box"
   viewBox="438 333 2124 2343"
@@ -124,13 +129,20 @@
 </svg>
 
 <style>
-/* Size + spacing live here (the page's scoped class can't reach into a
-     child component root): same treatment the inline illustration had. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes float {
+    100% {
+      transform: translateY(1rem);
+    }
+  }
+  .pop-box {
+    animation: float 2s infinite ease-in-out alternate;
+  }
+}
 .pop-box {
   display: block;
-  inline-size: 30vh;
+  inline-size: 36vh;
   height: auto;
   margin-inline: auto;
-  padding-block: 4rem;
 }
 </style>

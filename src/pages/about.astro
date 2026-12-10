@@ -4,7 +4,7 @@ import { Image } from "astro:assets";
 // components
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Contact from "@C/Contact.astro";
-import CtaLink from "@C/CtaLink.astro";
+import Button from "@C/Button.astro";
 import Hero from "@C/Hero.astro";
 
 // assets
@@ -18,9 +18,9 @@ import codeAndCoffee from "@A/img/code_and_coffee.jpg";
         title="About Me"
         tagline="Thanks for stopping by. Read below to learn more about myself and my background, or ..."
       >
-        <CtaLink href="/CV/CV_Tom_Gora.pdf">
+        <Button type="button" href="/CV/CV_Tom_Gora.pdf">
           <span style="font-size: var(--text-md);"> Simply Download My CV</span>
-        </CtaLink>
+        </Button>
         <Image
           width="1553"
           height="873"

@@ -5,13 +5,13 @@ import { Icon } from "astro-icon/components";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 
 // Components
-import CtaLink from "@C/CtaLink.astro";
-import CardGhosts from "@C/CardGhosts.astro";
-import Grid from "@C/Grid.astro";
+import Button from "@C/Button.astro";
+import CardGhosts from "@C/util/CardGhosts.astro";
+import Grid from "@C/util/Grid.astro";
 import Hero from "@C/Hero.astro";
 import Pill from "@C/Pill.astro";
-import PortfolioPreview from "@C/PortfolioPreview.astro";
-import HeroImage from "@C/HeroImage.astro";
+import PreviewCard from "@C/PreviewCard.astro";
+import Portrait from "@C/Portrait.astro";
 import Contact from "@C/Contact.astro";
 import Skills from "@C/Skills.astro";
 
@@ -32,8 +32,7 @@ const projects = (await getCollection("work"))
     <div class="wrapper stack gap-8 lg:gap-20">
       <header class="hero">
         <Hero
-          title="My name is Tom Gora."
-          greeting="Hi! "
+          title="Hi! My name is Tom Gora."
           tagline="I am a UK based Web Things Creator, diving deep into tech to deliver great experiences."
           align="start"
         >
@@ -66,7 +65,7 @@ const projects = (await getCollection("work"))
             <Pill><Icon name="simple-icons:jetbrains" size="1.33rem" />JetBrains IDEs</Pill>
           </div>
         </Hero>
-        <HeroImage visibility="block" />
+        <Portrait visibility="block" />
       </header>
 
       <Skills />
@@ -83,7 +82,7 @@ const projects = (await getCollection("work"))
           <Grid variant="offset">
             {projects.map((project) => (
               <li>
-                <PortfolioPreview project={project} />
+                <PreviewCard project={project} />
               </li>
             ))}
           </Grid>
@@ -93,7 +92,7 @@ const projects = (await getCollection("work"))
         </div>
 
         <div class="contact">
-          <CtaLink href="/work/"> View All </CtaLink>
+          <Button type="link" href="/work/"> View All </Button>
         </div>
       </section>
 

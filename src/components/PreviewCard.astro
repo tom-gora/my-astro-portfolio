@@ -26,8 +26,6 @@ const { data, id: slug } = Astro.props.project;
   display: grid;
   grid-template: auto 1fr / auto 1fr;
   height: 11rem;
-  /* Frosted pane over the shot — the panel wash (--surface-2), same
-     recipe family as the pills; the soft edge is the wash itself. */
   border: 1px solid transparent;
   background: var(--surface-2);
   border-radius: 0.5rem;
@@ -68,7 +66,7 @@ const { data, id: slug } = Astro.props.project;
   z-index: 1;
   margin: 1rem;
   padding: 0.5rem 1rem;
-  background: var(--surface-3);
+  background: var(--surface-2);
   backdrop-filter: blur(6px);
   color: var(--ink);
   border-radius: 0.375rem;

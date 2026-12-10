@@ -5,8 +5,8 @@ import { Icon } from "astro-icon/components";
 <theme-toggle transition:persist>
   <button>
     <span class="sr-only">Dark theme</span>
-    <span class="icon light"><Icon name="mdi:flash" size="1.25rem" /></span>
-    <span class="icon dark"><Icon name="mdi:flash-off" size="1.25rem" /></span>
+    <span class="icon light"><Icon name="mdi:white-balance-sunny" size="1.5rem" /></span>
+    <span class="icon dark"><Icon name="mdi:weather-night" size="1.5rem" /></span>
   </button>
 
   <svg
@@ -190,24 +190,24 @@ button {
   span {
     margin: 0;
     padding: 0;
-    width: 100%;
+    transform: scale(1.25);
     display: grid;
     align-items: center;
-    & > * {
-      /* tweak icon position to visually center better than grid does by default */
-      translate: 1px 2px;
-      scale: 1.5;
-    }
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   button {
-    transition: scale var(--theme-transition);
-  }
-
-  button:active {
-    scale: 0.94;
+    transition:
+      background-color var(--theme-transition),
+      scale var(--theme-transition);
+    &:hover,
+    &:focus-visible {
+      background-color: var(--accent-overlay);
+    }
+    &:active {
+      scale: 0.9;
+    }
   }
 }
 
@@ -231,7 +231,7 @@ button {
   width: 2rem;
   height: 2rem;
   font-size: 1rem;
-  color: var(--accent-regular);
+  color: var(--ink-soft);
 }
 
 :global(.theme-dark) .icon.dark,
