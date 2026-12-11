@@ -63,8 +63,12 @@
     --shadow-md:
       0px 28px 11px rgba(9, 11, 17, 0.01), 0px 16px 10px rgba(9, 11, 17, 0.03),
       0px 7px 7px rgba(9, 11, 17, 0.05), 0px 2px 4px rgba(9, 11, 17, 0.06);
+    --shadow-top:
+      0px -10px 6px -5px hsla(222, 15%, 13%, 0.025), 0px -6px 4px -3px hsla(222, 15%, 13%, 0.03),
+      0px -3px 2px -2px hsla(222, 15%, 13%, 0.04), 0px -1px 1px 0px hsla(222, 15%, 13%, 0.05);
 
     /* Text Sizes */
+    --text-xs: 0.75rem;
     --text-sm: 0.875rem;
     --text-base: 1rem;
     --text-md: 1.125rem;
@@ -125,5 +129,7 @@
     --shadow-md:
       0px 28px 11px rgba(255, 255, 255, 0.01), 0px 16px 10px rgba(255, 255, 255, 0.03),
       0px 7px 7px rgba(255, 255, 255, 0.05), 0px 2px 4px rgba(255, 255, 255, 0.06);
+    --shadow-top:
+      0px -1px 0px 0px hsla(223, 24%, 94%, 0.08), 0px -2px 3px -1px hsla(223, 24%, 94%, 0.04);
   }
 }
