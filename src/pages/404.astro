@@ -42,7 +42,7 @@ main {
 
 .lost-actions :global(a),
 .lost-back {
-  width: 100%;
+  inline-size: 100%;
   margin-inline: 0;
 }
 
@@ -55,7 +55,7 @@ main {
   }
 
   .lost-actions {
-    padding-top: 2rem;
+    padding-block-start: 2rem;
     flex-direction: column-reverse;
     gap: 4rem;
   }
@@ -93,7 +93,7 @@ main {
   }
 
   &:hover::after,
-  &:focus::after {
+  &:focus-visible::after {
     background-color: hsla(var(--wash-basis), 0.3);
   }
   @media (width > 30rem) {

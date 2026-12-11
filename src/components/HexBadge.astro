@@ -22,15 +22,15 @@ const HEX_PATH =
   <!-- Positioned above the frame layer: the frame svg is absolute, so an
 	     in-flow icon would paint underneath its filled shadow path. -->
   <span class="hex-icon">
-    <Icon name={iconName} color="var(--badge-ink)" size="calc(var(--hex-size) * 0.38)" />
+    <Icon name={iconName} color="var(--badge-ink)" size="calc(var(--_hex-size) * 0.38)" />
   </span>
 </div>
 
 <style>
 .hex-badge {
-  --hex-size: 4.5rem;
+  --_hex-size: 4.5rem;
   position: relative;
-  width: var(--hex-size);
+  inline-size: var(--_hex-size);
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -54,7 +54,7 @@ const HEX_PATH =
 
 .hex-icon {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-raised);
   display: grid;
   place-items: center;
 }
@@ -68,7 +68,7 @@ const HEX_PATH =
 
 @media (width > 48rem) {
   .hex-badge {
-    --hex-size: 5.5rem;
+    --_hex-size: 5.5rem;
   }
 }
 </style>

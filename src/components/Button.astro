@@ -21,7 +21,7 @@ const { href, type } = Astro.props;
 a,
 button {
   position: relative;
-  width: fit-content;
+  inline-size: fit-content;
   margin-inline: auto;
   display: flex;
   place-content: center;
@@ -51,7 +51,7 @@ button {
     mix-blend-mode: overlay;
   }
 
-  &:focus::after,
+  &:focus-visible::after,
   &:hover::after {
     background-color: hsla(var(--wash-basis), 0.3);
   }

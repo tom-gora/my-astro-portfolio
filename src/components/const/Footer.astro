@@ -35,7 +35,7 @@ footer {
   display: flex;
   flex-direction: column;
   gap: 3rem;
-  margin-top: auto;
+  margin-block-start: auto;
   padding: 3rem 2rem 3rem;
   text-align: center;
   color: var(--ink);
@@ -58,7 +58,7 @@ footer a {
 }
 
 footer a:hover,
-footer a:focus {
+footer a:focus-visible {
   text-decoration-color: currentColor;
 }
 
@@ -70,8 +70,7 @@ footer a:focus {
   filter: hue-rotate(40deg) saturate(0.5);
 }
 
-[data-icon="energy-icons:rocket-20"],
-[data-icon="streamline-pixel:beauty-beard-style"] {
+[data-icon="energy-icons:rocket-20"] {
   color: var(--ink);
 }
 

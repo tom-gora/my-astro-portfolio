@@ -20,7 +20,6 @@ import { Icon } from "astro-icon/components";
   >
     <defs id="defs4" />
     <ellipse
-      style="fill:transparent;stroke:var(--canvas);stroke-width:12.8;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;paint-order:stroke markers fill"
       id="bulb-fill"
       cx="188.40843"
       cy="1412.2543"
@@ -63,7 +62,6 @@ import { Icon } from "astro-icon/components";
       />
     </g>
     <path
-      style="fill:#767676;stroke:var(--canvas);stroke-width:12.8;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;paint-order:stroke markers fill"
       d="M 192.03424,1127.8994 V 0.72180953"
       id="path2"
     />
@@ -78,22 +76,42 @@ theme-toggle {
 #bulb {
   height: 10rem;
   position: absolute;
-  z-index: -10;
+  z-index: var(--z-bulb);
   transform-origin: top;
   position-anchor: --bulb-anchor;
-  left: calc(anchor(right) - 16rem);
-  top: calc(anchor(top) - 2rem);
+  inset-inline-start: calc(anchor(right) - 16rem);
+  inset-block-start: calc(anchor(top) - 2rem);
   view-transition-name: bulb;
 
   @media (width > 48rem) {
-    left: calc(anchor(right) - 11rem);
-    top: calc(anchor(top) - 4rem);
+    inset-inline-start: calc(anchor(right) - 11rem);
+    inset-block-start: calc(anchor(top) - 4rem);
   }
 
   @media (width > 55rem) {
-    left: calc(anchor(right) - 7.5rem);
-    top: calc(anchor(top) - 4rem);
+    inset-inline-start: calc(anchor(right) - 7.5rem);
+    inset-block-start: calc(anchor(top) - 4rem);
   }
+}
+
+#bulb-fill {
+  fill: transparent;
+  stroke: var(--canvas);
+  stroke-width: 12.8;
+  stroke-linecap: round;
+  stroke-linejoin: bevel;
+  stroke-dasharray: none;
+  paint-order: stroke markers fill;
+}
+
+#path2 {
+  fill: #767676;
+  stroke: var(--canvas);
+  stroke-width: 12.8;
+  stroke-linecap: round;
+  stroke-linejoin: bevel;
+  stroke-dasharray: none;
+  paint-order: stroke markers fill;
 }
 
 @keyframes bulb-pull {
@@ -164,16 +182,8 @@ theme-toggle {
 }
 
 :global(.theme-dark) #bulb-fill {
-  fill: var(--ink) !important;
-}
-
-:global(.theme-dark) #bulb-fill {
-  fill: var(--ink) !important;
-}
-
-:global(.theme-dark) #bulb-fill {
-  fill: white;
-  filter: blur(4rem) !important;
+  fill: var(--ink);
+  filter: blur(var(--glow-blur));
   scale: 1.6;
   transform: translate(-5rem, -35rem);
 }
@@ -203,7 +213,7 @@ button {
       scale var(--theme-transition);
     &:hover,
     &:focus-visible {
-      background-color: var(--accent-overlay);
+      background-color: var(--link-color);
     }
     &:active {
       scale: 0.9;
@@ -218,18 +228,18 @@ button {
   }
 
   .icon {
-    width: 2.75rem;
-    height: 2.75rem;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
   }
 }
 
 .icon {
-  z-index: 1;
+  z-index: var(--z-raised);
   position: relative;
   display: flex;
   padding: 0.5rem;
-  width: 2rem;
-  height: 2rem;
+  inline-size: 2rem;
+  block-size: 2rem;
   font-size: 1rem;
   color: var(--ink-soft);
 }
@@ -240,17 +250,10 @@ button[aria-pressed="false"] .icon.light {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .icon,
-  .icon.light::before {
+  .icon {
     transition:
       transform var(--theme-transition),
       color var(--theme-transition);
-  }
-}
-
-@media (forced-colors: active) {
-  .icon.light::before {
-    background-color: SelectedItem;
   }
 }
 </style>

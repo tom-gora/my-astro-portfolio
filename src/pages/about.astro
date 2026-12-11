@@ -94,7 +94,7 @@ import codeAndCoffee from "@A/img/code_and_coffee.jpg";
 }
 
 img {
-  margin-top: 1.5rem;
+  margin-block-start: 1.5rem;
   border-radius: 0.5rem;
   box-shadow: var(--shadow-sm);
   background: var(--gradient-subtle);
@@ -117,11 +117,11 @@ section {
 
 .content {
   grid-column: 2 / 4;
-  max-width: 58ch;
+  max-inline-size: 58ch;
 }
 
 .content :global(p) {
-  margin-bottom: 0.5rem;
+  margin-block-end: 0.5rem;
 }
 
 .content :global(a) {
@@ -131,7 +131,7 @@ section {
 }
 
 .content :global(a:hover),
-.content :global(a:focus) {
+.content :global(a:focus-visible) {
   text-decoration-color: currentColor;
 }
 

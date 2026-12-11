@@ -40,7 +40,6 @@
     --accent-ink: hsla(347, 36%, 44%, 1); /* #994859 */
     --accent-fill: hsla(350, 34%, 45%, 1); /* #9A4C59 */
     --accent-overlay: hsla(347, 60%, 55%, 0.33); /* #D1476554 */
-    --accent-subtle-overlay: var(--accent-overlay);
     --accent-text-over: var(--canvas);
     --accent-border-thick: 4px var(--accent-regular) solid;
 
@@ -52,8 +51,6 @@
     --badge-ink: hsla(220, 22%, 88%, 1); /* #DADEE7 */
 
     /* Gradients */
-    --gradient-stop-2: var(--accent-regular);
-    --gradient-stop-3: var(--accent-dark);
     --gradient-subtle: linear-gradient(150deg, var(--neutral-11) 19%, var(--canvas) 150%);
 
     /* Shadows */
@@ -66,6 +63,9 @@
     --shadow-top:
       0px -10px 6px -5px hsla(222, 15%, 13%, 0.025), 0px -6px 4px -3px hsla(222, 15%, 13%, 0.03),
       0px -3px 2px -2px hsla(222, 15%, 13%, 0.04), 0px -1px 1px 0px hsla(222, 15%, 13%, 0.05);
+    --shadow-bottom:
+      0px 10px 6px -5px hsla(222, 15%, 13%, 0.025), 0px 6px 4px -3px hsla(222, 15%, 13%, 0.03),
+      0px 3px 2px -2px hsla(222, 15%, 13%, 0.04), 0px 1px 1px 0px hsla(222, 15%, 13%, 0.05);
 
     /* Text Sizes */
     --text-xs: 0.75rem;
@@ -88,6 +88,20 @@
 
     /* View-transition */
     --vt-duration: 0.6s;
+
+    --wrapper-max: 83rem;
+    --ghost-row-space: 5.5rem;
+    --ghost-row-space-desktop: 11rem;
+    --glow-blur: 4rem;
+
+    --z-bulb: -10;
+    --z-behind: -1;
+    --z-raised: 1;
+    --z-site-title: 100;
+    --z-nav: 9997;
+    --z-menu-button: 9998;
+    --z-menu-icon: 9999;
+    --z-skip-link: 10000;
   }
 
   :root.theme-dark {
@@ -114,13 +128,11 @@
     --accent-ink: hsla(348, 42%, 70%, 1); /* #D3929F */
     --accent-fill: hsla(349, 33%, 49%, 1); /* #A65463 */
     --accent-overlay: hsla(347, 70%, 55%, 0.33); /* #DD3C5F54 */
-    --accent-subtle-overlay: hsla(347, 70%, 45%, 0.33); /* #C3224554 */
     --accent-text-over: var(--ink);
 
     --link-color: var(--accent-ink);
     --portrait-shadow: hsla(227, 30%, 9%, 1); /* #10131E */
 
-    --gradient-stop-2: var(--accent-regular);
     --gradient-subtle: linear-gradient(150deg, var(--neutral-11) 19%, var(--canvas) 81%);
 
     --shadow-sm:
@@ -131,5 +143,7 @@
       0px 7px 7px rgba(255, 255, 255, 0.05), 0px 2px 4px rgba(255, 255, 255, 0.06);
     --shadow-top:
       0px -1px 0px 0px hsla(223, 24%, 94%, 0.08), 0px -2px 3px -1px hsla(223, 24%, 94%, 0.04);
+    --shadow-bottom:
+      0px 1px 0px 0px hsla(223, 24%, 94%, 0.08), 0px 2px 3px -1px hsla(223, 24%, 94%, 0.04);
   }
 }

@@ -115,7 +115,7 @@ const projects = (await getCollection("work"))
   }
 
   .field-label {
-    margin-top: 2rem;
+    margin-block-start: 2rem;
     font-family: var(--font-brand);
     font-weight: 600;
     font-size: var(--text-sm);
@@ -125,11 +125,11 @@ const projects = (await getCollection("work"))
   }
 
   .tech-stack {
-    margin-top: 0.5rem;
+    margin-block-start: 0.5rem;
     display: flex;
     justify-content: flex-start;
     gap: 0.5rem;
-    width: 100%;
+    inline-size: 100%;
     flex-wrap: wrap;
   }
 
@@ -151,8 +151,7 @@ const projects = (await getCollection("work"))
     header {
       justify-self: center;
       text-align: center;
-      max-width: 50ch;
-      font-size: var(--text-md);
+      max-inline-size: 50ch;
       color: var(--neutral-4);
       font-size: var(--text-2xl);
 
@@ -160,7 +159,7 @@ const projects = (await getCollection("work"))
         grid-area: header;
         font-size: var(--text-lg);
         justify-self: flex-start;
-        text-align: left;
+        text-align: start;
 
         h2 {
           font-size: var(--text-4xl);
@@ -174,7 +173,7 @@ const projects = (await getCollection("work"))
       grid-area: gallery;
     }
 
-    .contact
+    .contact {
       grid-area: cta;
     }
   }

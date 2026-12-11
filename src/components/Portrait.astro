@@ -23,7 +23,7 @@ import portrait from "@A/img/portrait.png";
     alt="Tom Gora smiling in a dark tshirt while holding a smartphone in both hands and looking into a camera."
     src={portrait}
     width={640}
-    style="clip-path: url(#clip-svg); position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+    style="clip-path: url(#clip-svg); position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 100%; block-size: 100%;"
   />
 
   <!-- Hexagonal mask -->
@@ -45,10 +45,10 @@ import portrait from "@A/img/portrait.png";
    the artwork. */
 .hero-img-wrapper {
   position: relative;
-  width: 500px;
-  height: 500px;
+  inline-size: 500px;
+  block-size: 500px;
   margin-inline: auto;
-  top: -2rem;
+  inset-block-start: -2rem;
 }
 
 @media (549px > width > 380px) {
@@ -87,10 +87,10 @@ img {
 @media (width > 48rem) {
   img {
     clip-path: url(#clip-svg);
-    height: auto;
-    width: auto;
-    max-width: unset;
-    margin-left: 2rem;
+    block-size: auto;
+    inline-size: auto;
+    max-inline-size: unset;
+    margin-inline-start: 2rem;
     object-fit: cover;
   }
 
@@ -103,21 +103,20 @@ img {
   /* Incumbent desktop presentation, preserved verbatim: a 500×400 stage
      at the start of its grid track, shifted and clipped as before. */
   .hero-img-wrapper {
-    width: 500px;
-    height: 400px;
+    inline-size: 500px;
+    block-size: 400px;
     overflow: hidden;
     transform: translateX(-5%);
     margin-inline: 0;
-    margin-top: 2rem;
-    margin-bottom: auto;
-    top: 2rem;
+    margin-block: 2rem auto;
+    inset-block-start: 2rem;
     scale: 1.15;
   }
 }
 
 @media (width > 75rem) {
   .hero-img-wrapper {
-    margin-top: 4rem;
+    margin-block-start: 4rem;
     transform: translateX(-10%);
     scale: 1.2;
   }
@@ -125,7 +124,7 @@ img {
 
 @media (width > 100rem) {
   .hero-img-wrapper {
-    margin-top: 8rem;
+    margin-block-start: 8rem;
     transform: translateX(0);
     scale: 1.25;
   }

@@ -28,11 +28,6 @@ const { title, description } = Astro.props;
       <Footer />
     </div>
 
-    <script>
-    // Add “loaded” class once the document has completely loaded.
-    addEventListener("load", () => document.documentElement.classList.add("loaded"));
-    </script>
-
     <style>
     :root {
       --bg-scale: 1.68;
@@ -49,8 +44,8 @@ const { title, description } = Astro.props;
       position: relative; /* anchor for the .backdrop waves */
       /* Always cover the viewport so the waves + footer reach the
 				   bottom on short pages (404) without JS height clamps. */
-      min-height: 100vh;
-      min-height: 100dvh;
+      min-block-size: 100vh;
+      min-block-size: 100dvh;
       isolation: isolate;
       background: var(--canvas);
 
@@ -63,10 +58,10 @@ const { title, description } = Astro.props;
 
     .skip-link {
       position: absolute;
-      top: 0.75rem;
-      left: 50%;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 50%;
       transform: translate(-50%, -300%);
-      z-index: 10000;
+      z-index: var(--z-skip-link);
       padding: 0.625rem 1.25rem;
       border-radius: 0.75rem;
       corner-shape: squircle;

@@ -58,9 +58,9 @@ import HexBadge from "@C/HexBadge.astro";
 }
 
 .skill p {
-  margin-top: 0.5rem;
+  margin-block-start: 0.5rem;
   color: var(--ink-muted);
-  max-width: 46ch;
+  max-inline-size: 46ch;
 }
 
 @media (width > 48rem) {
@@ -83,7 +83,7 @@ import HexBadge from "@C/HexBadge.astro";
   }
 
   .skill p {
-    max-width: none;
+    max-inline-size: none;
     padding-inline-end: 1rem;
   }
 }

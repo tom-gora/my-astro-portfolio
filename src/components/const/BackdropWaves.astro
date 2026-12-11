@@ -248,7 +248,7 @@
 .backdrop {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: var(--z-behind);
   pointer-events: none;
   overflow: hidden;
   overflow: clip;
@@ -260,21 +260,21 @@
 
   & :global(svg) {
     position: absolute;
-    left: 50%;
+    inset-inline-start: 50%;
     transform: translateX(-50%);
     width: var(--bg-gradient-size);
     height: auto;
     display: block;
   }
   & :global(.bg-header) {
-    top: 0;
+    inset-block-start: 0;
     aspect-ratio: 2880 / 1480;
     -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
   }
 
   & :global(.bg-footer) {
-    bottom: 0;
+    inset-block-end: 0;
     aspect-ratio: 2880 / 1280;
     mix-blend-mode: var(--bg-blend-mode);
     -webkit-mask-image: linear-gradient(to top, #000 82%, transparent 100%);
