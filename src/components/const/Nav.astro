@@ -196,7 +196,12 @@ nav {
   }
 
   @media (width >= 48rem) {
+    max-width: 6ch;
     font-size: var(--text-lg);
+  }
+
+  @media (width > 55rem) {
+    max-width: 15ch;
   }
 }
 
@@ -204,7 +209,7 @@ nav {
   z-index: var(--z-menu-button);
   position: fixed;
   inset-block-end: -2px;
-  inset-inline: -2px;
+  inset-inline: -3px;
   margin-inline: auto 0;
   inline-size: clamp(4.5rem, 8dvw + 2.2rem, 5.5rem);
   block-size: clamp(4.25rem, 7.5dvw + 2.1rem, 5.125rem);
@@ -314,6 +319,7 @@ nav {
   inset-block-end: 0;
   inset-inline-end: 0;
   padding-inline: clamp(0.75rem, 2dvw + 0.25rem, 1.25rem) clamp(3rem, 8dvw + 2.5rem, 4rem);
+  padding-block-end: 0.75rem;
   translate: 0 2px;
   background-color: var(--neutral-10);
   transition: inset var(--theme-transition);
@@ -344,7 +350,7 @@ nav {
     inset-block-start: 2.25rem;
     margin-inline: auto;
     inset-inline: 0;
-    inline-size: 40ch;
+    inline-size: 30ch;
     flex-direction: row;
     flex-wrap: nowrap;
     gap: var(--_gap);
@@ -374,15 +380,22 @@ nav {
     content: "";
     position: absolute;
     block-size: 0.5rem;
-    inset-block-end: calc(anchor(bottom) - 0.75rem);
+    inset-block-end: calc(anchor(bottom) - 1.4rem);
     border-radius: 5rem;
-    inset-inline-start: calc(anchor(left) + 0.5rem);
-    inset-inline-end: calc(anchor(right) + 0.5rem);
+    inset-inline-start: calc(anchor(left) + 0.25rem);
+    inset-inline-end: calc(anchor(right) + 0.25rem);
     background: var(--accent-fill);
     transition:
       left 250ms,
       right 250ms;
     view-transition-name: nav-indicator;
+
+    @media (width > 48rem) {
+      block-size: 0.35rem;
+      inset-block-end: calc(anchor(bottom) - 0.25rem);
+      inset-inline-start: calc(anchor(left) + 0.5rem);
+      inset-inline-end: calc(anchor(right) + 0.5rem);
+    }
   }
 
   :is(a, [aria-current]) {

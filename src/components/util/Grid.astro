@@ -30,12 +30,10 @@ const { variant } = Astro.props;
     padding-block-end: var(--row-offset);
   }
 
-  /* Shift first item in each row vertically to create staggered effect. */
   .grid.offset > :global(:nth-child(even)) {
     transform: translateY(var(--row-offset));
   }
 
-  /* If last row contains only one item, display it in the second column. */
   .grid.offset > :global(:first-child:nth-child(even)) {
     grid-column: 2 / 3;
     transform: none;

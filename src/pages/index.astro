@@ -86,8 +86,6 @@ const projects = (await getCollection("work"))
               </li>
             ))}
           </Grid>
-          <!-- invisible ghost 0 opacity, 0 height elements for the give view transition a point 
-          to play from when sliding in elements from below going to work/ route-->
           <CardGhosts exclude={projects.map((project) => project.id)} />
         </div>
 
@@ -133,7 +131,6 @@ const projects = (await getCollection("work"))
     flex-wrap: wrap;
   }
 
-
   section {
     display: grid;
     gap: 2rem;
@@ -177,6 +174,5 @@ const projects = (await getCollection("work"))
       grid-area: cta;
     }
   }
-
   </style>
 </BaseLayout>

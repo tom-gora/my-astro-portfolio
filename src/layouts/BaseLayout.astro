@@ -32,7 +32,6 @@ const { title, description } = Astro.props;
     :root {
       --bg-scale: 1.68;
       --bg-gradient-size: calc(var(--bg-scale) * 100%);
-      /* Light theme: footer waves darken into the canvas. */
       --bg-blend-mode: darken;
 
       &.theme-dark {
@@ -41,16 +40,13 @@ const { title, description } = Astro.props;
     }
 
     .backgrounds {
-      position: relative; /* anchor for the .backdrop waves */
-      /* Always cover the viewport so the waves + footer reach the
-				   bottom on short pages (404) without JS height clamps. */
+      position: relative;
       min-block-size: 100vh;
       min-block-size: 100dvh;
       isolation: isolate;
       background: var(--canvas);
 
       @media (forced-colors: active) {
-        /* Deactivate custom backgrounds for high contrast users. */
         background: none;
         --bg-gradient-size: none;
       }

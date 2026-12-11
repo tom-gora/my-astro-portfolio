@@ -45,6 +45,8 @@
 
     --link-color: var(--accent-ink);
 
+    --fixed-light: hsla(223, 24%, 94%, 1); /* #ECEEF3 */
+
     /* Hexagonal portrait offset shadow (hard, no blur). */
     --portrait-shadow: var(--ink-muted);
 

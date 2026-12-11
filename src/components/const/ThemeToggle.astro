@@ -19,13 +19,7 @@ import { Icon } from "astro-icon/components";
     xmlns="http://www.w3.org/2000/svg"
   >
     <defs id="defs4" />
-    <ellipse
-      id="bulb-fill"
-      cx="188.40843"
-      cy="1412.2543"
-      rx="177.95364"
-      ry="180.21947"
-    />
+    <ellipse id="bulb-fill" cx="188.40843" cy="1412.2543" rx="177.95364" ry="180.21947" />
     <g id="g16" transform="translate(-66.936378,1088.0034)">
       <circle
         style="fill: none;"
@@ -61,10 +55,7 @@ import { Icon } from "astro-icon/components";
         id="path16-2"
       />
     </g>
-    <path
-      d="M 192.03424,1127.8994 V 0.72180953"
-      id="path2"
-    />
+    <path d="M 192.03424,1127.8994 V 0.72180953" id="path2" />
   </svg>
 </theme-toggle>
 
@@ -119,7 +110,7 @@ theme-toggle {
     transform: rotate(0deg);
   }
   to {
-    transform: rotate(-5deg); /* matches the start of bulb-settle */
+    transform: rotate(-5deg);
   }
 }
 
@@ -132,13 +123,9 @@ theme-toggle {
   }
 }
 
-/* The swing is motion, triggered by events (first load in dark, toggle
-   to dark) via the .swing-now class — never bound to the persistent
-   theme state, so navigations can never re-fire it. The glow itself is
-   a state and stays. */
 @media (prefers-reduced-motion: no-preference) {
   :global(.theme-dark #bulb.swing-now) {
-    transform-origin: top center; /* the cord's anchor point */
+    transform-origin: top center;
     animation:
       bulb-pull 150ms ease-out both,
       bulb-settle 1850ms
@@ -214,6 +201,9 @@ button {
     &:hover,
     &:focus-visible {
       background-color: var(--link-color);
+      & .icon {
+        color: var(--fixed-light) !important;
+      }
     }
     &:active {
       scale: 0.9;
@@ -221,7 +211,6 @@ button {
   }
 }
 
-/* Comfortable touch target next to the 48px FAB. */
 @media (pointer: coarse) {
   button {
     padding: 0.375rem;
@@ -252,8 +241,7 @@ button[aria-pressed="false"] .icon.light {
 @media (prefers-reduced-motion: no-preference) {
   .icon {
     transition:
-      transform var(--theme-transition),
-      color var(--theme-transition);
+      transform var(--theme-transition),;
   }
 }
 </style>
@@ -266,28 +254,22 @@ class ThemeToggle extends HTMLElement {
     const button = this.querySelector("button")!;
     const bulb = this.querySelector("#bulb")!;
 
-    /** Set the theme to dark/light mode. */
     const setTheme = (dark: boolean) => {
       document.documentElement.classList[dark ? "add" : "remove"]("theme-dark");
       button.setAttribute("aria-pressed", String(dark));
     };
 
-    /** The swing is event-driven: first load in dark, toggle to dark.
-        Never fired by navigation — the class is self-cleaning, so the
-        persisted element carries no animation between pages. */
     const swing = () => bulb.classList.add("swing-now");
     bulb.addEventListener("animationend", (e) => {
       if (e.animationName === "bulb-settle") bulb.classList.remove("swing-now");
     });
 
-    // Toggle the theme when a user clicks the button.
     button.addEventListener("click", () => {
       const dark = !this.isDark();
       setTheme(dark);
       if (dark) swing();
     });
 
-    // Initialize button state to reflect current theme.
     setTheme(this.isDark());
     // First load in dark: one swing.
     if (this.isDark()) swing();

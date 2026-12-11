@@ -39,10 +39,6 @@ import portrait from "@A/img/portrait.png";
 </div>
 
 <style>
-/* Mobile: a clean 500-unit stage — the hexagon path, its shadow and the
-   clip all live in that coordinate space, so nothing gets cropped; small
-   viewports zoom the whole stage (layout included) instead of clipping
-   the artwork. */
 .hero-img-wrapper {
   position: relative;
   inline-size: 500px;
@@ -70,10 +66,6 @@ import portrait from "@A/img/portrait.png";
   height: 100%;
 }
 
-/* Optical centering: the hexagon path's centroid sits ≈(+24, -8) off
-   its stage's center, so the artwork (shadow + photo, kept in
-   registration) shifts by the inverse — the face centers in the
-   viewport-width stage on mobile/tablet. */
 .pv-shadow,
 .hero-img-wrapper img {
   translate: -4.8% 1.6%;
@@ -94,14 +86,11 @@ img {
     object-fit: cover;
   }
 
-  /* Desktop placement is hand-tuned; no optical shift there. */
   .pv-shadow,
   .hero-img-wrapper img {
     translate: none;
   }
 
-  /* Incumbent desktop presentation, preserved verbatim: a 500×400 stage
-     at the start of its grid track, shifted and clipped as before. */
   .hero-img-wrapper {
     inline-size: 500px;
     block-size: 400px;

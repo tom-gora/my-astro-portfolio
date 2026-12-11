@@ -26,13 +26,11 @@
     text-wrap: pretty;
   }
 
-  /* Keyboard focus: one designed ring, everywhere the UA default used to show. */
   :focus-visible {
     outline: 2px solid var(--accent-ink);
     outline-offset: 2px;
   }
 
-  /* Browser surfaces carry the design: the rose wash behind selected text. */
   ::selection {
     background-color: var(--accent-overlay);
     color: var(--ink);

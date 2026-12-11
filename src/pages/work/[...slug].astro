@@ -119,8 +119,6 @@ header {
 }
 
 .content {
-  /* 58ch ≈ 75–80 rendered characters in Public Sans (its "0" is wide),
-		   keeping the actual line measure inside the readable band. */
   max-inline-size: 58ch;
   margin-inline: auto;
 }
@@ -136,8 +134,6 @@ header {
   margin-block-start: 1rem;
 }
 
-/* Reading scale: markdown headings get editorial sizes, not the
-	   display ladder — and more space above than below each one. */
 .content :global(h1) {
   font-size: var(--text-3xl);
 }
@@ -179,15 +175,11 @@ header {
   border-radius: 0.5rem;
 }
 
-/* One editorial frame for moving images too — no bare native players. */
 .content :global(video) {
   max-inline-size: 100%;
   border-radius: 0.75rem;
 }
 
-/* View-transition group wrapper for the hero image. Its class tags
-	   the work<->slug pair so it can run a snappier clock than the
-	   ghost-slide pairs. */
 .content :global(figure) {
   margin: 0;
   view-transition-class: slug-hero;

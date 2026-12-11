@@ -7,8 +7,6 @@ interface Props {
 
 const { icon: iconName } = Astro.props;
 
-// The signature hexagon path, shared with HeroImage's portrait crop —
-// the badges extend the hero's geometry instead of adding another box.
 const HEX_PATH =
   "M 233.1 63.1 Q 241.0 57.0 250.1 61.1 L 409.3 133.8 Q 418.4 137.9 419.7 147.9 L 443.2 330.2 Q 444.5 340.1 435.6 344.6 L 277.7 423.4 Q 268.8 427.9 260.3 422.7 L 111.8 331.7 Q 103.3 326.5 105.7 316.8 L 151.7 134.5 Q 154.1 124.8 162.0 118.7 Z";
 ---
@@ -19,8 +17,6 @@ const HEX_PATH =
     <path class="hex-shadow" d={HEX_PATH} transform="translate(-16 18)"></path>
     <path class="hex-ring" d={HEX_PATH}></path>
   </svg>
-  <!-- Positioned above the frame layer: the frame svg is absolute, so an
-	     in-flow icon would paint underneath its filled shadow path. -->
   <span class="hex-icon">
     <Icon name={iconName} color="var(--badge-ink)" size="calc(var(--_hex-size) * 0.38)" />
   </span>
@@ -42,9 +38,6 @@ const HEX_PATH =
   inset: 0;
   width: 100%;
   height: 100%;
-  /* Optical centering: the uneven hexagon's centroid sits ≈(+21, -14)
-		   off the viewBox center, so the frame shifts by the inverse — the
-		   box-centered icon then lands on the shape's visual center. */
   translate: -4.3% 2.8%;
 }
 
