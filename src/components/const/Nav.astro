@@ -9,7 +9,7 @@ const textLinks: { label: string; href: string; icon: string }[] = [
 ];
 
 const iconLinks: { label: string; href: string; icon: string }[] = [
-  { label: "Git", href: "https://github.com/tom-gora/", icon: "mdi:git" },
+  { label: "Git", href: "https://git.tomgora.online/tomeczku/", icon: "mdi:git" },
   {
     label: "LinkedIn",
     href: "https://linkedin.com/in/tomasz-gora-6075b71ba",
@@ -521,7 +521,7 @@ li:has(.menu-icon) {
   justify-self: anchor-center;
   margin: 0.25rem;
   padding: 0.25rem 0.5rem;
-  border-radius: 0.375rem;
+  border-radius: 0.25rem;
   background-color: var(--link-color);
   color: var(--canvas);
   font-family: var(--font-brand);
@@ -535,6 +535,7 @@ li:has(.menu-icon) {
     translate var(--theme-transition),
     visibility var(--theme-transition);
 
+  transition-delay: 350ms;
   @media (width < 48rem) {
     display: none;
   }

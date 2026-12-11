@@ -7,26 +7,20 @@ const astroVersion = Astro.generator.split(".")[0].replace("v", "");
 <footer>
   <div class="group">
     <p>
-      Made with Love
+      Made with
       <Icon name="mdi:heart" is:inline="true" size="1.25rem" /> and Scottish weather.<br
         class="dirty-mobile-break"
       >
       Powered by
-      <a href="https://astro.build/">{astroVersion + " "}</a>
-      <Icon name="energy-icons:rocket-20" size="1.33rem" />
+      <a href="https://astro.build/">{astroVersion}</a>
+      <Icon name="mdi:rocket-launch" size="1.33rem" />
     </p>
-    <p>
-      &copy; {currentYear} Tom Gora &nbsp;<Icon
-        name="emojione:flag-scotland"
-        is:inline="true"
-        size="1.25rem"
-      />
-    </p>
+    <p>&copy; {currentYear} Tom Gora</p>
   </div>
   <p class="socials">
-    <a href="https://linkedin.com/in/tomasz-gora-6075b71ba"> LinkedIn</a>
-    <a href="https://github.com/tom-gora"> GitHub</a>
-    <a href="/CV/CV_Tom_Gora.pdf"> Download my CV</a>
+    <a href="https://linkedin.com/in/tomasz-gora-6075b71ba">LinkedIn</a>
+    <a href="https://git.tomgora.online/tomeczku/">Git</a>
+    <a href="/CV/CV_Tom_Gora.pdf">CV</a>
   </p>
 </footer>
 
@@ -50,10 +44,9 @@ footer {
 footer a {
   color: var(--ink);
   border-radius: 100vw;
-  padding: 0.5rem 1rem;
   corner-shape: squircle;
-  text-decoration: 1px solid underline transparent;
-  text-underline-offset: 0.25rem;
+  text-decoration: 2px solid underline transparent;
+  text-underline-offset: 0.35rem;
   transition: text-decoration-color var(--theme-transition);
 }
 
@@ -66,11 +59,7 @@ footer a:focus-visible {
   color: var(--accent-regular);
 }
 
-[data-icon="emojione:flag-scotland"] {
-  filter: hue-rotate(40deg) saturate(0.5);
-}
-
-[data-icon="energy-icons:rocket-20"] {
+[data-icon="mdi:rocket-launch"] {
   color: var(--ink);
 }
 
@@ -78,6 +67,11 @@ footer a:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+
+  p:last-child {
+    text-box: alphabetic;
+    transform: translateX(-1rem);
+  }
 }
 
 .socials {
@@ -96,8 +90,13 @@ footer a:focus-visible {
 
   .group {
     flex-direction: row;
-    gap: 1rem;
+    align-items: center;
+    justify-content: center;
     flex-wrap: wrap;
+
+    p:last-child {
+      transform: translateX(-0.5ch);
+    }
   }
 
   .socials {
