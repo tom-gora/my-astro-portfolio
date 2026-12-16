@@ -11,6 +11,7 @@ const work = defineCollection({
     z.object({
       title: z.string(),
       description: z.string(),
+      shortDescription: z.string().max(90),
       publishDate: z.coerce.date(),
       tags: z.array(z.string()),
       img: image(),

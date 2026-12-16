@@ -81,7 +81,7 @@
     --text-4xl: 3.5rem;
     --text-5xl: 4.5rem;
 
-    /* Fonts are managed by Astro's Fonts API — see `fonts` in astro.config.mjs.
+    /* Fonts are managed by Astro's Fonts API - see `fonts` in astro.config.mjs.
        It defines --font-brand (Space Grotesk 700) and --font-body (Inter 400)
        with optimized fallbacks. */
 
