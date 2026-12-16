@@ -1,0 +1,68 @@
+---
+title: Carpe
+publishDate: 2026-12-04
+img: ../../assets/work/carpe/carpe-main.png
+img_alt: The Carpe Write screen in dark mode beside the Read and Settings screens
+description: A local-first interstitial journal for Android, built as a university project and used daily. Expo and React Native client over on-device SQLite, with an optional self-hosted Go sync server speaking REST and WebSocket.
+tags:
+    - Mobile
+    - React Native
+    - Expo
+    - TypeScript
+    - SQLite
+    - Go
+    - REST
+    - WebSocket
+    - Local-first
+featured: true
+index: 2
+---
+
+import ProjectLinks from "../../components/mdx/ProjectLinks.astro"
+
+## Carpe - an interstitial journal for Android
+
+> Capture a thought the moment it happens. Log it in between doing other things. Review it any time later.
+
+<ProjectLinks repoUrl="https://git.tomgora.online/tomeczku/carpe" repoLabel="Repository" />
+
+#### Why?
+
+Carpe comes from "carpe diem" - seize the day. The journaling method behind it is simple: a timestamped one-liner each time you switch activity. Not a diary, not a mood tracker, just a reliable record of what was done and when. It is a practice that keeps you grounded and aware of where your time actually goes, and it works far better with something in your pocket than with a notes app you have to find and open.
+
+I had been looking at the concept for a while and it slotted neatly into a university module that asked for an Android app with device integration. So Carpe is both: coursework, and a tool I open several times a day, every day.
+
+The three screens are the whole app: Write for today, Read for the past, Settings for everything else. The first version existed as wireframes before it existed as code - the Read screen survived almost unchanged, and a few ideas did not survive at all because they did not feel native to the platform.
+
+#### What principles?
+
+- **Local-first above all else.** A note is written to on-device SQLite before anything else happens. The UI never waits on the network. Sync runs quietly in the background when a connection exists, and the app is complete and useful without a server at all.
+- **One user, no accounts, no third-party cloud.** The server is a simple self-hosted binary that keeps a mirror, not the master. This constraint shaped most of the technical decisions in the project.
+- **Three screens, no more.** Write covers today, Read browses history by day, Settings configures the app. Feature creep was the main thing to fight against, so anything that was not genuinely needed was cut rather than softened into a toggle nobody uses.
+- **Nothing destructive happens quietly.** Notes are immutable - created and read, never edited. Cleanup is scheduled and explicit, and it was designed so a note can never disappear at the wrong moment.
+
+#### Features
+
+- **Dictate a note.** On-device speech recognition wrapped into the Write screen, so a thought can be captured without typing. A transcript lands in the draft and is yours to fix before adding it.
+
+![Write screen with dictation recording in progress](../../assets/work/carpe/carpe-01-write-dictate.png)
+
+- **Shake to clear.** The draft is thrown away with a deliberate shake of the phone, using the accelerometer. It is opt-in, and tuned to require three intentional peaks so walking with the phone in hand never wipes your text.
+
+![Write screen in dark mode with a draft in the composer and the shake-to-clear hint](../../assets/work/carpe/carpe-04-write-dark.png)
+
+- **History by day.** Read groups every note into day buckets, newest first. The day is the unit of the app, so the whole tab is one query and a single pass over the results.
+
+![Read screen showing one day of notes in light Material You colours](../../assets/work/carpe/carpe-02-read.png)
+
+- **Scheduled cleanup.** A daily sweep deletes notes older than a configured interval. Each device runs it at its own local midnight, while the interval itself is synced, so every device wipes the same range of days regardless of where it is.
+- **Sync for extra devices.** An optional Go server keeps its own SQLite mirror, exchanges notes and settings over REST, and pushes `data_changed` and `settings_changed` events over a persistent WebSocket so other clients pull as soon as something moves. It was built with a future watch client in mind.
+- **Material You theming.** System dynamic colours on Android with a hardcoded fallback, read before the first frame so there is no cold-start flash.
+
+![Settings screen - theme choice, device features, cleanup interval and server address](../../assets/work/carpe/carpe-03-settings.png)
+
+#### How it works
+
+The client writes to SQLite first, then syncs in the background; the UI never blocks on the network. The server signals, it does not manage - a revision counter tells a connected client that something changed and the client does its own pull. When several clients sync, only one pass runs at a time, cleanup happens before push and pull so locally deleted notes can never come back, and every write carries an id so a device recognises its own changes and does not echo them.
+
+Timezone travel is the part I am proudest of. Notes past the cutoff are first marked as pending cleanup - hidden locally and excluded from sync - and really deleted on the following cycle after their local day has passed. Every machine cleans at its own midnight, the database never drifts, and nothing needs a central clock to agree with.

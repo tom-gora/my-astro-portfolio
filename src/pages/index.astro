@@ -21,7 +21,7 @@ const projects = (await getCollection("work"))
     return piece.data.featured == true;
   })
   .sort((a, b) => a.data.index - b.data.index)
-  .slice(0, 3);
+  .slice(0, 4);
 
 // Full Astro Component Syntax:
 // https://docs.astro.build/basics/astro-components/
