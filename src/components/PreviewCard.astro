@@ -11,7 +11,7 @@ const { data, id: slug } = Astro.props.project;
 
 <a class="card" href={`/work/${slug}`} style={`view-transition-name: card-${slug}`}>
   <span class="title">{data.title}</span>
-  <span class="description"> test</span>
+  <!-- <span class="description"> test</span> -->
   <Image
     src={data.img}
     alt={data.img_alt || ""}
