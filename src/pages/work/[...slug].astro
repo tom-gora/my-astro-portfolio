@@ -164,25 +164,39 @@ header {
   margin-inline: 0;
 }
 
-.content :global(img),
-.content :global(video) {
-  box-shadow: var(--shadow-sm);
-  background: var(--gradient-subtle);
-  border: var(--accent-border-thick);
+.content :global(figure) {
+  margin: 0;
+  view-transition-class: slug-hero;
 }
 
-.content :global(img) {
-  border-radius: 0.5rem;
+.content :global(figure img) {
+  display: block;
+}
+
+.content :global(img),
+.content :global(video),
+.content :global(.animated-demo) {
+  background: var(--gradient-subtle);
+  border-radius: 0.75rem;
+  box-shadow:
+    0px 32px 16px rgba(9, 11, 17, 0.04),
+    0px 18px 12px rgba(9, 11, 17, 0.06),
+    0px 8px 8px rgba(9, 11, 17, 0.08),
+    0px 3px 5px rgba(9, 11, 17, 0.1);
+}
+
+:global(:root.theme-dark) .content :global(img),
+:global(:root.theme-dark) .content :global(video),
+:global(:root.theme-dark) .content :global(.animated-demo) {
+  box-shadow:
+    0px 32px 16px rgba(255, 255, 255, 0.04),
+    0px 18px 12px rgba(255, 255, 255, 0.06),
+    0px 8px 8px rgba(255, 255, 255, 0.08),
+    0px 3px 5px rgba(255, 255, 255, 0.1);
 }
 
 .content :global(video) {
   max-inline-size: 100%;
-  border-radius: 0.75rem;
-}
-
-.content :global(figure) {
-  margin: 0;
-  view-transition-class: slug-hero;
 }
 
 .content :global(blockquote) {
@@ -199,9 +213,6 @@ header {
   margin-inline-start: 2rem;
   max-inline-size: 96%;
   margin-block: 2rem;
-  border-radius: 0.75rem;
-  border: var(--accent-border-thick);
-  box-shadow: var(--shadow-sm);
 }
 
 .back-link,
