@@ -216,6 +216,7 @@ nav {
   display: block grid;
   place-items: center;
   border-radius: 100vw 0 0 0;
+  view-transition-name: menu-btn;
 
   @supports (corner-shape: squircle) {
     corner-shape: squircle;
@@ -233,6 +234,7 @@ nav {
     block-size: 100%;
   }
 
+  /* fallback  */
   @supports not (corner-shape: squircle) {
     background-color: transparent;
 
