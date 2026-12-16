@@ -370,7 +370,7 @@ nav {
     corner-shape: squircle;
   }
 
-  li:has([aria-current]) {
+  span[aria-current] {
     anchor-name: --current-anchor;
   }
 
@@ -378,23 +378,52 @@ nav {
     position-anchor: --current-anchor;
     z-index: var(--z-behind);
     content: "";
-    position: absolute;
-    block-size: 0.5rem;
+    position: fixed;
+    inline-size: calc(anchor-size(width) - 0.5rem);
     inset-block-end: calc(anchor(bottom) - 1.4rem);
-    border-radius: 5rem;
     inset-inline-start: calc(anchor(left) + 0.25rem);
-    inset-inline-end: calc(anchor(right) + 0.25rem);
+    block-size: 0.5rem;
+    border-radius: 5rem;
     background: var(--accent-fill);
-    transition:
-      left 250ms,
-      right 250ms;
+    transition: inset-inline-start 250ms;
     view-transition-name: nav-indicator;
 
     @media (width > 48rem) {
+      inline-size: calc(anchor-size(width) - 1rem);
       block-size: 0.35rem;
       inset-block-end: calc(anchor(bottom) - 0.25rem);
       inset-inline-start: calc(anchor(left) + 0.5rem);
-      inset-inline-end: calc(anchor(right) + 0.5rem);
+    }
+  }
+
+  /* fallback: this impl worked before on ff while the above broke in chromium */
+  /* with constant anchor position recalculation while in scroll driven animations. */
+  /* the above fixed it for chromium, the below is the original Kevin Powell inspired impl */
+  /* that works perfectly well in ff */
+
+  @supports (-moz-appearance: none) {
+    &::after {
+      position-anchor: --current-anchor;
+      z-index: var(--z-behind);
+      content: "";
+      position: absolute;
+      inset-block-end: calc(anchor(bottom) - 1.4rem);
+      inset-inline-start: calc(anchor(left) + 0.25rem);
+      inset-inline-end: calc(anchor(right) + 0.25rem);
+      block-size: 0.5rem;
+      border-radius: 5rem;
+      background: var(--accent-fill);
+      transition:
+        left 250ms,
+        right 250ms;
+      view-transition-name: nav-indicator;
+
+      @media (width > 48rem) {
+        block-size: 0.35rem;
+        inset-block-end: calc(anchor(bottom) - 0.25rem);
+        inset-inline-start: calc(anchor(left) + 0.5rem);
+        inset-inline-end: calc(anchor(right) + 0.5rem);
+      }
     }
   }
 
