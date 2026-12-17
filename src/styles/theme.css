@@ -142,7 +142,7 @@
     --portrait-shadow: hsla(229, 9%, 43%, 1); /* #626677 */
 
     --badge-shadow: hsla(229, 9%, 43%, 1); /* #626677 */
-    --badge-fill: var(--neutral-7);
+    --badge-fill: var(--neutral-11);
     --badge-ink: #fff;
     --hex-ring: var(--neutral-4);
 
