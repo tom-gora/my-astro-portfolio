@@ -200,7 +200,7 @@ nav {
     font-size: var(--text-lg);
   }
 
-  @media (width > 55rem) {
+  @media (width >= 55rem) {
     max-width: 15ch;
   }
 }
@@ -371,7 +371,7 @@ nav {
     border-radius: 100vw;
     corner-shape: squircle;
 
-    @media (width > 48rem) {
+    @media (width >= 48rem) {
       font-size: var(--text-md);
     }
   }
@@ -394,7 +394,7 @@ nav {
     transition: inset-inline-start 250ms;
     view-transition-name: nav-indicator;
 
-    @media (width > 48rem) {
+    @media (width >= 48rem) {
       inline-size: calc(anchor-size(width) - 1rem);
       block-size: 0.35rem;
       inset-block-end: calc(anchor(bottom) - 0.25rem);
@@ -424,7 +424,7 @@ nav {
         right 250ms;
       view-transition-name: nav-indicator;
 
-      @media (width > 48rem) {
+      @media (width >= 48rem) {
         block-size: 0.35rem;
         inset-block-end: calc(anchor(bottom) - 0.25rem);
         inset-inline-start: calc(anchor(left) + 0.5rem);
@@ -476,10 +476,6 @@ li:has(.menu-icon) {
 
   @media (width >= 48rem) {
     font-size: var(--text-base);
-
-    .menu-icon {
-      font-size: var(--_icon-size);
-    }
   }
 
   .menu-icon {
@@ -487,11 +483,15 @@ li:has(.menu-icon) {
     justify-content: center;
     align-items: center;
     font-size: var(--_icon-fluid);
+
+    @media (width >= 48rem) {
+      font-size: var(--_icon-size);
+    }
   }
 }
 
-@media (width >= 48rem) {
-  .nav-items .menu-icon {
+.nav-items .menu-icon {
+  @media (width >= 48rem) {
     display: none;
   }
 }
@@ -558,6 +558,7 @@ li:has(.menu-icon) {
   position: fixed;
   position-area: bottom;
   justify-self: anchor-center;
+  display: none;
   margin: 0.25rem;
   padding: 0.25rem 0.5rem;
   border-radius: 0.25rem;
@@ -573,10 +574,10 @@ li:has(.menu-icon) {
     opacity var(--theme-transition),
     translate var(--theme-transition),
     visibility var(--theme-transition);
-
   transition-delay: 350ms;
-  @media (width < 48rem) {
-    display: none;
+
+  @media (width >= 48rem) {
+    display: block;
   }
 }
 

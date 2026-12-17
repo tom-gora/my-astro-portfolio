@@ -3,6 +3,16 @@ import { Icon } from "astro-icon/components";
 
 const data = [
   {
+    category: "Craft",
+    items: [
+      { name: "Root-cause debugging", icon: "mdi:bug-check-outline" },
+      { name: "Testing", icon: "mdi:test-tube" },
+      { name: "Documentation", icon: "mdi:file-document-outline" },
+      { name: "Code review", icon: "mdi:source-branch-check" },
+      { name: "AI-assisted development under written specs", icon: "mdi:robot-happy-outline" },
+    ],
+  },
+  {
     category: "Stack",
     items: [
       { name: "Go", icon: "file-icons:go-old" },
@@ -44,21 +54,11 @@ const data = [
       { name: "WebSocket", icon: "mdi:swap-horizontal" },
     ],
   },
-  {
-    category: "Craft",
-    items: [
-      { name: "Root-cause debugging", icon: "mdi:bug-check-outline" },
-      { name: "Testing", icon: "mdi:test-tube" },
-      { name: "Documentation", icon: "mdi:file-document-outline" },
-      { name: "Code review", icon: "mdi:source-branch-check" },
-      { name: "AI-assisted development under written specs", icon: "mdi:robot-happy-outline" },
-    ],
-  },
 ];
 ---
 
 <section class="skills" aria-labelledby="skills-label">
-  <h2 id="skills-label" class="field-label">What I work with</h2>
+  <h2 id="skills-label" class="field-label">How I work</h2>
 
   <div class="tabs">
     <div class="strip" role="tablist" aria-labelledby="skills-label">
@@ -69,7 +69,7 @@ const data = [
           id={`skill-tab-${i}`}
           class="tab"
           aria-controls={`skill-panel-${i}`}
-          aria-selected="false"
+          aria-selected={i === 0 ? "true" : "false"}
           tabindex={i === 0 ? "0" : "-1"}
         >
           {group.category}
@@ -77,7 +77,7 @@ const data = [
       ))}
       <span class="marker" aria-hidden="true" hidden></span>
     </div>
-    <div class="bag" hidden>
+    <div class="bag">
       {data.map((group, i) => (
         <ul
           class="items"
@@ -85,7 +85,7 @@ const data = [
           id={`skill-panel-${i}`}
           aria-labelledby={`skill-tab-${i}`}
           tabindex="0"
-          hidden
+          hidden={i !== 0}
         >
           {group.items.map((item, j) => (
             <li style={`--n: ${j}`}>
@@ -121,22 +121,20 @@ for (const root of document.querySelectorAll<HTMLElement>(".skills")) {
     marker.style.translate = `${tab.offsetLeft - pad}px 0`;
   };
 
-  const select = (index: number | null, focus = false) => {
+  const select = (index: number, focus = false) => {
     tabs.forEach((tab, i) => {
       const active = i === index;
       tab.setAttribute("aria-selected", String(active));
-      tab.tabIndex = active || (index === null && i === 0) ? 0 : -1;
+      tab.tabIndex = active ? 0 : -1;
       panels[i].hidden = !active;
     });
-    bag.hidden = index === null;
     marker.removeAttribute("hidden");
-    marker.classList.toggle("is-idle", index === null);
-    if (index !== null) moveMarker(index);
-    if (focus && index !== null) tabs[index].focus();
+    moveMarker(index);
+    if (focus) tabs[index].focus();
   };
 
   tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => select(openIndex() === i ? null : i));
+    tab.addEventListener("click", () => select(i));
     tab.addEventListener("keydown", (event) => {
       const last = tabs.length - 1;
       const next =
@@ -159,7 +157,13 @@ for (const root of document.querySelectorAll<HTMLElement>(".skills")) {
     });
   });
 
-  select(null);
+  bag.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    tabs[openIndex()]?.focus();
+  });
+
+  select(openIndex() >= 0 ? openIndex() : 0);
   new ResizeObserver(() => moveMarker(openIndex())).observe(strip);
   document.fonts?.ready.then(() => moveMarker(openIndex()));
 }
@@ -169,43 +173,75 @@ for (const root of document.querySelectorAll<HTMLElement>(".skills")) {
 .skills {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: stretch;
   inline-size: 100%;
   max-inline-size: var(--wrapper-max);
   margin-inline: auto;
   padding-inline: 1.5rem;
-  margin-block-start: -2.5rem;
+  margin-block-start: -1rem;
+
+  @media (width >= 48rem) {
+    align-items: flex-end;
+    padding-inline: 2.5rem;
+    margin-block-start: -4.5rem;
+  }
 }
 
 .field-label {
   margin-block-end: 1.25rem;
   font-family: var(--font-brand);
   font-weight: 600;
-  font-size: var(--text-base);
+  font-size: var(--text-lg);
   letter-spacing: 0.08rem;
   text-transform: uppercase;
   color: var(--ink-soft);
-  text-align: end;
+  text-align: start;
+
+  @media (width >= 48rem) {
+    font-size: var(--text-xl);
+    text-align: end;
+  }
 }
 
 .tabs {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: stretch;
   inline-size: 100%;
+
+  @media (width >= 48rem) {
+    align-items: flex-end;
+  }
 }
 
 .strip {
   position: relative;
-  display: flex;
-  justify-content: flex-end;
+  container-type: inline-size;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  justify-content: stretch;
   align-items: stretch;
   gap: 0.125rem;
   padding: 0.35rem 0.75rem;
-  margin-block-end: 0.5rem;
+  margin-block-end: 0.75rem;
   border-radius: 0.75rem;
   corner-shape: squircle;
   background: color-mix(in srgb, var(--neutral-10) 45%, transparent);
+
+  @media (width < 30rem) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem;
+    padding: 0.375rem;
+  }
+
+  @media (width >= 48rem) {
+    container-type: normal;
+    display: flex;
+    justify-content: flex-end;
+    margin-block-end: 0.5rem;
+  }
 }
 
 .tab {
@@ -214,39 +250,54 @@ for (const root of document.querySelectorAll<HTMLElement>(".skills")) {
   appearance: none;
   border: 0;
   background: none;
-  padding: 0.625rem 1rem;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  padding: 0.75rem 0.125rem;
   cursor: pointer;
   list-style: none;
   font-family: var(--font-brand);
   font-weight: 600;
-  font-size: var(--text-md);
+  font-size: clamp(0.8125rem, 4.4cqi, var(--text-md));
   line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
   color: var(--ink-muted);
   border-radius: 0.5rem;
   corner-shape: squircle;
   transition: color var(--theme-transition);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--ink);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+
+  &[aria-selected="true"] {
+    color: var(--accent-light);
+  }
+
+  @media (width >= 48rem) {
+    inline-size: auto;
+    padding: 0.625rem 1rem;
+    font-size: var(--text-md);
+  }
 }
 
-.tab:hover {
-  color: var(--ink);
-}
-
-.strip:hover .tab:not([aria-selected="true"]),
-.tab:focus-visible {
-  color: var(--ink);
-}
-
-.strip:hover .tab:hover {
-  color: var(--link-color);
-}
-
-.tab[aria-selected="true"] {
+:global(:root.theme-dark) .tab[aria-selected="true"] {
   color: var(--accent-ink);
 }
 
-.tab:focus-visible {
-  outline: 2px solid var(--accent-ink);
-  outline-offset: 2px;
+.strip:hover .tab:not([aria-selected="true"]) {
+  color: var(--ink);
+}
+
+.strip:hover .tab:not([aria-selected="true"]):hover {
+  color: var(--link-color);
 }
 
 .marker {
@@ -257,72 +308,105 @@ for (const root of document.querySelectorAll<HTMLElement>(".skills")) {
   corner-shape: squircle;
   background: var(--surface-1);
   box-shadow: var(--shadow-sm);
-  border: 1px solid var(--neutral-9);
   pointer-events: none;
-
-  &.is-idle {
-    opacity: 0;
-  }
 
   @media (prefers-reduced-motion: no-preference) {
     transition:
-      opacity var(--theme-transition),
       translate 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-      inline-size 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      inline-size 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      block-size 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      inset-block-start 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 
 .bag {
-  justify-self: end;
+  justify-self: stretch;
   max-inline-size: 100%;
   border-radius: 0.75rem;
   corner-shape: squircle;
-  background: color-mix(in srgb, var(--neutral-10) 45%, transparent);
 
-  &[hidden] {
-    display: none;
+  @media (width >= 48rem) {
+    justify-self: end;
+    inline-size: fit-content;
+    max-inline-size: min(100%, 44rem);
+    background: color-mix(in srgb, var(--neutral-10) 45%, transparent);
   }
 }
 
 .items {
   display: flex;
+  flex-direction: column;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.5rem;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.375rem;
   margin: 0;
-  padding: 1.25rem 1.5rem;
+  padding: 0.75rem;
   list-style: none;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--neutral-10) 45%, transparent);
 
   &[hidden] {
     display: none;
   }
-}
 
-.items:focus-visible {
-  outline: 2px solid var(--accent-ink);
-  outline-offset: -2px;
-  border-radius: 0.75rem;
+  &:focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: -2px;
+    border-radius: 0.75rem;
+  }
+
+  @media (width >= 45rem) {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.25rem;
+  }
+
+  @media (width >= 48rem) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 0;
+    background: none;
+  }
 }
 
 .items li {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.4rem 0.75rem;
+  max-inline-size: 100%;
+  padding: 0.4375rem 0.75rem;
   border-radius: 0.75rem;
   corner-shape: squircle;
   background: var(--surface-1);
   color: var(--ink);
   font-size: var(--text-sm);
   line-height: 1.35;
-  white-space: nowrap;
+  white-space: normal;
+  text-wrap: pretty;
+
+  & :global(svg) {
+    flex: none;
+  }
+
+  @media (width >= 48rem) {
+    padding: 0.4rem 0.75rem;
+    white-space: nowrap;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .items:not([hidden]) li {
-    animation: settle 0.34s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation: settle-start 0.34s cubic-bezier(0.16, 1, 0.3, 1) backwards;
     animation-delay: calc((5 - min(var(--n), 5)) * 34ms);
+
+    @media (width >= 48rem) {
+      animation-name: settle;
+    }
   }
 }
 
@@ -330,105 +414,6 @@ for (const root of document.querySelectorAll<HTMLElement>(".skills")) {
   from {
     opacity: 0;
     translate: 10px 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .items li {
-    animation: none;
-  }
-}
-
-@media (width >= 48rem) {
-  .skills {
-    padding-inline: 2.5rem;
-    margin-block-start: -4.5rem;
-  }
-}
-
-@media (width < 22.5rem) {
-  .strip {
-    gap: 0.0625rem;
-  }
-
-  .tab {
-    padding-inline: 0.5rem;
-  }
-}
-
-@media (width < 48rem) {
-  .skills {
-    align-items: stretch;
-    margin-block-start: -1rem;
-  }
-
-  .field-label {
-    text-align: start;
-  }
-
-  .tabs {
-    align-items: stretch;
-  }
-
-  .strip {
-    container-type: inline-size;
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 1fr;
-    justify-content: stretch;
-    margin-block-end: 0.75rem;
-  }
-
-  .tab {
-    inline-size: 100%;
-    min-inline-size: 0;
-    padding: 0.75rem 0.125rem;
-    font-size: clamp(0.8125rem, 4.4cqi, var(--text-md));
-    text-align: center;
-    white-space: nowrap;
-  }
-
-  .bag {
-    background: none;
-    justify-self: stretch;
-  }
-
-  .items {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 0.375rem;
-    padding: 0.75rem;
-    border-radius: 0.75rem;
-    background: color-mix(in srgb, var(--neutral-10) 45%, transparent);
-  }
-
-  .items li {
-    max-inline-size: 100%;
-    padding: 0.4375rem 0.75rem;
-    white-space: normal;
-    text-wrap: pretty;
-
-    & :global(svg) {
-      flex: none;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .items:not([hidden]) li {
-      animation-name: settle-start;
-    }
-  }
-}
-
-@media (width >= 45rem) and (width < 48rem) {
-  .items:not([hidden]) {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 0.5rem;
-    padding: 1.25rem;
   }
 }
 

@@ -38,7 +38,6 @@ const { data, id: slug } = Astro.props.project;
   text-decoration: none;
   margin-block-end: 2rem;
   box-shadow: var(--card-shadow);
-  transition: box-shadow var(--theme-transition);
 
   &:hover {
     box-shadow: var(--card-shadow-lift);
@@ -83,13 +82,9 @@ img {
   text-wrap: pretty;
   background-color: var(--accent-fill);
   padding: 0.75rem 1rem;
-  transition:
-    translate var(--theme-transition),
-    opacity var(--theme-transition),
-    background-color var(--theme-transition);
 }
 
-@media (width > 48rem) {
+@media (width >= 48rem) {
   .card {
     --card-radius: 0.75rem;
     block-size: 22rem;
@@ -135,7 +130,9 @@ img {
 
 @media (prefers-reduced-motion: no-preference) {
   .card {
-    transition-property: box-shadow, transform;
+    transition:
+      box-shadow var(--theme-transition),
+      transform var(--theme-transition);
   }
 
   .card:hover {
@@ -145,11 +142,12 @@ img {
   .card:active {
     transform: translateY(0) scale(0.99);
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
   .description {
-    transition: none;
+    transition:
+      translate var(--theme-transition),
+      opacity var(--theme-transition),
+      background-color var(--theme-transition);
   }
 }
 </style>

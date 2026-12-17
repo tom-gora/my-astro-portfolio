@@ -129,20 +129,22 @@ about freely publishing purchased assets ;) -->
 </svg>
 
 <style>
+.pop-box {
+  display: block;
+  inline-size: 36vh;
+  margin-inline: auto;
+  block-size: auto;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @keyframes float {
     100% {
       transform: translateY(1rem);
     }
   }
+
   .pop-box {
     animation: float 2s infinite ease-in-out alternate;
   }
-}
-.pop-box {
-  display: block;
-  inline-size: 36vh;
-  height: auto;
-  margin-inline: auto;
 }
 </style>

@@ -1,8 +1,9 @@
 ---
 import { Image } from "astro:assets";
 
-// components
 import BaseLayout from "@/layouts/BaseLayout.astro";
+
+// components
 import Contact from "@C/Contact.astro";
 import Button from "@C/Button.astro";
 import Hero from "@C/Hero.astro";
@@ -117,7 +118,7 @@ section {
   text-decoration-color: currentColor;
 }
 
-@media (width > 48rem) {
+@media (width >= 48rem) {
   .about {
     display: grid;
     grid-template-columns: 1fr 60% 1fr;

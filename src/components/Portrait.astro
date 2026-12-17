@@ -21,9 +21,11 @@ import portrait from "@A/img/portrait.png";
     </g>
   </svg>
   <Image
-    alt="Tom Gora smiling in a dark tshirt while holding a smartphone in both hands and looking into a camera."
+    alt="Tom Gora in a dark t-shirt, holding a smartphone in both hands and looking into the camera."
     src={portrait}
-    width={640}
+    width={1024}
+    loading="eager"
+    fetchpriority="high"
     style="clip-path: url(#clip-svg); position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 100%; block-size: 100%;"
   />
 
@@ -52,8 +54,8 @@ import portrait from "@A/img/portrait.png";
   position: absolute;
   inset: 0;
   transform: translate(-20px, -15px);
-  width: 108%;
-  height: 108%;
+  inline-size: 108%;
+  block-size: 108%;
 }
 
 .pv-shadow,
@@ -62,33 +64,39 @@ import portrait from "@A/img/portrait.png";
 }
 
 img {
-  object-fit: cover;
+  object-fit: contain;
+  object-position: 50% 50%;
+  background-color: #000;
+  filter: sepia(0.35) hue-rotate(185deg) saturate(0.75) brightness(1.02);
   clip-path: url(#clip-svg);
 }
 
-@media (width > 48rem) {
+@media (width >= 48rem) {
   .hero-img-wrapper {
     --_portrait-size: clamp(24rem, 18rem + 12vw, 34rem);
     inline-size: var(--_portrait-size);
-    aspect-ratio: 1;
     overflow: visible;
     transform: translateX(clamp(-6%, -4vw, 0%));
     margin-inline: 0;
-    margin-block: 0;
     inset-block-start: 0;
   }
 
   img {
-    clip-path: url(#clip-svg);
     block-size: 100%;
     inline-size: 100%;
     max-inline-size: unset;
-    object-fit: cover;
+    object-fit: contain;
   }
 
   .pv-shadow,
   .hero-img-wrapper img {
     translate: none;
+  }
+}
+
+@media (48rem <= width < 64rem) {
+  .hero-img-wrapper {
+    --_portrait-size: clamp(18rem, 16rem + 5vw, 22rem);
   }
 }
 </style>

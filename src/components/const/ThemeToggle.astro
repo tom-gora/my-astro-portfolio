@@ -74,12 +74,12 @@ theme-toggle {
   inset-block-start: calc(anchor(top) - 2rem);
   view-transition-name: bulb;
 
-  @media (width > 48rem) {
+  @media (width >= 48rem) {
     inset-inline-start: calc(anchor(right) - 11rem);
     inset-block-start: calc(anchor(top) - 4rem);
   }
 
-  @media (width > 55rem) {
+  @media (width >= 55rem) {
     inset-inline-start: calc(anchor(right) - 7.5rem);
     inset-block-start: calc(anchor(top) - 4rem);
   }
@@ -240,8 +240,7 @@ button[aria-pressed="false"] .icon.light {
 
 @media (prefers-reduced-motion: no-preference) {
   .icon {
-    transition:
-      transform var(--theme-transition),;
+    transition: transform var(--theme-transition);
   }
 }
 </style>

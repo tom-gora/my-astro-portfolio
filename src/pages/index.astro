@@ -27,15 +27,19 @@ const projects = (await getCollection("work"))
 ---
 
 <BaseLayout>
-  <div class="stack gap-20 lg:gap-48">
+  <main id="main" tabindex="-1" class="stack gap-20 lg:gap-48">
     <div class="wrapper stack gap-8 lg:gap-20">
       <header class="hero">
         <div class="hero-copy">
           <Hero
             title="Hi! My name is Tom Gora."
-            tagline="UK based, making websites and apps whenever the right tool is needed. Sometimes for fun."
+            tagline="UK based software developer, making websites and apps whenever the right tool is needed. Sometimes for fun."
             align="start"
-          />
+          >
+            <div class="hero-actions">
+              <a class="hero-cv" href="https://curriculum-vitae.tomgora.online">Read my CV</a>
+            </div>
+          </Hero>
           <HookLines />
         </div>
         <Portrait visibility="block" />
@@ -44,8 +48,8 @@ const projects = (await getCollection("work"))
       <SkillsAndTech />
     </div>
 
-    <main id="main" class="wrapper stack gap-20 lg:gap-48">
-      <section class="with-cta">
+    <div class="wrapper stack gap-20 lg:gap-48">
+      <section id="featured" class="with-cta">
         <header class="stack gap-2 lg:gap-4">
           <h2>Featured Projects</h2>
           <p>Take a look below at some of my featured work:</p>
@@ -68,25 +72,33 @@ const projects = (await getCollection("work"))
       </section>
 
       <Contact />
-    </main>
-  </div>
+    </div>
+  </main>
 
   <style>
+  #main {
+    scroll-margin-block-start: 6rem;
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
   .hero {
     display: flex;
     flex-direction: column-reverse;
     align-items: stretch;
 
-    @media (width > 48rem) {
+    @media (width >= 48rem) {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
       padding-inline: 2.5rem;
-      padding-block-end: 2.5rem;
+      padding-block-end: 1rem;
       gap: 2.5rem;
     }
 
-    @media (width > 64rem) {
+    @media (width >= 64rem) {
       grid-template-columns: minmax(0, 1fr) 22rem;
       gap: 2.5rem;
     }
@@ -97,18 +109,51 @@ const projects = (await getCollection("work"))
     flex-direction: column;
     min-inline-size: 0;
 
-    @media (width > 48rem) {
+    @media (width >= 48rem) {
       inline-size: 100%;
     }
   }
 
-  @media (width > 48rem) and (width <= 64rem) {
+  @media (width >= 80rem) {
+    .hero-copy :global(.tagline) {
+      font-size: var(--text-xl);
+      max-inline-size: 58ch;
+    }
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-block-start: 0.25rem;
+  }
+
+  .hero-cv {
+    color: var(--ink);
+    font-family: var(--font-brand);
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: underline 1px solid color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 0.3em;
+    transition:
+      color var(--theme-transition),
+      text-decoration-color var(--theme-transition);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--link-color);
+      text-decoration-color: currentColor;
+    }
+  }
+
+  @media (48rem <= width < 64rem) {
     .hero {
       grid-template-columns: minmax(0, 1.2fr) auto;
       grid-template-areas:
         "text portrait"
         "hooks hooks";
-      align-items: center;
       row-gap: 3rem;
       column-gap: 2rem;
     }
@@ -120,6 +165,14 @@ const projects = (await getCollection("work"))
     .hero-copy > :global(.hero) {
       grid-area: text;
       align-self: center;
+    }
+
+    .hero-copy > :global(.hero) :global(.title) {
+      font-size: var(--text-4xl);
+    }
+
+    .hero-copy > :global(.hero) :global(.tagline) {
+      font-size: var(--text-lg);
     }
 
     .hero > :global(.hero-img-wrapper) {
@@ -146,22 +199,17 @@ const projects = (await getCollection("work"))
       --hex-size: 2.75rem;
     }
 
-    .hero-copy :global(.hook:nth-child(even)) {
-      padding-inline-start: 0;
-      padding-block-start: 2.5rem;
-    }
-
-    .hero-copy :global(.hook p),
-    .hero-copy :global(.hook:nth-child(even) p) {
+    .hero-copy :global(.hook p) {
       max-inline-size: none;
     }
   }
 
   section {
     display: grid;
+    scroll-margin-block-start: 6rem;
     gap: 2rem;
 
-    @media (width > 48rem) {
+    @media (width >= 48rem) {
       grid-template-columns: repeat(4, 1fr);
       grid-template-areas: "header header header header" "gallery gallery gallery gallery";
       gap: 5rem;
@@ -178,7 +226,7 @@ const projects = (await getCollection("work"))
       color: var(--neutral-4);
       font-size: var(--text-2xl);
 
-      @media (width > 48rem) {
+      @media (width >= 48rem) {
         grid-area: header;
         font-size: var(--text-lg);
         justify-self: flex-start;
@@ -191,7 +239,7 @@ const projects = (await getCollection("work"))
     }
   }
 
-  @media (width > 48rem) {
+  @media (width >= 48rem) {
     .gallery {
       grid-area: gallery;
     }

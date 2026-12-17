@@ -2,7 +2,7 @@
 import HexBadge from "@C/HexBadge.astro";
 ---
 
-<section class="hooks">
+<section class="hooks" aria-label="How I work">
   <article class="hook">
     <HexBadge icon="mdi:school-outline" />
     <p>
@@ -14,18 +14,18 @@ import HexBadge from "@C/HexBadge.astro";
     <HexBadge icon="mdi:brain" />
     <p>
       If a project needs something I haven't touched, I'll pick it up from the docs and research, to
-      learn what the it actually needs. I recognize that solving a problem needs a foundation.
+      learn what it actually needs. I recognize that solving a problem needs a foundation.
     </p>
   </article>
   <article class="hook">
-    <HexBadge icon="mdi:heart-search" />
-    <p>Problems get my full attention. I spend the time to find out what actually went wrong.</p>
+    <HexBadge icon="mdi:bug-check-outline" />
+    <p>Errors get my full attention. I spend the time to find out what actually went wrong.</p>
   </article>
   <article class="hook">
-    <HexBadge icon="mdi:robot-confused-outline" />
+    <HexBadge icon="mdi:robot-happy-outline" />
     <p>
-      AI tools used deliberately: small steps, written specs, tight permissions. I still read the
-      output before moving on.
+      AI tools used with control over the process: small steps, written specs, tight permissions. I
+      still read the output before moving on.
     </p>
   </article>
 </section>
@@ -40,8 +40,21 @@ import HexBadge from "@C/HexBadge.astro";
   line-height: 1.5;
   max-inline-size: 38rem;
 
-  @media (width > 48rem) {
-    gap: 1.75rem;
+  @media (width >= 48rem) {
+    gap: 1.25rem;
+    margin-block-start: 3.5rem;
+    max-inline-size: 50rem;
+  }
+
+  @media (width >= 64rem) {
+    max-inline-size: 52rem;
+  }
+
+  @media (width >= 80rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 2.5rem;
+    margin-block-start: 2rem;
+    max-inline-size: none;
   }
 }
 
@@ -53,8 +66,13 @@ import HexBadge from "@C/HexBadge.astro";
   min-inline-size: 0;
   --hex-size: 3.5rem;
 
-  @media (width > 48rem) {
-    column-gap: 1rem;
+  @media (width >= 48rem) {
+    column-gap: 1.5rem;
+    --hex-size: 4rem;
+  }
+
+  @media (width >= 64rem) {
+    --hex-size: 3.75rem;
   }
 }
 
@@ -62,41 +80,13 @@ import HexBadge from "@C/HexBadge.astro";
   color: var(--ink-lead);
   font-size: var(--text-base);
   line-height: 1.55;
-  max-inline-size: 60ch;
+  max-inline-size: none;
   text-wrap: pretty;
-  padding-block-start: 0.25rem;
+  padding-block-start: 0.5rem;
 
-  @media (width <= 48rem) {
-    max-inline-size: none;
-    padding-block-start: 0.5rem;
-  }
-}
-
-@media (width > 48rem) {
-  .hooks {
-    gap: 1.25rem;
-    margin-block-start: 3.5rem;
-    max-inline-size: 50rem;
-  }
-
-  .hook {
-    column-gap: 1.5rem;
-    --hex-size: 4rem;
-  }
-}
-
-@media (width > 64rem) {
-  .hooks {
-    gap: 1.25rem;
-    max-inline-size: 52rem;
-  }
-
-  .hook {
-    --hex-size: 3.75rem;
-  }
-
-  .hook:nth-child(even) {
-    padding-inline-start: 3rem;
+  @media (width >= 48rem) {
+    max-inline-size: 60ch;
+    padding-block-start: 0.25rem;
   }
 }
 </style>

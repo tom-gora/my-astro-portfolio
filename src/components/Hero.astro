@@ -26,7 +26,6 @@ const titleStyle = data === "true" ? "color: var(--accent-regular);" : "";
 
 .title,
 .tagline {
-  max-inline-size: 46ch;
   margin-inline: auto;
 }
 
@@ -42,15 +41,17 @@ const titleStyle = data === "true" ? "color: var(--accent-regular);" : "";
 .title {
   font-size: var(--text-3xl);
   color: var(--ink);
+  max-inline-size: 46ch;
 }
 
 .tagline {
   text-wrap: pretty;
   max-inline-size: 40ch;
   color: var(--ink-soft);
+  line-height: 1.35;
 }
 
-@media (width > 48rem) {
+@media (width >= 48rem) {
   .hero {
     font-size: var(--text-xl);
   }
