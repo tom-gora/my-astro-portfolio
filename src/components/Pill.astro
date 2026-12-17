@@ -1,7 +1,16 @@
-<div class="pill"><slot /></div>
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<div class:list={["pill", className]} {...rest}><slot /></div>
 
 <style>
 .pill {
+  position: relative;
   inline-size: fit-content;
   display: flex;
   align-items: center;
@@ -15,5 +24,6 @@
   font-size: var(--text-sm);
   line-height: 1.35;
   white-space: nowrap;
+  transition: all var(--theme-transition);
 }
 </style>

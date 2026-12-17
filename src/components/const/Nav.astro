@@ -357,7 +357,7 @@ nav {
     flex-wrap: nowrap;
     gap: var(--_gap);
     justify-content: center;
-    font-size: var(--text-base);
+    font-size: var(--text-lg);
     border: 1px solid transparent;
     border-radius: 0.5rem;
     padding: 1rem 1.5rem 1.25rem 1.5rem;
@@ -367,9 +367,13 @@ nav {
     animation-range: 0px 200px;
   }
 
-  li a {
+  li > * {
     border-radius: 100vw;
     corner-shape: squircle;
+
+    @media (width > 48rem) {
+      font-size: var(--text-md);
+    }
   }
 
   span[aria-current] {

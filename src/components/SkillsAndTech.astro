@@ -1,0 +1,441 @@
+---
+import { Icon } from "astro-icon/components";
+
+const data = [
+  {
+    category: "Stack",
+    items: [
+      { name: "Go", icon: "file-icons:go-old" },
+      { name: "Lua", icon: "devicon-plain:lua" },
+      { name: "TypeScript / JavaScript", icon: "mdi:language-typescript" },
+      { name: "PHP", icon: "mdi:language-php" },
+      { name: "SQL", icon: "mdi:database-search" },
+      { name: "HTML", icon: "mdi:language-html5" },
+      { name: "CSS", icon: "mdi:language-css3" },
+      { name: "Tailwind", icon: "mdi:tailwind" },
+      { name: "Bash", icon: "devicon-plain:bash" },
+      { name: "Zsh", icon: "mdi:console" },
+      { name: "React Native (Expo)", icon: "mdi:react" },
+      { name: "Laravel (Livewire)", icon: "mdi:laravel" },
+      { name: "Astro", icon: "devicon-plain:astro" },
+    ],
+  },
+  {
+    category: "Tooling",
+    items: [
+      { name: "Linux (Arch, Fedora, Debian)", icon: "mdi:linux" },
+      { name: "tmux", icon: "file-icons:tmux" },
+      { name: "Neovim", icon: "simple-icons:neovim" },
+      { name: "Git / GitHub", icon: "devicon-plain:git" },
+      { name: "OpenCode", icon: "mdi:robot-outline" },
+    ],
+  },
+  {
+    category: "Systems",
+    items: [
+      { name: "PostgreSQL", icon: "devicon-plain:postgresql" },
+      { name: "MySQL", icon: "grommet-icons:mysql" },
+      { name: "SQLite", icon: "devicon-plain:sqlite" },
+      { name: "Docker", icon: "devicon-plain:docker" },
+      { name: "Caddy", icon: "file-icons:caddy" },
+      { name: "SSH / VPS", icon: "mdi:ssh" },
+      { name: "UFW", icon: "mdi:shield-lock-outline" },
+      { name: "REST / JSON", icon: "mdi:api" },
+      { name: "WebSocket", icon: "mdi:swap-horizontal" },
+    ],
+  },
+  {
+    category: "Craft",
+    items: [
+      { name: "Root-cause debugging", icon: "mdi:bug-check-outline" },
+      { name: "Testing", icon: "mdi:test-tube" },
+      { name: "Documentation", icon: "mdi:file-document-outline" },
+      { name: "Code review", icon: "mdi:source-branch-check" },
+      { name: "AI-assisted development under written specs", icon: "mdi:robot-happy-outline" },
+    ],
+  },
+];
+---
+
+<section class="skills" aria-labelledby="skills-label">
+  <h2 id="skills-label" class="field-label">What I work with</h2>
+
+  <div class="tabs">
+    <div class="strip" role="tablist" aria-labelledby="skills-label">
+      {data.map((group, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`skill-tab-${i}`}
+          class="tab"
+          aria-controls={`skill-panel-${i}`}
+          aria-selected="false"
+          tabindex={i === 0 ? "0" : "-1"}
+        >
+          {group.category}
+        </button>
+      ))}
+      <span class="marker" aria-hidden="true" hidden></span>
+    </div>
+    <div class="bag" hidden>
+      {data.map((group, i) => (
+        <ul
+          class="items"
+          role="tabpanel"
+          id={`skill-panel-${i}`}
+          aria-labelledby={`skill-tab-${i}`}
+          tabindex="0"
+          hidden
+        >
+          {group.items.map((item, j) => (
+            <li style={`--n: ${j}`}>
+              <Icon name={item.icon} size="1.15em" />
+              {item.name}
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+for (const root of document.querySelectorAll<HTMLElement>(".skills")) {
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>(".tab")];
+  const panels = [...root.querySelectorAll<HTMLElement>(".items")];
+  const bag = root.querySelector<HTMLElement>(".bag");
+  const marker = root.querySelector<HTMLElement>(".marker");
+  if (!tabs.length || !marker || !bag) continue;
+
+  const openIndex = () => tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true");
+  const strip = tabs[0].parentElement!;
+
+  const moveMarker = (index: number) => {
+    if (index < 0) return;
+    const tab = tabs[index];
+    const pad = parseFloat(getComputedStyle(strip).paddingInlineStart) || 0;
+    marker.style.inlineSize = `${tab.offsetWidth}px`;
+    marker.style.blockSize = `${tab.offsetHeight}px`;
+    marker.style.insetBlockStart = `${tab.offsetTop}px`;
+    marker.style.insetInlineStart = `${pad}px`;
+    marker.style.translate = `${tab.offsetLeft - pad}px 0`;
+  };
+
+  const select = (index: number | null, focus = false) => {
+    tabs.forEach((tab, i) => {
+      const active = i === index;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active || (index === null && i === 0) ? 0 : -1;
+      panels[i].hidden = !active;
+    });
+    bag.hidden = index === null;
+    marker.removeAttribute("hidden");
+    marker.classList.toggle("is-idle", index === null);
+    if (index !== null) moveMarker(index);
+    if (focus && index !== null) tabs[index].focus();
+  };
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(openIndex() === i ? null : i));
+    tab.addEventListener("keydown", (event) => {
+      const last = tabs.length - 1;
+      const next =
+        event.key === "ArrowRight"
+          ? i === last
+            ? 0
+            : i + 1
+          : event.key === "ArrowLeft"
+            ? i === 0
+              ? last
+              : i - 1
+            : event.key === "Home"
+              ? 0
+              : event.key === "End"
+                ? last
+                : null;
+      if (next === null) return;
+      event.preventDefault();
+      select(next, true);
+    });
+  });
+
+  select(null);
+  new ResizeObserver(() => moveMarker(openIndex())).observe(strip);
+  document.fonts?.ready.then(() => moveMarker(openIndex()));
+}
+</script>
+
+<style>
+.skills {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  inline-size: 100%;
+  max-inline-size: var(--wrapper-max);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  margin-block-start: -2.5rem;
+}
+
+.field-label {
+  margin-block-end: 1.25rem;
+  font-family: var(--font-brand);
+  font-weight: 600;
+  font-size: var(--text-base);
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-align: end;
+}
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  inline-size: 100%;
+}
+
+.strip {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+  gap: 0.125rem;
+  padding: 0.35rem 0.75rem;
+  margin-block-end: 0.5rem;
+  border-radius: 0.75rem;
+  corner-shape: squircle;
+  background: color-mix(in srgb, var(--neutral-10) 45%, transparent);
+}
+
+.tab {
+  position: relative;
+  z-index: var(--z-raised);
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0.625rem 1rem;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-brand);
+  font-weight: 600;
+  font-size: var(--text-md);
+  line-height: 1.2;
+  color: var(--ink-muted);
+  border-radius: 0.5rem;
+  corner-shape: squircle;
+  transition: color var(--theme-transition);
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.strip:hover .tab:not([aria-selected="true"]),
+.tab:focus-visible {
+  color: var(--ink);
+}
+
+.strip:hover .tab:hover {
+  color: var(--link-color);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--accent-ink);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+.marker {
+  position: absolute;
+  inset: 0;
+  inline-size: 0;
+  border-radius: 0.75rem;
+  corner-shape: squircle;
+  background: var(--surface-1);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--neutral-9);
+  pointer-events: none;
+
+  &.is-idle {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity var(--theme-transition),
+      translate 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      inline-size 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.bag {
+  justify-self: end;
+  max-inline-size: 100%;
+  border-radius: 0.75rem;
+  corner-shape: squircle;
+  background: color-mix(in srgb, var(--neutral-10) 45%, transparent);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  list-style: none;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.items:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -2px;
+  border-radius: 0.75rem;
+}
+
+.items li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.75rem;
+  corner-shape: squircle;
+  background: var(--surface-1);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .items:not([hidden]) li {
+    animation: settle 0.34s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc((5 - min(var(--n), 5)) * 34ms);
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    translate: 10px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .items li {
+    animation: none;
+  }
+}
+
+@media (width >= 48rem) {
+  .skills {
+    padding-inline: 2.5rem;
+    margin-block-start: -4.5rem;
+  }
+}
+
+@media (width < 22.5rem) {
+  .strip {
+    gap: 0.0625rem;
+  }
+
+  .tab {
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (width < 48rem) {
+  .skills {
+    align-items: stretch;
+    margin-block-start: -1rem;
+  }
+
+  .field-label {
+    text-align: start;
+  }
+
+  .tabs {
+    align-items: stretch;
+  }
+
+  .strip {
+    container-type: inline-size;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    justify-content: stretch;
+    margin-block-end: 0.75rem;
+  }
+
+  .tab {
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding: 0.75rem 0.125rem;
+    font-size: clamp(0.8125rem, 4.4cqi, var(--text-md));
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .bag {
+    background: none;
+    justify-self: stretch;
+  }
+
+  .items {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.375rem;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--neutral-10) 45%, transparent);
+  }
+
+  .items li {
+    max-inline-size: 100%;
+    padding: 0.4375rem 0.75rem;
+    white-space: normal;
+    text-wrap: pretty;
+
+    & :global(svg) {
+      flex: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .items:not([hidden]) li {
+      animation-name: settle-start;
+    }
+  }
+}
+
+@media (width >= 45rem) and (width < 48rem) {
+  .items:not([hidden]) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    padding: 1.25rem;
+  }
+}
+
+@keyframes settle-start {
+  from {
+    opacity: 0;
+    translate: -10px 0;
+  }
+}
+</style>

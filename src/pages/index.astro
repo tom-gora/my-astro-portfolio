@@ -12,7 +12,7 @@ import PreviewCard from "@C/PreviewCard.astro";
 import Portrait from "@C/Portrait.astro";
 import Contact from "@C/Contact.astro";
 import HookLines from "@C/HookLines.astro";
-import Skills from "@C/Skills.astro";
+import SkillsAndTech from "@C/SkillsAndTech.astro";
 
 // Fetch projects server side
 const projects = (await getCollection("work"))
@@ -41,7 +41,7 @@ const projects = (await getCollection("work"))
         <Portrait visibility="block" />
       </header>
 
-      <Skills />
+      <SkillsAndTech />
     </div>
 
     <main id="main" class="wrapper stack gap-20 lg:gap-48">
@@ -82,12 +82,13 @@ const projects = (await getCollection("work"))
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
       padding-inline: 2.5rem;
+      padding-block-end: 2.5rem;
       gap: 2.5rem;
     }
 
     @media (width > 64rem) {
-      grid-template-columns: minmax(0, 1fr) 29rem;
-      gap: 3rem;
+      grid-template-columns: minmax(0, 1fr) 22rem;
+      gap: 2.5rem;
     }
   }
 
@@ -103,7 +104,7 @@ const projects = (await getCollection("work"))
 
   @media (width > 48rem) and (width <= 64rem) {
     .hero {
-      grid-template-columns: minmax(0, 1.1fr) auto;
+      grid-template-columns: minmax(0, 1.2fr) auto;
       grid-template-areas:
         "text portrait"
         "hooks hooks";
