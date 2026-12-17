@@ -1,88 +1,60 @@
 ---
-import HexBadge from "@C/HexBadge.astro";
+import { Icon } from "astro-icon/components";
+import Pill from "@C/Pill.astro";
 ---
 
-<section class="skills">
-  <div class="skill">
-    <HexBadge icon="mdi:school-outline" />
-    <div class="copy">
-      <h2>Degree educated</h2>
-      <p>
-        I strive to know CS concepts in depth, not just iterate within bounds of a chosen framework.
-        With a bachelor's degree I bring in foundational background that bootcamps cannot match.
-      </p>
-    </div>
+<div class="skills">
+  <h2 class="field-label">Some technologies I love:</h2>
+  <div class="tech-stack">
+    <Pill><Icon name="mdi:language-html5" size="1.33rem" />HTML</Pill>
+    <Pill><Icon name="mdi:language-css3" size="1.33rem" />CSS</Pill>
+    <Pill><Icon name="mdi:tailwind" size="1.33rem" />Tailwind</Pill>
+    <Pill><Icon name="mdi:language-javascript" size="1.33rem" />Javascript</Pill>
+    <Pill><Icon name="file-icons:go-old" size="1.33rem" />GO</Pill>
+    <Pill><Icon name="mdi:language-php" size="1.33rem" />PHP</Pill>
+    <Pill><Icon name="mdi:laravel" size="1.33rem" />Laravel</Pill>
+    <Pill><Icon name="devicon-plain:astro" size="1.33rem" />Astro</Pill>
+    <Pill><Icon name="grommet-icons:mysql" size="1.33rem" />MySQL</Pill>
+    <Pill><Icon name="devicon-plain:sqlite" size="1.33rem" />Sqlite</Pill>
+    <Pill><Icon name="devicon-plain:docker" size="1.33rem" />Docker</Pill>
+    <Pill><Icon name="file-icons:caddy" size="1.33rem" />Caddy</Pill>
+    <Pill><Icon name="devicon-plain:apache" size="1.33rem" />Apache</Pill>
+    <Pill><Icon name="mdi:linux" size="1.33rem" />Linux</Pill>
+    <Pill><Icon name="mdi:terminal-line" size="1.33rem" />Terminally in a terminal!</Pill>
   </div>
-  <div class="skill">
-    <HexBadge icon="mdi:console" />
-    <div class="copy">
-      <h2>Well-Rounded Dev</h2>
-      <p>
-        I am a big believer in knowing the basics. That is why I do not shy away from trying new
-        things, staying adaptable and agile, reading the docs and trying new projects just to get
-        the necessary high level understanding of concepts. Just because the technology and
-        requirements might change the next day.
-      </p>
-    </div>
+  <h2 class="field-label">The tools I work with:</h2>
+  <div class="tech-stack">
+    <Pill><Icon name="mdi:fedora" size="1.33rem" />Fedora</Pill>
+    <Pill><Icon name="simple-icons:neovim" size="1.33rem" />Vim/Neovim</Pill>
+    <Pill><Icon name="mdi:ssh" size="1.33rem" />SSH</Pill>
+    <Pill><Icon name="devicon-plain:git" size="1.33rem" />Git/Github</Pill>
+    <Pill><Icon name="file-icons:tmux" size="1.33rem" />Tmux</Pill>
+    <Pill><Icon name="devicon-plain:vscode" size="1.33rem" />VS Code</Pill>
+    <Pill><Icon name="simple-icons:jetbrains" size="1.33rem" />JetBrains IDEs</Pill>
   </div>
-  <div class="skill">
-    <HexBadge icon="mdi:bullseye-arrow" />
-    <div class="copy">
-      <h2>Challenge-Minded</h2>
-      <p>
-        I love technology, that is why I will get excited merging 20 year old PHP with modern
-        Tailwind or get my hands dirty to go into my VPS server to fix a typo "in-production". Why?
-        Because it's personal projects and they are there for me to do continuous development and
-        become a better developer in a professional setting bounds.
-      </p>
-    </div>
-  </div>
-</section>
+</div>
 
 <style>
-.skills {
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
+.field-label {
+  margin-block-start: 2rem;
+  font-family: var(--font-brand);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }
 
-.skill {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.25rem;
+.field-label:first-child {
+  margin-block-start: 0;
 }
 
-.skill h2 {
-  font-size: var(--text-xl);
-}
-
-.skill p {
+.tech-stack {
   margin-block-start: 0.5rem;
-  color: var(--ink-muted);
-  max-inline-size: 46ch;
-}
-
-@media (width > 48rem) {
-  .skills {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3rem;
-    align-items: start;
-  }
-
-  .skill {
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .skill:nth-child(1),
-  .skill:nth-child(3) {
-    transform: translateY(1.5rem);
-  }
-
-  .skill p {
-    max-inline-size: none;
-    padding-inline-end: 1rem;
-  }
+  display: flex;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  inline-size: 100%;
+  flex-wrap: wrap;
 }
 </style>

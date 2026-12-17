@@ -1,6 +1,5 @@
 ---
 import { getCollection } from "astro:content";
-import { Icon } from "astro-icon/components";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
 
@@ -9,10 +8,10 @@ import Button from "@C/Button.astro";
 import CardGhosts from "@C/util/CardGhosts.astro";
 import Grid from "@C/util/Grid.astro";
 import Hero from "@C/Hero.astro";
-import Pill from "@C/Pill.astro";
 import PreviewCard from "@C/PreviewCard.astro";
 import Portrait from "@C/Portrait.astro";
 import Contact from "@C/Contact.astro";
+import HookLines from "@C/HookLines.astro";
 import Skills from "@C/Skills.astro";
 
 // Fetch projects server side
@@ -33,37 +32,10 @@ const projects = (await getCollection("work"))
       <header class="hero">
         <Hero
           title="Hi! My name is Tom Gora."
-          tagline="I am a UK based Web Things Creator, diving deep into tech to deliver great experiences."
+          tagline="UK based, making websites and apps whenever the right tool is needed. Sometimes for fun."
           align="start"
         >
-          <h2 class="field-label">Some technologies I love:</h2>
-          <div class="tech-stack">
-            <Pill><Icon name="mdi:language-html5" size="1.33rem" />HTML</Pill>
-            <Pill><Icon name="mdi:language-css3" size="1.33rem" />CSS</Pill>
-            <Pill><Icon name="mdi:tailwind" size="1.33rem" />Tailwind</Pill>
-            <Pill><Icon name="mdi:language-javascript" size="1.33rem" />Javascript</Pill>
-            <Pill><Icon name="file-icons:go-old" size="1.33rem" />GO</Pill>
-            <Pill><Icon name="mdi:language-php" size="1.33rem" />PHP</Pill>
-            <Pill><Icon name="mdi:laravel" size="1.33rem" />Laravel</Pill>
-            <Pill><Icon name="devicon-plain:astro" size="1.33rem" />Astro</Pill>
-            <Pill><Icon name="grommet-icons:mysql" size="1.33rem" />MySQL</Pill>
-            <Pill><Icon name="devicon-plain:sqlite" size="1.33rem" />Sqlite</Pill>
-            <Pill><Icon name="devicon-plain:docker" size="1.33rem" />Docker</Pill>
-            <Pill><Icon name="file-icons:caddy" size="1.33rem" />Caddy</Pill>
-            <Pill><Icon name="devicon-plain:apache" size="1.33rem" />Apache</Pill>
-            <Pill><Icon name="mdi:linux" size="1.33rem" />Linux</Pill>
-            <Pill><Icon name="mdi:terminal-line" size="1.33rem" />Terminally in a terminal!</Pill>
-          </div>
-          <h2 class="field-label">The tools I work with:</h2>
-          <div class="tech-stack">
-            <Pill><Icon name="mdi:fedora" size="1.33rem" />Fedora</Pill>
-            <Pill><Icon name="simple-icons:neovim" size="1.33rem" />Vim/Neovim</Pill>
-            <Pill><Icon name="mdi:ssh" size="1.33rem" />SSH</Pill>
-            <Pill><Icon name="devicon-plain:git" size="1.33rem" />Git/Github</Pill>
-            <Pill><Icon name="file-icons:tmux" size="1.33rem" />Tmux</Pill>
-            <Pill><Icon name="devicon-plain:vscode" size="1.33rem" />VS Code</Pill>
-            <Pill><Icon name="simple-icons:jetbrains" size="1.33rem" />JetBrains IDEs</Pill>
-          </div>
+          <HookLines />
         </Hero>
         <Portrait visibility="block" />
       </header>
@@ -110,25 +82,6 @@ const projects = (await getCollection("work"))
       padding-inline: 2.5rem;
       gap: 2rem;
     }
-  }
-
-  .field-label {
-    margin-block-start: 2rem;
-    font-family: var(--font-brand);
-    font-weight: 600;
-    font-size: var(--text-sm);
-    letter-spacing: 0.08rem;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-
-  .tech-stack {
-    margin-block-start: 0.5rem;
-    display: flex;
-    justify-content: flex-start;
-    gap: 0.5rem;
-    inline-size: 100%;
-    flex-wrap: wrap;
   }
 
   section {
