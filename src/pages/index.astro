@@ -30,13 +30,14 @@ const projects = (await getCollection("work"))
   <div class="stack gap-20 lg:gap-48">
     <div class="wrapper stack gap-8 lg:gap-20">
       <header class="hero">
-        <Hero
-          title="Hi! My name is Tom Gora."
-          tagline="UK based, making websites and apps whenever the right tool is needed. Sometimes for fun."
-          align="start"
-        >
+        <div class="hero-copy">
+          <Hero
+            title="Hi! My name is Tom Gora."
+            tagline="UK based, making websites and apps whenever the right tool is needed. Sometimes for fun."
+            align="start"
+          />
           <HookLines />
-        </Hero>
+        </div>
         <Portrait visibility="block" />
       </header>
 
@@ -78,9 +79,80 @@ const projects = (await getCollection("work"))
 
     @media (width > 48rem) {
       display: grid;
-      grid-template-columns: 6fr 4fr;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
       padding-inline: 2.5rem;
-      gap: 2rem;
+      gap: 2.5rem;
+    }
+
+    @media (width > 64rem) {
+      grid-template-columns: minmax(0, 1fr) 29rem;
+      gap: 3rem;
+    }
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+
+    @media (width > 48rem) {
+      inline-size: 100%;
+    }
+  }
+
+  @media (width > 48rem) and (width <= 64rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1.1fr) auto;
+      grid-template-areas:
+        "text portrait"
+        "hooks hooks";
+      align-items: center;
+      row-gap: 3rem;
+      column-gap: 2rem;
+    }
+
+    .hero-copy {
+      display: contents;
+    }
+
+    .hero-copy > :global(.hero) {
+      grid-area: text;
+      align-self: center;
+    }
+
+    .hero > :global(.hero-img-wrapper) {
+      grid-area: portrait;
+      justify-self: end;
+    }
+
+    .hero-copy :global(.hooks) {
+      grid-area: hooks;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 1.5rem 2.5rem;
+      margin-block-start: 0;
+      max-inline-size: none;
+    }
+
+    .hero-copy :global(.hook) {
+      display: flex;
+      align-items: flex-start;
+      column-gap: 0.75rem;
+      inline-size: auto;
+      padding-block: 0;
+      --hex-size: 2.75rem;
+    }
+
+    .hero-copy :global(.hook:nth-child(even)) {
+      padding-inline-start: 0;
+      padding-block-start: 2.5rem;
+    }
+
+    .hero-copy :global(.hook p),
+    .hero-copy :global(.hook:nth-child(even) p) {
+      max-inline-size: none;
     }
   }
 

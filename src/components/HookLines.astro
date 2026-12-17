@@ -5,40 +5,28 @@ import HexBadge from "@C/HexBadge.astro";
 <section class="hooks">
   <article class="hook">
     <HexBadge icon="mdi:school-outline" />
-    <div class="copy">
-      <h2>Education</h2>
-      <p>
-        HNC and HND in Software Development, both at grade A, followed by BSc. I study the theory
-        behind the tools, not just the tools themselves.
-      </p>
-    </div>
+    <p>
+      HNC and HND in Software Development, both at grade A, followed by BSc. I study the theory
+      behind the tools, not just the tools themselves.
+    </p>
   </article>
   <article class="hook">
     <HexBadge icon="mdi:brain" />
-    <div class="copy">
-      <h2>Adaptable</h2>
-      <p>
-        If a project needs something I haven't touched, I'll pick it up from the docs and research,
-        to learn what the it actually needs. I recognize that solving a problem needs a foundation.
-      </p>
-    </div>
+    <p>
+      If a project needs something I haven't touched, I'll pick it up from the docs and research,
+      to learn what the it actually needs. I recognize that solving a problem needs a foundation.
+    </p>
   </article>
   <article class="hook">
     <HexBadge icon="mdi:heart-search" />
-    <div class="copy">
-      <h2>Investigative</h2>
-      <p>Problems get my full attention. I spend the time to find out what actually went wrong.</p>
-    </div>
+    <p>Problems get my full attention. I spend the time to find out what actually went wrong.</p>
   </article>
   <article class="hook">
     <HexBadge icon="mdi:robot-confused-outline" />
-    <div class="copy">
-      <h2>Discipline with AI</h2>
-      <p>
-        AI tools used deliberately: small steps, written specs, tight permissions. I still read the
-        output before moving on.
-      </p>
-    </div>
+    <p>
+      AI tools used deliberately: small steps, written specs, tight permissions. I still read the
+      output before moving on.
+    </p>
   </article>
 </section>
 
@@ -46,51 +34,69 @@ import HexBadge from "@C/HexBadge.astro";
 .hooks {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 1.75rem;
   text-align: start;
   font-size: var(--text-base);
   line-height: 1.5;
+  max-inline-size: 38rem;
+
+  @media (width <= 48rem) {
+    gap: 2rem;
+    margin-block-start: 0.5rem;
+  }
 }
 
 .hook {
   display: grid;
-  grid-template-rows: auto auto;
-  align-content: start;
-  gap: 1rem;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  column-gap: 1rem;
   min-inline-size: 0;
+  --hex-size: 3.5rem;
+
+  @media (width <= 48rem) {
+    column-gap: 1.125rem;
+  }
 }
 
-.icon-slot {
-  inline-size: 4.5rem;
-  block-size: 4.5rem;
-  visibility: hidden;
-}
-
-.copy h2 {
-  font-size: var(--text-md);
-  color: var(--ink);
-  line-height: 1.25;
-}
-
-.copy p {
-  margin-block-start: 0.375rem;
-  color: var(--ink-muted);
+.hook p {
+  color: var(--ink-lead);
   font-size: var(--text-sm);
-  max-inline-size: 34ch;
+  max-inline-size: 46ch;
   text-wrap: pretty;
+  padding-block-start: 0.25rem;
+
+  @media (width <= 48rem) {
+    max-inline-size: none;
+    padding-block-start: 0.5rem;
+  }
 }
 
 @media (width > 48rem) {
   .hooks {
-    grid-template-columns: repeat(2, 1fr);
-    column-gap: 2.5rem;
-    row-gap: 2.5rem;
-    margin-block-start: 1rem;
+    gap: 1.5rem;
+    margin-block-start: 1.5rem;
+    max-inline-size: 40rem;
   }
 
-  .icon-slot {
-    inline-size: 5.5rem;
-    block-size: 5.5rem;
+  .hook {
+    column-gap: 1.5rem;
+    --hex-size: 4rem;
+  }
+}
+
+@media (width > 64rem) {
+  .hooks {
+    gap: 1.25rem;
+    max-inline-size: 42rem;
+  }
+
+  .hook {
+    --hex-size: 3.5rem;
+  }
+
+  .hook:nth-child(even) {
+    padding-inline-start: 3rem;
   }
 }
 </style>

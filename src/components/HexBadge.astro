@@ -24,7 +24,7 @@ const HEX_PATH =
 
 <style>
 .hex-badge {
-  --_hex-size: 4.5rem;
+  --_hex-size: var(--hex-size, 4.5rem);
   position: relative;
   inline-size: var(--_hex-size);
   aspect-ratio: 1;
@@ -38,11 +38,11 @@ const HEX_PATH =
   inset: 0;
   width: 100%;
   height: 100%;
-  translate: -4.3% 2.8%;
+  translate: -1.5% 5%;
 }
 
 .hex-shadow {
-  fill: var(--portrait-shadow);
+  fill: var(--badge-shadow);
 }
 
 .hex-icon {
@@ -53,15 +53,15 @@ const HEX_PATH =
 }
 
 .hex-ring {
-  fill: none;
-  stroke: var(--neutral-6);
+  fill: var(--badge-fill);
+  stroke: var(--hex-ring);
   stroke-width: 6;
   stroke-linejoin: round;
 }
 
 @media (width > 48rem) {
   .hex-badge {
-    --_hex-size: 5.5rem;
+    --_hex-size: var(--hex-size, 5.5rem);
   }
 }
 </style>

@@ -21,6 +21,7 @@
     --ink-soft: var(--neutral-2);
     --ink-body: var(--neutral-4);
     --ink-muted: var(--neutral-5);
+    --ink-lead: var(--neutral-2);
     --wash-basis: 218, 17%, 91%;
 
     --surface-1: linear-gradient(
@@ -48,9 +49,14 @@
     --fixed-light: hsla(223, 24%, 94%, 1); /* #ECEEF3 */
 
     /* Hexagonal portrait offset shadow (hard, no blur). */
-    --portrait-shadow: var(--ink-muted);
+    --portrait-shadow: hsla(226, 8%, 56%, 1); /* #858998 */
 
-    --badge-ink: hsla(220, 22%, 88%, 1); /* #DADEE7 */
+    --badge-shadow: hsla(226, 8%, 56%, 1); /* #858998 */
+    --badge-fill: var(--neutral-2);
+
+    --badge-ink: #fff;
+
+    --hex-ring: var(--neutral-10);
 
     /* Gradients */
     --gradient-subtle: linear-gradient(150deg, var(--neutral-11) 19%, var(--canvas) 150%);
@@ -133,7 +139,12 @@
     --accent-text-over: var(--ink);
 
     --link-color: var(--accent-ink);
-    --portrait-shadow: hsla(227, 30%, 9%, 1); /* #10131E */
+    --portrait-shadow: hsla(229, 9%, 43%, 1); /* #626677 */
+
+    --badge-shadow: hsla(229, 9%, 43%, 1); /* #626677 */
+    --badge-fill: var(--neutral-7);
+    --badge-ink: #fff;
+    --hex-ring: var(--neutral-4);
 
     --gradient-subtle: linear-gradient(150deg, var(--neutral-11) 19%, var(--canvas) 81%);
 
