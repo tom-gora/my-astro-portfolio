@@ -1,4 +1,6 @@
 ---
+import { AboutContent, EducationContent, frontmatter } from "../content/about.mdx";
+
 import { Image } from "astro:assets";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -13,12 +15,15 @@ import SkillsAndTech from "@C/SkillsAndTech.astro";
 import codeAndCoffee from "@A/img/code_and_coffee.jpg";
 ---
 
-<BaseLayout title="About | Tom Gora" description="About Tom Gora Lorem Ipsum">
+<BaseLayout
+  title="About | Tom Gora"
+  description="About Tom Gora — early-career software developer."
+>
   <div class="stack gap-20">
     <main id="main" class="wrapper about">
       <Hero
         title="About Me"
-        tagline="Thanks for stopping by. Read below to learn more about myself and my background, or ..."
+        tagline="I came to software after a lot of other jobs. This is the short version."
       >
         <Button type="button" href="https://curriculum-vitae.tomgora.online">
           <span style="font-size: var(--text-md);"> Simply Download My CV</span>
@@ -32,33 +37,12 @@ import codeAndCoffee from "@A/img/code_and_coffee.jpg";
       </Hero>
 
       <section>
-        <h2 class="section-title">Background</h2>
-        <div class="content">
-          <p>
-            I am a software development graduate, fascinated by web technologies. Throughout my
-            career I have gathered meaningful IT and customer service experience.
-          </p>
-          <p>
-            With natural people-skills, I am confident, well organized and driven towards continuous
-            professional development. I am always looking for a new challenge that will allow me to
-            utilize my skills and knowledge base. I have a strong work ethic and a great passion for
-            learning.
-          </p>
-        </div>
+        <h2 class="section-title">{frontmatter.titleAbout}</h2>
+        <div class="content"><AboutContent /></div>
       </section>
       <section>
-        <h2 class="section-title">Education</h2>
-        <div class="content">
-          <p>
-            I completed Software Engineering with HND qualifications at the Edinburgh College (2023)
-            with an A-graded project.
-          </p>
-          <p>
-            I followed this step by a attaining my bachelor’s degree, having completed my third year
-            of Mobile Development BA course at the University of the West of Scotland.course the
-            University of the West of Scotland.
-          </p>
-        </div>
+        <h2 class="section-title">{frontmatter.titleEducation}</h2>
+        <div class="content"><EducationContent /></div>
       </section>
     </main>
     <SkillsAndTech />
@@ -101,6 +85,7 @@ section {
 .content {
   grid-column: 2 / 4;
   max-inline-size: 58ch;
+  text-wrap: balanced;
 }
 
 .content :global(p) {
